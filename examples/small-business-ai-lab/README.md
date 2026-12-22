@@ -1,10 +1,16 @@
 # AI with Martin
 
-[Run the bakery shift](https://ai-with-martin.vercel.app/) · [Print the three-page kit](site/guide.pdf) · [Teach the workshop](site/facilitator.md)
+[Choose a case](https://ai-with-martin.vercel.app/#cases) · [Research and trial plan](research.md) · [Print the three-page kit](site/guide.pdf) · [Teach the workshop](site/facilitator.md)
 
-A baker has twenty orders. A second copy of the same ticket lands by email. Is that six more croissants? The opening exercise asks visitors to review three example AI drafts against the original orders before the team starts baking.
+Choose a job, make a decision and change a single record. Each case has two versions, a prompt for each version, a checked example answer and a reusable template. [Download the practice kit](site/practice.txt) to run the exercise offline.
 
-## Use it in a shop or class
+| Practice | First question | What changes? |
+| --- | --- | --- |
+| [Painting quotes](https://ai-with-martin.vercel.app/case.html?job=paint) | Do the quotes include the same work? | Per frame becomes per hour. |
+| [Custom cake](https://ai-with-martin.vercel.app/case.html?job=cake) | Did staff accept the spelling change? | The reply only acknowledges receipt. |
+| [Shirt proof](https://ai-with-martin.vercel.app/case.html?job=shirts) | Does the size mix match the revision? | The proof already includes the swap. |
+
+## Original 30-minute bakery workshop
 
 1. Start with [Would you send this?](../customer-reply/). Compare the draft with its source.
 2. Give the [fictional tickets](site/orders.csv) to a partner. Flag repeat orders, missing times and price requests. Compare your answers with the site.
@@ -18,7 +24,7 @@ The simulation runs entirely in the browser. No sign-in, API key, analytics or f
 From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory site` and open [localhost](http://127.0.0.1:8000/).
 
 - Run `node check.mjs` to verify the fixtures, counts and teaching materials.
-- After editing the lessons or orders, run `node exports.mjs` to regenerate the text and CSV downloads.
+- After editing the lessons, cases or orders, run `node exports.mjs` to regenerate both text downloads and the CSV.
 - Run `python3 build_guide.py` with ReportLab 4.4.10 to rebuild the worksheet, agenda and answer key.
 - Deploy only `site/` as static files. The separate GitHub Pages branch serves the original customer reply exercise. Keep both exercises available.
 

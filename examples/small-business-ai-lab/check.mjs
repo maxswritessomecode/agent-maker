@@ -33,3 +33,37 @@ const csv=readFileSync(new URL('site/orders.csv',import.meta.url),'utf8');
 assert.equal(csv.trim().split('\n').length,21);
 for(const order of board) assert.ok(csv.includes('"'+order.id+'"'));
 console.log('Bakery examples, totals, answer boundaries and eight prompt exports passed.');
+
+import {cases,prompt,records} from './site/cases.mjs';
+const kit=readFileSync(new URL('site/practice.txt',import.meta.url),'utf8');
+const index=readFileSync(new URL('site/index.html',import.meta.url),'utf8');
+const research=readFileSync(new URL('research.md',import.meta.url),'utf8');
+const key={paint:[1,2],cake:[1,2],shirts:[0,2]};
+assert.deepEqual(cases.map(c=>c.id),Object.keys(key));
+for(const c of cases){
+  const [original,changed]=[records(c),records(c,true)];
+  assert.equal(original.length,4);
+  assert.equal(original.filter((r,i)=>r.text!==changed[i].text).length,1);
+  assert.ok(index.includes('case.html?job='+c.id)&&index.includes(c.title));
+  assert.ok(c.links.length>=3 && c.links.every(([,href])=>research.includes(href)));
+  assert.deepEqual(c.versions.map(v=>v.correct),key[c.id]);
+  const blank=prompt(c,false,true);
+  assert.ok(kit.includes(blank));
+  for(const [i,v] of c.versions.entries()){
+    const sample=prompt(c,!!i);
+    assert.ok(kit.includes(sample)&&kit.includes(v.draft)&&kit.includes(v.reasoning));
+    for(const r of records(c,!!i)) {
+      assert.ok(sample.includes(r.text));
+      assert.ok(!blank.includes(r.text));
+    }
+    assert.ok(!sample.includes(v.draft)&&!sample.includes(v.verdict));
+  }
+}
+assert.equal(5150-(4800+2*120),110);
+assert.ok(cases[0].versions[0].reasoning.includes('$5,040'));
+assert.ok(cases[0].versions[1].verdict.includes('unknown'));
+assert.ok(cases[1].versions[0].draft.includes('Happy 40th, Anna!'));
+assert.ok(cases[1].versions[1].draft.includes('Pause lettering'));
+assert.equal(8+16+16+8,8+12+20+8);
+assert.ok(cases[2].versions[0].draft.includes('M 12, L 20'));
+console.log('All three cases, six outcomes, citations, prompt boundaries and offline kit passed.');

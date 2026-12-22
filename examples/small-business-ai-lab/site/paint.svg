@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="154" viewBox="0 0 260 154" role="img" aria-labelledby="paint-title paint-desc" stroke-linecap="round" stroke-linejoin="round">
+  <title id="paint-title">A fresh coat of cobalt</title>
+  <desc id="paint-desc">An open can of blue paint, a broad brush and a fan of color swatches.</desc>
+  <defs>
+    <style>
+      .ink{fill:#132c59}.blue{fill:#234cde}.paper{fill:#fffaf0}.gold{fill:#ffbc46}
+      .line{stroke:#132c59;stroke-width:2.8}.fine{stroke:#132c59;stroke-width:1.7}
+      .lit{stroke:#fffaf0;stroke-width:2;fill:none}.cut{stroke:#234cde;stroke-width:2.2;fill:none}
+    </style>
+    <pattern id="paint-shade" width="4.5" height="4.5" patternUnits="userSpaceOnUse">
+      <path d="M-1 5.5 5.5-1M3.5 5.5 5.5 3.5M-1 1 1-1" stroke="#132c59" stroke-width="1.1"/>
+    </pattern>
+    <path id="paint-spark" class="blue" d="M0-13C.5-4 3-1 10 0 2 1 .5 4 0 13-.5 5-3 1-10 0-3-1-.5-4 0-13Z"/>
+  </defs>
+  <ellipse cx="127" cy="130" rx="75" ry="5" class="ink"/>
+  <path d="M67 135H49m27 4h56m16 0h9m14-1h13" class="cut"/>
+  <use href="#paint-spark" transform="translate(48 52) scale(.85)"/>
+  <use href="#paint-spark" transform="translate(67 40) scale(.5)"/>
+  <use href="#paint-spark" transform="translate(212 87) scale(1.05)"/>
+  <path d="M94 31 87 22m18 6-1-11m13 12 5-9" class="cut"/>
+  <!-- A fan of sample colors -->
+  <g transform="translate(90 118) rotate(-53)">
+    <path d="M-11 0V-58H11V0Z" class="paper line"/>
+    <path d="M-8-55H8V-41H-8Z" class="blue"/>
+    <path d="M-8-38H8V-24H-8Z" fill="#234cde" opacity=".45"/>
+  </g>
+  <g transform="translate(92 119) rotate(-25)">
+    <path d="M-11 0V-63H11V0Z" class="paper line"/>
+    <path d="M-8-60H8V-45H-8Z" class="gold"/>
+    <path d="M-8-42H8V-27H-8Z" fill="#ffbc46" opacity=".5"/>
+  </g>
+  <!-- Tin and folded wire bail -->
+  <path class="line paper" d="M75 54V116C75 137 163 137 163 116V54Z"/>
+  <path d="M77 57V117Q81 125 91 125V59Z" fill="url(#paint-shade)" opacity=".65"/>
+  <path class="blue" d="M78 90Q87 97 106 97L104 112Q88 112 78 105ZM161 90Q151 97 132 97L134 112Q152 112 161 105Z"/>
+  <path d="M75 110C75 130 163 130 163 110" class="fine" fill="none"/>
+  <path d="M75 70C55 84 56 108 92 126" class="line" fill="none"/>
+  <circle cx="76" cy="72" r="4" class="gold line"/>
+  <ellipse cx="119" cy="53" rx="45" ry="14" class="line paper"/>
+  <ellipse cx="119" cy="53" rx="39" ry="9" class="line blue"/>
+  <path d="M97 56Q115 50 132 53m6 1 4 1" class="lit"/>
+  <path class="blue" d="M85 58Q101 62 125 60L148 57 151 63V80C151 89 141 89 141 81V75C141 68 134 69 134 76V80C134 87 124 88 124 79V72Q124 66 116 67C103 67 106 74 105 81 105 91 93 91 93 81V72Q93 65 85 63Z"/>
+  <path d="M99 76V80M146 70V77" class="lit"/>
+  <path d="M119 83C112 95 104 99 104 106A15 15 0 0 0 134 106C134 99 126 95 119 83Z" class="line gold"/>
+  <path d="M111 105Q110 111 116 113" class="lit"/>
+  <!-- Broad brush resting in a small pool -->
+  <path class="blue line" d="M120 133C117 128 137 129 142 125 150 117 161 125 175 123 185 123 180 129 195 128 211 130 211 136 176 136Z"/>
+  <g transform="translate(152 123) rotate(24)">
+    <path class="gold line" d="M-18-53C-16-65-3-62-5-74L-8-101C-9-115 9-115 8-101L5-74C3-62 16-65 18-53Z"/>
+    <circle cy="-103" r="3.6" class="paper fine"/>
+    <path d="M-2-94-1-80" class="lit"/>
+    <path class="gold line" d="M-18-39V0L-11-1-2 1 6-1 18 1V-39Z"/>
+    <path d="M-12-32-12-14M-6-32V-22M0-32V-13M6-32V-20M12-32V-18" class="fine" fill="none"/>
+    <path class="blue" d="M-16.6-19Q-12-24-9-19C-6-14-3-27 2-21S9-14 11-18Q14-23 16.6-21V-.5L6-2-2 0-11-2-16.6-1.5Z"/>
+    <path d="M-10-14V-6M-5-11V-7" class="lit"/>
+    <path class="paper line" d="M-19-55H19V-34H-19Z"/>
+    <path d="M-18-50H18M-18-39H18" class="fine"/>
+    <circle cx="-12" cy="-44.5" r="2.5" class="ink"/>
+    <circle cx="12" cy="-44.5" r="2.5" class="ink"/>
+  </g>
+  <ellipse cx="217" cy="133" rx="5" ry="2.5" class="blue"/>
+</svg>

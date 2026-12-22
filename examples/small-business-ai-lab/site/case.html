@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf8ef">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Practice a decision · AI with Martin</title>
+  <meta name="description" content="Compare four fictional records, make a call, then change one detail. Take a reusable ChatGPT prompt back to your own business.">
+  <meta property="og:image" content="https://ai-with-martin.vercel.app/share.png">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="cases.css">
+  <script type="module" src="practice.mjs"></script>
+</head>
+<body id="top" class="practicePage">
+  <a class="skip" href="#question">Skip to the decision</a>
+  <header class="wrap">
+    <a class="wordmark" href="./"><img src="mark.svg" width="40" height="40" alt="">AI with Martin</a>
+    <a class="back" href="./#cases">← All cases</a>
+  </header>
+  <main class="wrap" id="case">
+    <noscript>Turn on JavaScript for the interactive exercise or use the <a href="practice.txt">plain-text kit</a>.</noscript>
+    <div class="scene">
+      <div>
+        <div class="kicker" id="industry"></div>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+      </div>
+      <img id="illustration" width="260" height="154" alt="">
+    </div>
+    <div class="experiment">
+      <div class="records">
+        <div class="sectionTag">01 &nbsp; Read the records</div>
+        <ol id="records"></ol>
+        <div class="version">
+          <button role="switch" aria-checked="false" id="toggle" aria-describedby="changeNote"><span class="track"></span><span id="switchLabel"></span></button>
+          <p id="changeNote" aria-live="polite"></p>
+        </div>
+      </div>
+      <section class="call" aria-labelledby="question">
+        <div class="sectionTag">02 &nbsp; Make the call</div>
+        <h2 id="question"></h2>
+        <div id="choices"></div>
+        <div id="result" hidden></div>
+        <div class="assist">
+          <b>What would ChatGPT say?</b>
+          <p>Paste this case into a fresh chat and compare its answer with yours. The prompt includes the four records.</p>
+          <button id="sample" class="cta">Copy case prompt</button>
+          <details id="promptPreview"><summary>Read prompt</summary><textarea id="example" aria-label="Full case prompt" readonly></textarea></details>
+          <div role="status" class="copied" id="sampleStatus"></div>
+        </div>
+      </section>
+    </div>
+    <section class="take" id="take">
+      <div>
+        <div class="sectionTag">03 &nbsp; Take it to work</div>
+        <h2>Would this help you?</h2>
+        <p><b>When it helps</b> <span id="fit"></span></p>
+        <p><b>When to skip it</b> <span id="skip"></span></p>
+        <details id="evidence"><summary>Why we chose this case</summary><p id="why"></p><ul id="links"></ul>
+          <a class="help" href="https://github.com/maxswritessomecode/agent-maker/blob/main/examples/small-business-ai-lab/research.md">Read the research notes ↗</a>
+        </details>
+      </div>
+      <div class="keep">
+        <h3>Try a finished job first.</h3>
+        <p>Use a made-up example or an approved, redacted record. Remove names and private details. Replace the brackets before pasting.</p>
+        <textarea id="blank" aria-label="Reusable prompt template" readonly></textarea>
+        <button class="cta" id="template">Copy blank template</button>
+        <div role="status" class="copied" id="templateStatus"></div>
+        <p>Check every claim against the originals. Include review time when you compare with your usual method.</p>
+      </div>
+    </section>
+    <aside class="more"><a href="practice.txt" download>Download all three cases ↓</a><a id="nextCase"></a></aside>
+  </main>
+  <footer><div class="wrap"><small>Fictional records and written answer keys by Martin Shin. No live AI runs here.</small><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

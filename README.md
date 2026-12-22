@@ -8,7 +8,7 @@ A bakery customer asks to pay at pickup. The draft says yes. Did the shop agree?
 
 **[AI with Martin](https://ai-with-martin.vercel.app/)** · [Workshop source](examples/small-business-ai-lab/) · [Teacher’s kit](examples/small-business-ai-lab/site/guide.pdf)
 
-Run a morning shift with 20 fictional orders. Check an assistant’s work, then try one of eight ChatGPT exercises for small businesses.
+Check a painting quote, a custom cake order or a shirt proof. Change one fact and see if the answer still holds. Read the [research and owner trial plan](examples/small-business-ai-lab/research.md).
 
 ## How Agent Maker works
 
