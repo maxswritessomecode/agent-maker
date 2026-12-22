@@ -120,7 +120,14 @@ nav a,
   align-items: center;
 }
 .hero {
+  /* Longer orders and revealed answers should only grow downward. */
+  align-items: start;
   padding: 64px 0 83px;
+}
+@media (min-width: 801px) {
+  .intro {
+    padding-top: 14px;
+  }
 }
 .label,
 .eyebrow,
