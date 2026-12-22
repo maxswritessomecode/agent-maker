@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Would you send this? · A small business AI workshop with Martin Shin</title>
+    <meta
+      name="description"
+      content="Catch a wrong order, a bad pickup time and a promise the shop never made. Practice checking AI drafts with Martin Shin. Free printable lesson included."
+    />
+    <link rel="canonical" href="https://maxswritessomecode.github.io/agent-maker/" />
+    <meta property="og:title" content="Would you send this?" />
+    <meta
+      property="og:description"
+      content="Try a two-minute exercise in checking AI replies before they reach customers. Three small businesses, three practice rounds."
+    />
+    <meta property="og:image" content="https://maxswritessomecode.github.io/agent-maker/share.png" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#faf8f0" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="workshop.js"></script>
+  </head>
+  <body>
+    <a href="#exercise" class="skip">Skip to exercise</a>
+    <header class="wrap">
+      <a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="" />Martin Shin</a>
+      <nav aria-label="Main">
+        <a href="#teach">Workshop</a><a href="#notes">Field notes</a
+        ><a
+          class="github"
+          href="https://github.com/maxswritessomecode/agent-maker/tree/main/examples/customer-reply"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="wrap hero" aria-labelledby="title">
+        <div class="intro">
+          <div class="eyebrow"><span class="dot"></span> Small business AI workshop</div>
+          <h1 id="title">Would you<br /><em>send this?</em></h1>
+          <p class="lead">AI wrote a customer reply. It sounds polite. It also gets three things wrong.</p>
+          <p class="task">Check the draft against the shop record. Tap each phrase you’d change.</p>
+          <div role="group" aria-label="Select a practice case" class="cases">
+            <button aria-pressed="true" data-case="0">Bakery</button
+            ><button aria-pressed="false" data-case="1">Bike shop</button
+            ><button aria-pressed="false" data-case="2">Florist</button>
+          </div>
+          <p class="small">2 minutes · Fictional examples · No sign-in</p>
+        </div>
+        <div id="exercise" class="desk" tabindex="-1" aria-label="Check the reply">
+          <div class="sheet">
+            <div class="order-head">
+              <div>
+                <div class="label" id="number">Order 01 / 03</div>
+                <h2 id="shop">Corner Bakery</h2>
+              </div>
+              <div class="drawing" id="art" aria-hidden="true"></div>
+            </div>
+            <div class="source">
+              <div class="label">Customer message</div>
+              <p id="customer"></p>
+              <div class="label">Shop record</div>
+              <p id="record"></p>
+            </div>
+            <div class="draft">
+              <div class="draft-top">
+                <div class="label">AI draft</div>
+                <span id="count"></span>
+              </div>
+              <p id="phrases"></p>
+              <div class="hint" role="status" id="feedback"></div>
+              <div class="controls">
+                <button class="under" id="reset">Start over</button
+                ><button id="reveal">Show the corrections <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <div id="answer" hidden>
+              <div class="label">One possible reply</div>
+              <p id="reply"></p>
+              <details>
+                <summary>Why these edits?</summary>
+                <ul id="reasons"></ul>
+              </details>
+              <button class="next" id="next">Try the next case →</button>
+            </div>
+            <noscript
+              >The exercise needs JavaScript. <a href="workshop.pdf">Try it on paper instead.</a></noscript
+            >
+          </div>
+        </div>
+      </section>
+      <section class="teach" id="teach">
+        <div class="wrap split">
+          <div>
+            <div class="eyebrow">Take it to your team · 45 minutes</div>
+            <h2>Pass the check<br />to someone else.</h2>
+            <p>
+              Work through the bakery order together. Then switch roles. Give your teammate a fresh case and
+              ask them to show where each promise came from.
+            </p>
+            <a class="download" href="workshop.pdf" download
+              >Get the worksheet <span aria-hidden="true">↓</span></a
+            >
+            <small>Two-page PDF with a facilitator’s guide and answer key</small>
+          </div>
+          <div class="prompt">
+            <div class="label">Try this in ChatGPT</div>
+            <blockquote id="prompt">
+              Use only the shop record to confirm details. Separate what the customer requested from what
+              the shop approved. List anything I need to check. Then draft a short reply in plain English.
+              Leave out unconfirmed promises. Give me a draft to review and stop there.
+            </blockquote>
+            <button id="copy">Copy prompt + bakery case</button>
+            <div id="copy-state" role="status"></div>
+            <textarea aria-label="Prompt with practice case" id="fallback" readonly hidden></textarea>
+            <p class="fine">
+              The button copies fictional practice material. Paste it into your own chat and compare the
+              response with the record. Keep real customer details out of practice sessions.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="notes" class="wrap notes">
+        <div class="eyebrow">Field notes / Martin Shin</div>
+        <h2>Where I learned to check.</h2>
+        <p class="byline">
+          I build tools for everyday work. These are two mistakes that changed how I test them.
+        </p>
+        <div class="stories">
+          <article>
+            <div class="label">01 / Dictation</div>
+            <h3>I said one sentence.<br />The editor added another.</h3>
+            <p>
+              I built a Mac app that transcribes my voice and uses a local AI model to tidy the text. One
+              day the editor pasted its explanation above my words.
+            </p>
+            <p>
+              I added a check. If the editor adds words or changes their order, the app keeps the original
+              transcript. I replayed the failure and tested that it could still remove a filler word.
+            </p>
+            <p>Here’s the catch. Dropping “not” can reverse the meaning and still pass that check.</p>
+            <details>
+              <summary>Try the word check</summary>
+              <div class="mini">
+                <p>Original · “Um, pickup is not confirmed.”</p>
+                <p>Choose an edit and see whether a word-order check catches it.</p>
+                <button data-edit="Um, pickup is not confirmed. Let me explain.">Add an explanation</button>
+                <button data-edit="Pickup is confirmed.">Remove “not”</button>
+                <button data-edit="Pickup is not confirmed.">Remove the filler</button>
+                <p class="result" id="word-result" role="status"></p>
+              </div>
+            </details>
+          </article>
+          <article>
+            <div class="label">02 / BidGuard prototype</div>
+            <h3>The quantity stayed at one.<br />The part changed.</h3>
+            <p>
+              I built a prototype to compare a bid with a revised schedule. In two public road project
+              documents, line 13 calls for one inlet both times. The required model changed from DI-3C to
+              DI-4C.
+            </p>
+            <div class="comparison">
+              <div><span>First schedule</span><strong>1 × DI-3C</strong></div>
+              <div><span>Revised schedule</span><strong>1 × DI-4C</strong></div>
+            </div>
+            <p>
+              Comparing counts alone misses that substitution. The tool flags it and leaves the price open
+              for an estimator. I used a sample estimate, so I can’t claim a contractor saved money.
+            </p>
+            <details>
+              <summary>Check the original documents</summary>
+              <p>
+                City of Danville, Virginia. South Boston Road, IFB 25-26-045. Look for line 13 on sheet PP-5
+                in each PDF.
+              </p>
+              <a
+                href="https://danvilleva.gov/DocumentCenter/View/35281/25-26-045-SouthBostonRd-Add1-260218-Final-Post?bidId=#page=6"
+                >First schedule, page 6 ↗</a
+              >
+              <a
+                href="https://danvilleva.gov/DocumentCenter/View/35357/25-26-045-SouthBostonRd-Add2-260305?bidId=#page=5"
+                >Revised schedule, page 5 ↗</a
+              >
+            </details>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div>
+        <strong>Martin Shin</strong>
+        <p>
+          Independent teaching materials. The practice replies are prewritten. This page runs in your
+          browser.
+        </p>
+      </div>
+      <div>
+        <a href="https://www.linkedin.com/in/martinsprofile/">LinkedIn ↗</a
+        ><a href="https://github.com/maxswritessomecode">GitHub ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>
