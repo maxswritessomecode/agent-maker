@@ -6,7 +6,7 @@ A 30-minute workshop by Martin Shin for owners and the people who open the shop.
 
 ## Before the doors open
 
-Open [the 20-order bakery exercise](https://ai-with-martin.vercel.app/#shift) and the first four guides. Have pens and paper ready. To save time, run the **Build a bakery pickup board** guide before the session and keep the private preview open. Building a Site uses account allowance. Use a sketch if you prefer.
+Open [the 20-order bakery exercise](https://ai-with-martin.vercel.app/#shift) and the [four original counter prompts](https://ai-with-martin.vercel.app/counter.txt). Have pens and paper ready. To save time, run the **Build a bakery pickup board** guide before the session and keep the private preview open. Building a Site uses account allowance. Use a sketch if you prefer.
 
 Work in pairs. One person runs the counter and one checks the slips. Use fictional details throughout. No one needs to connect an inbox, schedule anything, invite a coworker or publish a Site. If a feature is unavailable, have the pair play both roles on paper.
 

@@ -124,6 +124,10 @@ for(const t of ['All','Dots','Tasks','Space','Sites']){
   b.onclick=()=>filter(t);document.querySelector('.filters').append(b);
 }
 function route(){
+  if(['#cases','#shift'].includes(location.hash)){
+    $('basics').open=true;
+    document.querySelector(location.hash).scrollIntoView({block:'start'});
+  }
   if(/^#guide-[1-8]$/.test(location.hash)){
     const guide=lessons[Number(location.hash.slice(-1))-1];
     showPrompt(guide);

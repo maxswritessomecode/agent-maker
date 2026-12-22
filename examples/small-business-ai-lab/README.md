@@ -1,6 +1,18 @@
 # AI with Martin
 
-## Teach one job in 30 minutes
+## Working tools
+
+Start with a deadline, a stack of messages and a decision someone has to put in writing. Try each worksheet in your browser. Then compare it with a draft from ChatGPT. Choose **My own job** for a blank prompt. Replace the placeholders with approved, redacted records.
+
+| Try a job | Save the result | Change one assumption |
+| --- | --- | --- |
+| [Wholesale bakery](https://ai-with-martin.vercel.app/bake.html) | Oven loads and two packing lists | Move a 36-piece request to the second van or start one cycle earlier. |
+| [Contractor](https://ai-with-martin.vercel.app/change.html) | Internal change log and billable amount | Approve labor only. See what still needs an answer. |
+| [Wedding florist](https://ai-with-martin.vercel.app/flowers.html) | Purchase worksheet with full bunches and shortages | Compare the signed guest count with the first quote, then price a substitute. |
+
+[Teach any one of these jobs in 30 minutes](site/teach.txt). Keep the original and edited plans separate. Reports reflect the current worksheet. The prompt’s answer key stays tied to the original example. [Eight additional prompts](site/prompts.txt) cover supplier credits, print bids, load-in schedules, equipment rentals, photo delivery, product returns, repairs and class costs.
+
+## Guided workshops
 
 Pick a workshop with an owner. Try the demo, change one detail, then hand the controls to a teammate. Ask them to show you which original fact supports their decision.
 
@@ -10,7 +22,7 @@ Pick a workshop with an owner. Try the demo, change one detail, then hand the co
 | [Grooming salon](https://ai-with-martin.vercel.app/groom.html) | A handoff board from a sample spreadsheet | Does a correction affect only the right dog when two share a name? |
 | [Ceramics studio](https://ai-with-martin.vercel.app/pottery.html) | A weekday offer and a tracker for potential customers | Can a public page establish that a group is free on Tuesday? |
 
-[Download all three workshops](https://ai-with-martin.vercel.app/workshops.zip), unzip the folder and open `index.html`. The demos, prompts, handouts and [teaching plans](site/host.txt) work offline. ChatGPT and external references need a connection. Read-aloud depends on installed voices. Refreshing clears practice changes, so save any exports first.
+[Download all six tools and workshops](https://ai-with-martin.vercel.app/workshops.zip), unzip the folder and open `index.html`. The demos, prompts, handouts and [teaching plans](site/host.txt) work offline. ChatGPT and external references need a connection. Read-aloud depends on installed voices. Refreshing clears practice changes, so save any exports first.
 
 Use the shop’s existing handbook, booking software or sales list if it already covers the job. These examples use fictional records. We have yet to test them with owners. For a trial, compare the time and errors of both methods on the same approved sample, including human review.
 
@@ -30,7 +42,7 @@ Choose a job, make a decision and change a single record. Each case has two vers
 
 1. Start with [Would you send this?](../customer-reply/). Compare the draft with its source.
 2. Give the [fictional tickets](site/orders.csv) to a partner. Flag repeat orders, missing times and price requests. Compare your answers with the site.
-3. Try one of the [eight prompts](site/prompts.txt). Dots can sort a batch, Tasks can remind the opener, Space can hold a handoff and Sites can host a practice board. Use the guide’s new batch of slips separately from the opening shift.
+3. Try one of the [original counter prompts](site/counter.txt). Dots can sort a batch, Tasks can remind the opener, Space can hold a handoff and Sites can host a practice board. Use the guide’s new batch of slips separately from the opening shift.
 4. Change one fact. Check whether the answer changes in the right place. Include review time when comparing the result with working by hand.
 
 The simulation runs entirely in the browser. No sign-in, API key, analytics or form submissions. The public demo uses authored examples. It runs no models and connects to no customer systems. Trying a prompt in ChatGPT is a separate choice, subject to feature availability and usage limits.
@@ -39,7 +51,7 @@ The simulation runs entirely in the browser. No sign-in, API key, analytics or f
 
 From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory site` and open [localhost](http://127.0.0.1:8000/).
 
-- After changing a workshop module, shared styles or templates, run `node build-workshops.mjs` (Node 22+ and Python 3). It rebuilds three HTML pages, the lesson downloads, host notes and the offline ZIP.
+- After changing a workshop module, shared styles or templates, run `node build-workshops.mjs` (Node 22+ and Python 3). It rebuilds six HTML pages, lesson downloads, teaching plans and the offline ZIP.
 - Run `node check.mjs` to verify the fixtures, counts and teaching materials.
 - After editing the lessons, cases or orders, run `node exports.mjs` to regenerate both text downloads and the CSV.
 - Run `python3 build_guide.py` with ReportLab 4.4.10 to rebuild the worksheet, agenda and answer key.

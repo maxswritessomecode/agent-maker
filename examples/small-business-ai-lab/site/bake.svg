@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 154" width="260" height="154" fill="none" stroke="#15326e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>A tray of golden croissants</title>
+<defs><g id="roll">
+<path fill="#ffd456" d="M3 44Q-3 29 10 21Q7 11 24 10Q27 1 40 2Q56 1 58 11Q72 10 74 23Q87 29 78 44Q70 37 60 36Q54 40 46 35Q40 38 32 35Q23 39 19 35Q9 37 3 44Z"/>
+<path d="M10 21Q19 21 19 35M24 10Q31 15 32 35M58 11Q49 18 46 35M74 23Q64 24 60 36"/>
+<path d="M34 9Q40 7 47 10M18 16L21 17M61 17L65 19" stroke="#fffbea" stroke-width="5"/>
+</g></defs>
+<ellipse cx="133" cy="134" rx="106" ry="6" fill="#12326d" stroke="none"/>
+<path d="M34 32L202 15Q211 14 214 24L242 108L240 119L54 136L22 53Q16 36 34 32Z" fill="#244ed5"/>
+<path d="M30 39L206 22L234 104L57 121Z" fill="#fff9e8"/>
+<g transform="translate(40 43) rotate(-6) skewX(11) scale(.93 .81)"><use href="#roll"/><use href="#roll" x="90"/><use href="#roll" y="47"/><use href="#roll" x="90" y="47"/></g>
+<path d="M74 23q-11-6-4-16M86 21q-9-5-3-15M140 13l4-10M150 15l10-7M223 13l9-9M228 22l14-1M230 31l9 3M15 112l11-6M21 121l11-2"/>
+</svg>

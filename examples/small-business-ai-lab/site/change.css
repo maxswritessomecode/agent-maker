@@ -1,0 +1,59 @@
+.change{--rule:#d6d9cb;container-type:inline-size;overflow-wrap:anywhere;background:#fffefa;border-radius:16px;border:1px solid var(--line);color:var(--ink);font-size:16px;line-height:1.42;font-variant-numeric:tabular-nums}
+.change p{font-size:15px;line-height:1.45;letter-spacing:0}
+.change h3{font-size:clamp(30px,4.5cqw,44px);margin:5px 0 0}
+.change h4{font:400 26px/1.12 var(--serif);letter-spacing:-.03em;margin:0}
+.change .ch-label{font-size:11px;text-transform:uppercase;font-weight:750;letter-spacing:.1em;color:#2443b3}
+.change .ch-top,.change .ch-actions,.change .ch-split{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.change .ch-top{padding:22px 3.3%}
+.change button,.change summary{cursor:pointer;color:var(--blue);font-size:15px;font-weight:650;padding:10px 0}
+.change button:hover,.change summary:hover{text-decoration:underline;text-underline-offset:4px}
+.change .ch-totals{display:grid;grid-template-columns:repeat(3,1fr);background:#e6edff}
+.change .ch-totals div{padding:18px 10%;font-size:15px;font-weight:600}
+.change .ch-totals div:nth-child(2){background:var(--blue);color:white}
+.change .ch-totals div:last-child{background:#ffe7a4}
+.change .ch-totals strong{display:block;font-size:clamp(26px,4.2cqw,44px);letter-spacing:-.045em;line-height:1.2}
+.change .ch-pad{padding:0 3.3% 22px}
+.change .ch-file{border-bottom:1px solid var(--rule)}
+.change .ch-file summary{padding:17px 0}
+.change .ch-file summary span{float:right;color:var(--muted);font-size:14px;font-weight:400}
+.change .ch-file dl>div{padding:10px 0;display:grid;grid-template-columns:31% 1fr;gap:6px;font-size:15px;border-top:1px solid var(--rule)}
+.change .ch-file dt b{display:inline-block;background:#e6edff;padding:2px 6px;margin-right:5px}
+.change dd{margin:0}
+.change .ch-grid{display:grid;grid-template-columns:38% 1fr;gap:4%;padding:25px 0}
+.change .ch-entry{background:#f7f5ec;border-radius:11px;padding:21px}
+.change .ch-entry h4{margin:8px 0 12px}
+.change label{display:block;font-weight:650;font-size:14px;min-width:0}
+.change .ch-select{margin:17px 0 12px}
+.change input,.change select{width:100%;min-width:0;display:block;height:44px;font:400 16px/1.2 Arial,sans-serif;border:1px solid #91998e;border-radius:6px;padding:0 8px;margin-top:4px;background:white;color:var(--ink)}
+.change input:invalid{border:2px solid #a13f03}
+.change .ch-fields{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.change .ch-note,.change .ch-item p,.change .ch-actions span{font-size:14px;color:var(--muted)}
+.change .ch-note{margin:7px 0 12px}
+.change [data-ch=cost]{border-top:1px solid var(--rule);padding-top:10px;font-size:15px}
+.change [data-ch=cost] .ch-note{margin-bottom:0}
+.change .ch-split{margin:4px 0}
+.change .ch-item{border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 29%;gap:7px;padding:14px 0}
+.change .ch-item div:last-child{text-align:right}
+.change .ch-item p{margin-top:3px}
+.change .ch-bill [data-ch=lines] .ch-split{font-size:19px;margin-top:15px}
+.change .ch-next{padding:16px 20px;border-left:4px solid var(--blue);background:#edf2ff}
+.change .ch-next p{font-size:17px;margin-top:6px;color:var(--ink)}
+.change .ch-actions{justify-content:flex-start;gap:10px 22px;margin-top:21px}
+.change [data-ch=save]{background:var(--blue);color:white;border-radius:27px;padding:13px 20px}
+.change button:disabled,.change select:disabled{opacity:.58;cursor:default}
+@container (max-width:815px){
+  .change .ch-grid{grid-template-columns:100%;gap:22px;padding:16px 0}
+  .change .ch-totals div{padding:15px 7%}
+}
+@container (max-width:580px){
+  .change .ch-pad,.change .ch-top{padding-inline:14px}
+  .change .ch-top{gap:4px;padding-block:14px 6px}
+  .change .ch-totals{display:block}
+  .change .ch-totals div{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;font-size:14px}
+  .change .ch-totals strong{font-size:23px}
+  .change .ch-file dl>div{grid-template-columns:100%}
+  .change .ch-entry,.change .ch-next{padding:14px}
+  .change .ch-item{grid-template-columns:1fr 35%}
+  .change .ch-item p{font-size:13px}
+  .change .ch-file summary span{display:none}
+}

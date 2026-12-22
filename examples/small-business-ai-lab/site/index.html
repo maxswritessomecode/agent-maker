@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#fbf8ef">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>AI with Martin · Hands-on ChatGPT lessons for small businesses</title>
-  <meta name="description" content="Train a café team in two languages, build a grooming app or research potential group bookings. Free ChatGPT workshops and take-home tools by Martin Shin.">
-  <meta property="og:title" content="AI with Martin · A little less busywork">
-  <meta property="og:description" content="Try three guided ChatGPT workshops for small business owners. Build something useful, then teach a teammate.">
+  <meta name="description" content="Build a bake schedule, reconcile a job invoice or turn a revised wedding order into a purchasing list. Free ChatGPT workshops and tools for small businesses.">
+  <meta property="og:title" content="AI with Martin · Working tools for small businesses">
+  <meta property="og:description" content="Take a sample order from messy notes to a checked, downloadable plan. Try the same job in ChatGPT.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ai-with-martin.vercel.app/share.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,28 +21,59 @@
   <script type="module" src="lab.mjs"></script>
 </head>
 <body id="top">
-  <a href="#workshops" class="skip">Skip to workshops</a>
+  <a href="#tools" class="skip">Skip to tools</a>
   <header><div class="wrap">
     <a class="wordmark" href="#top"><img src="mark.svg" alt="" width="40" height="40">AI with Martin</a>
-    <nav aria-label="Main"><a href="#workshops">Workshops</a><a href="#cases">Quick cases</a><a href="#guides">Prompts</a><a href="#workshop">Teach</a></nav>
+    <nav aria-label="Main"><a href="#tools">Tools</a><a href="#workshops">Workshops</a><a href="#guides">Prompts</a><a href="#workshop">Teach</a></nav>
     <a href="#about" class="aboutLink">About <span aria-hidden="true">↘</span></a>
   </div></header>
   <main>
     <section class="hero wrap" aria-labelledby="headline">
       <div>
-        <div class="kicker"><svg viewBox="0 0 36 26" width="34" height="26" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path fill="#ffcf45" d="M8 21a10 10 0 0 1 20 0Z"/><path d="M2 21h32M18 3v4M6 8l3 3m21-3-3 3M2 15l3 1m28-1-3 1M11 25h14"/></g></svg> AI lessons for small businesses</div>
-        <h1 id="headline">A little less <br><em>busywork.<svg viewBox="0 0 360 22" aria-hidden="true" preserveAspectRatio="none"><path d="M5 17Q143 -2 351 9M88 19Q186 8 289 14" fill="none" stroke="#ffc437" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
-        <p>Learn to use ChatGPT to train a new hire, build a small app or find your next customer. Try a working example and take it back to your shop.</p>
-        <div class="actions"><a class="cta" href="#workshops">Pick a workshop <span aria-hidden="true">→</span></a><small>Free demos · No sign-in</small></div>
+        <div class="kicker"><svg viewBox="0 0 36 26" width="34" height="26" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path fill="#ffcf45" d="M8 21a10 10 0 0 1 20 0Z"/><path d="M2 21h32M18 3v4M6 8l3 3m21-3-3 3M2 15l3 1m28-1-3 1M11 25h14"/></g></svg> ChatGPT for small businesses</div>
+        <h1 id="headline">Can we fit<br><em>36 more?<svg viewBox="0 0 360 22" aria-hidden="true" preserveAspectRatio="none"><path d="M5 17Q143 -2 351 9M88 19Q186 8 289 14" fill="none" stroke="#ffc437" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
+        <p>A bakery has six orders on the books. A gallery wants three dozen more pastries on the first van. Can you say yes without delaying another customer?</p>
+        <div class="actions"><a class="cta" href="bake.html">Plan the bake <span aria-hidden="true">→</span></a><a class="browse" href="#tools">See all tools ↓</a></div>
       </div>
       <img class="store" src="bakery.svg" width="620" height="490" alt="A blue-striped awning shades a bakery window. A bicycle carries fresh baguettes.">
+    </section>
+    <section id="tools" class="blue" aria-labelledby="plans-title">
+      <div class="wrap catalog">
+        <div class="kicker"><i></i>Working tools</div>
+        <h2 id="plans-title">What changed since the first order?</h2>
+        <p>Read the original messages. Change the numbers. Take a written plan back to the team. Each tool includes the records and a prompt to try in ChatGPT.</p>
+        <div class="caseGrid toolGrid">
+          <a href="bake.html">
+            <img src="bake.svg" width="260" height="154" alt="">
+            <span class="trade">Wholesale bakery</span>
+            <h3>Will it fit on the 6:30 van?</h3>
+            <span>A forwarded order looks new. A correction changes the tray count. Plan oven loads and save a packing list for each van.</span>
+            <b>Build the schedule <span aria-hidden="true">→</span></b>
+          </a>
+          <a href="change.html">
+            <img src="paint.svg" width="260" height="154" alt="">
+            <span class="trade">Contractor</span>
+            <h3>Would you bill $2,904?</h3>
+            <span>Reconcile ten job records. Catch a missed credit, check what was already billed and separate work awaiting price approval from signed changes.</span>
+            <b>Review the invoice <span aria-hidden="true">→</span></b>
+          </a>
+          <a href="flowers.html">
+            <img src="flowers.svg" width="260" height="154" alt="">
+            <span class="trade">Wedding florist</span>
+            <h3>Four more tables. Enough roses?</h3>
+            <span>The guest count changed. Recalculate stems and whole bunches, check the grower’s limit and price a substitute before asking the couple.</span>
+            <b>Plan the purchase <span aria-hidden="true">→</span></b>
+          </a>
+        </div>
+        <div class="catalogFoot"><small>Fictional records · Calculated in your browser · No sign-in</small><a href="workshops.zip" download>Download all tools and workshops ↓</a></div>
+      </div>
     </section>
     <section class="wrap ownerMenu" id="workshops" aria-labelledby="ownerHeading">
       <div class="ownerIntro">
         <div class="kicker"><i></i>Hands-on workshops</div>
         <h2 id="ownerHeading">What would help this week?</h2>
         <p>Start with a working demo. Then follow three prompts in ChatGPT and see if you can handle a new situation on your own.</p>
-        <a class="ownerDownload" href="workshops.zip" download>Take all three offline <span aria-hidden="true">↓</span></a>
+        <a class="ownerDownload" href="workshops.zip" download>Take the workshops offline <span aria-hidden="true">↓</span></a>
         <small>ZIP · Practice tools and teaching notes</small>
       </div>
       <div class="ownerList">
@@ -66,6 +97,32 @@
         </a>
       </div>
     </section>
+    <section id="guides" class="wrap guides" aria-labelledby="guide-title">
+      <div class="kicker"><i></i>Prompt library</div>
+      <h2 id="guide-title">Which records need checking?</h2>
+      <p>Find a missing supplier credit, work out who gets the freight elevator or trace a repair across two visits. Each prompt includes records and a way to check the draft.</p>
+      <div class="filters" role="group" aria-label="Filter by ChatGPT tool"></div>
+      <div class="lessonGrid" id="lessons"></div>
+      <p class="fine">Features vary by plan and workspace. The Space and Sites prompts create private practice materials in your account. Building a Site uses Codex allowance.</p>
+    </section>
+    <section id="workshop" aria-labelledby="workshop-title">
+      <div class="wrap workshop">
+        <div>
+          <div class="kicker"><i></i>Teach a 30-minute workshop</div>
+          <h2 id="workshop-title">Can someone else use your plan?</h2>
+          <p>Give two people the same records. One works by hand, one uses ChatGPT. Swap drafts, check the numbers and count the time spent fixing mistakes.</p>
+          <a class="cta" href="workshops.zip" download>Get the offline kit <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="resources">
+          <a href="teach.txt" download><div><small>Teaching plans and answers</small>Bakery, contractor and florist</div><span aria-hidden="true">↓</span></a>
+          <a href="host.txt" download><div><small>Guided workshops</small>Café, grooming salon and studio</div><span aria-hidden="true">↓</span></a>
+          <a href="prompts.txt" download><div><small>Eight jobs with sample records</small>ChatGPT prompt library</div><span aria-hidden="true">↓</span></a>
+          <a href="#cases"><div><small>For first-time users</small>Short practice cases</div><span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <details class="archive" id="basics">
+      <summary class="wrap">Beginner exercises and printable worksheets</summary>
     <section id="cases" class="blue" aria-labelledby="case-title">
       <div class="wrap catalog">
         <div class="kicker"><i></i>Practice cases</div>
@@ -97,14 +154,6 @@
         <div class="catalogFoot"><small>Fictional jobs · Written answer keys · No live AI</small><a href="practice.txt" download>Get all three cases and templates ↓</a></div>
       </div>
     </section>
-    <section id="guides" class="wrap guides" aria-labelledby="guide-title">
-      <div class="kicker"><i></i>Prompt library</div>
-      <h2 id="guide-title">What’s on your list?</h2>
-      <p>Pick a job for ChatGPT. Each guide starts fresh with its own sample data, a prompt to copy, and a way to check the answer.</p>
-      <div class="filters" role="group" aria-label="Filter by ChatGPT tool"></div>
-      <div class="lessonGrid" id="lessons"></div>
-      <p class="fine">Features vary by plan and workspace. The Space and Sites prompts create private practice materials in your account. Building a Site uses Codex allowance.</p>
-    </section>
     <section id="shift" class="blue" aria-labelledby="demo-title">
       <div class="wrap demo">
         <div class="intro">
@@ -120,24 +169,8 @@
         </div>
       </div>
     </section>
-    <section id="workshop" aria-labelledby="workshop-title">
-      <div class="wrap workshop">
-        <div>
-          <div class="kicker"><i></i>Free workshop kit</div>
-          <h2 id="workshop-title">Bring a coworker.<br>Take half an hour.</h2>
-          <p>One person runs the counter. The other checks the orders. Switch roles and see which details survive the handoff.</p>
-          <a class="cta" href="guide.pdf" download>Download the guide <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="resources">
-          <a href="host.txt" download><div><small>New · 30-minute teaching plans</small>Café, salon and studio</div><span aria-hidden="true">↓</span></a>
-          <a href="#shift"><div><small>Bakery practice · 3 minutes</small>Run the morning shift</div><span aria-hidden="true">↑</span></a>
-          <a href="https://maxswritessomecode.github.io/agent-maker/"><div><small>Warm-up · 2 minutes</small>Would you send this?</div><span aria-hidden="true">↗</span></a>
-          <a href="guide.pdf"><div><small>Print or read · PDF</small>Workshop and worksheet</div><span aria-hidden="true">↗</span></a>
-          <a href="prompts.txt" download><div><small>Take home · Plain text</small>All eight prompts</div><span aria-hidden="true">↓</span></a>
-          <a href="orders.csv" download><div><small>Practice data · CSV</small>The 20 bakery tickets</div><span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-    </section>
+      <div class="wrap oldDownloads"><a href="guide.pdf" download>Bakery worksheet ↓</a><a href="orders.csv" download>20 tickets ↓</a><a href="counter.txt" download>Counter prompts ↓</a><a href="https://maxswritessomecode.github.io/agent-maker/">Practice a customer reply ↗</a></div>
+    </details>
     <section id="about" class="wrap author">
       <div class="kicker"><i></i>About the teacher</div>
       <div><h2>I’m Martin Shin.</h2>

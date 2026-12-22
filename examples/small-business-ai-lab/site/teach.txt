@@ -1,0 +1,46 @@
+AI WITH MARTIN   /   THREE WORKING SESSIONS
+
+Choose one job. Work in pairs for 30 minutes. No sign-in is needed for the calculator or the sample records. ChatGPT is optional. All records, prices and capacity assumptions are fictional.
+
+0–5 min    Ask when the last change came in too late for a verbal handoff. Which written record did someone have to check?
+
+5–12 min   Give one person the sample records. Have them mark what changed, what still counts and which question holds up the work. The other person can try the supplied prompt in a new chat.
+
+12–20 min  Compare both drafts with the source and the worksheet. Check every disputed line and repeat the arithmetic. Write down anything the draft assumed.
+
+20–27 min  Change a constraint. Have the second person run the plan and export a revised copy. Swap copies. Can the next shift use them without a call?
+
+27–30 min  Compare time including review, missing decisions and mistakes. Keep the existing workflow if it does the job better.
+
+WHOLESALE BAKERY    /    Bake schedule and packing list
+
+https://ai-with-martin.vercel.app/bake.html
+
+Choose Leave off to see only confirmed orders. Try each van. Switch back to the first van, then set First load to 04:40 under Oven and packing assumptions. Which counts stay the same?
+
+Check the original figures
+Choose Leave off for the 252 confirmed pieces. Use H18 once. B gets 30 plain, not 36 or 48. The first van needs 84 plain and 48 chocolate, or 11 trays. The second adds 72 and 48. That makes 252 pieces on 21 trays. Trying Gallery on the first van brings that run to 14 trays against 12 available by 06:00. An earlier 04:40 start would work on paper. On the second van, Gallery brings the morning to exactly 24 trays by 07:00. Confirm the later slot with G and the packer before booking.
+
+Use your own order IDs in place of customer names. Remove addresses and private messages. Keep the original export, dated changes and staff confirmations separate. Check the extracted quantities against your order system. This worksheet assumes two compatible products, no proofing delays and two fixed dispatches. If your production software already covers dispatch timing, compare only the exceptions.
+
+CONTRACTOR    /    Change log and billing review
+
+https://ai-with-martin.vercel.app/change.html
+
+Try Labor signed, then Signed in full. What moves from pending to billable? The crew cost stays the same.
+
+Check the original figures
+Four displays total $1,040 under Q4b. Subtract $520 already billed on I08 and $450 on C5. That leaves $70 this week. T17 and P9 describe one job. Its $932 price still needs approval. The crew and materials cost $596 internally.
+
+Take one completed job and replace the sample records with dated, redacted excerpts you have permission to use. Include the previous invoice and your actual review rules. Compare every line to the job file. If your billing software already reconciles these items, use its log and check only the messages outside it.
+
+WEDDING FLORIST    /    Stem counts and purchase worksheet
+
+https://ai-with-martin.vercel.app/flowers.html
+
+Compare Original with Signed revision. Does the shortage affect the tables or just the reserve? What should you ask the couple before the supplier cutoff?
+
+Check the original figures
+Revision B sets 18 bowls. Keep 18 bud vases until the six extras are approved. The designs need 126 blush roses or 139 with reserve. Nine on hand and four bunches of 25 leave 30 missing, including 17 needed for the designs. Buy sheet before any swap — 4 blush, 8 lisianthus, 8 stock and 11 ruscus bunches for $592.50. Two proposed peach bunches add $98.50, bringing the draft to $691.00. Confirm the color and grower availability before noon.
+
+Use a project code. Replace all five notes, both recipes, usable inventory, prices, cutoff, pack sizes and limits with approved, redacted records. Verify the worksheet against the wholesaler’s current quote. If Curate already creates your shopping list, use the prompt to find changes in messages that haven’t made it into the signed plan.

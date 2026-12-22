@@ -2,15 +2,13 @@
 
 Agent Maker helps you decide which parts of your work an AI assistant could handle. It reviews approved examples, suggests up to three recurring tasks and gives you a plan to review before anything runs.
 
-**[Try the two-minute workshop](https://maxswritessomecode.github.io/agent-maker/)** · [Printable exercise](examples/customer-reply/site/workshop.pdf) · [Customer reply example and source](examples/customer-reply/)
+**[AI with Martin](https://ai-with-martin.vercel.app/#tools)** · [Source and teaching notes](examples/small-business-ai-lab/) · [Offline workshop kit](https://ai-with-martin.vercel.app/workshops.zip)
 
-A bakery customer asks to pay at pickup. The draft says yes. Did the shop agree? Try three practice orders, then use the facilitator guide to teach someone else. No install or account needed for the exercise.
+A bakery has room for another 36 pastries across the morning. Can they make the first van? [Try the production planner](https://ai-with-martin.vercel.app/bake.html). Change the start time and check the packing slips against the revised orders.
 
-**[AI with Martin](https://ai-with-martin.vercel.app/)** · [Workshop source](examples/small-business-ai-lab/) · [Teacher’s kit](examples/small-business-ai-lab/site/guide.pdf)
+Two more jobs use the same approach. [Reconcile a contractor’s draft invoice](https://ai-with-martin.vercel.app/change.html) or [price a revised wedding flower order](https://ai-with-martin.vercel.app/flowers.html). All three include the original records, an editable worksheet, printable output and a prompt you can adapt for your own work.
 
-Choose a 30-minute workshop. [Train a café team in two languages](https://ai-with-martin.vercel.app/coffee.html), [build a grooming handoff app](https://ai-with-martin.vercel.app/groom.html) or [find groups for a weekday ceramics class](https://ai-with-martin.vercel.app/pottery.html). Each includes a working demo, three ChatGPT prompts and an exercise you can check yourself. [Take all three offline](https://ai-with-martin.vercel.app/workshops.zip).
-
-Have five minutes? Check a painting quote, a custom cake order or a shirt proof. Change one fact and see if the answer still holds. Read the [research and owner trial plan](examples/small-business-ai-lab/research.md).
+[More workshops](https://ai-with-martin.vercel.app/#workshops) · [Eight prompts for other trades](https://ai-with-martin.vercel.app/#guides) · [Beginner customer reply exercise](https://maxswritessomecode.github.io/agent-maker/) · [Research and trial plan](examples/small-business-ai-lab/research.md)
 
 ## How Agent Maker works
 

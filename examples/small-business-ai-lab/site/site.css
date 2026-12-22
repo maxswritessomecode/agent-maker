@@ -165,3 +165,8 @@ th{color:var(--blue)}.Hold{font-weight:700;color:#a13f03}.ticketNote{background:
   header nav{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.browse,.oldDownloads a{color:var(--blue);font-weight:600;text-decoration:underline}
+.browse{font-size:15px}
+.archive summary{padding:24px 0;color:var(--blue);cursor:pointer;font-weight:650}
+.oldDownloads{display:flex;flex-wrap:wrap;gap:14px 26px;padding:24px 0}

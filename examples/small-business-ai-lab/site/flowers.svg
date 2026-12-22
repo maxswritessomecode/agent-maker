@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 154" width="260" height="154" fill="none" stroke="#163470" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<title>A florist’s low bowl of roses and leaves</title>
+<defs><g id="rose"><path d="M-21 -4Q-24-22-6-20Q7-30 16-16Q30-12 22 5Q26 18 9 20Q-1 30-13 19Q-29 17-21-4Z" fill="currentColor"/>
+<path d="M-21-5Q1-6 6 19M16-16Q21-1 1 5M-6-20Q-17-15-11-5M-7-7Q4-21 12-9M-3-4Q5 0 7-8Q3-12 0-8"/></g></defs>
+<ellipse cx="130" cy="139" rx="82" ry="5" fill="#163470" stroke="none"/>
+<path fill="#97ce97" d="M120 101Q48 113 30 68Q81 65 96 82Q52 40 61 16Q107 39 113 73L137 92Q151 42 202 19Q194 65 171 71Q204 50 234 56Q215 94 148 98Z"/>
+<path d="M122 96L54 79M165 87L211 65M148 84L184 42"/>
+<use href="#rose" x="125" y="32" color="#fff9ed"/><use href="#rose" transform="translate(92 55) rotate(-22)" color="#ff9e96"/>
+<use href="#rose" transform="translate(161 55) rotate(31)" color="#ffcf4b"/><use href="#rose" x="125" y="74" color="#ff9189"/>
+<path d="M75 81H183Q178 116 139 119V130L158 133V139H102V133L120 130V119Q82 116 75 81Z" fill="#2753d9"/>
+<path d="M85 89H171M127 119H134" stroke="#fff9ee" stroke-width="4"/>
+<path d="M50 40l-9-9M46 51l-18-2M204 102l11 1M201 112l8 7"/>
+</svg>

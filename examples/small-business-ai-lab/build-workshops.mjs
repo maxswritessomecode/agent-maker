@@ -1,3 +1,4 @@
+import "./build-plans.mjs";
 // Generate readable HTML, plain-text handouts and the self-contained classroom kit.
 // Run from this directory with Node 22+ and Python 3. Never include account links or inputs.
 import {writeFileSync} from 'node:fs';

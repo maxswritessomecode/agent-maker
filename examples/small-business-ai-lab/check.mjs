@@ -90,3 +90,40 @@ for(const [slug,correct] of Object.entries(workshops)){
   }
 }
 console.log('Three workshop pages, nine prompts, teaching plans, citations and answer keys passed.');
+
+import {plan} from './site/bake.mjs';
+const confirmed=[[36,18],[30,18],[18,12],[30,18],[18,18],[24,12]].map((qty,i)=>({wave:i<3?0:1,qty}));
+const gallery=wave=>[...confirmed,{wave,qty:[24,12]}];
+const firstRun=plan(gallery(0)),lateRun=plan(gallery(1));
+assert.deepEqual(plan(confirmed).combined,[156,96]);
+assert.deepEqual(firstRun.gates.map(g=>[g.trays,g.slots]),[[14,12],[24,24]]);
+assert.equal(firstRun.latest,280);
+assert.equal(firstRun.ok,false);
+assert.equal(plan(gallery(0),280).ok,true);
+assert.deepEqual(lateRun.byVan,[[84,48],[96,60]]);
+assert.equal(lateRun.ok,true);
+assert.equal(lateRun.loads.at(-1).ready,450);
+// The same variety may share a tray across routes. Different varieties may not.
+assert.equal(plan([{wave:0,qty:[5,0]},{wave:1,qty:[7,0]}]).gates[1].trays,1);
+assert.equal(plan([{wave:0,qty:[5,0]},{wave:1,qty:[0,7]}]).gates[1].trays,2);
+for(const start of [260,280,300,320,340]){
+  for(const trays of [1,3,4,5,8]){
+    for(const perTray of [8,11,12,24]){
+      for(const wave of [0,1,2]){
+        const r=plan(gallery(wave),start,trays,perTray);
+        const ready=(time,k)=>r.loads.reduce((n,l)=>n+(l.ready<=time?l.items[k]:0),0);
+        const enough=(time,need)=>need.every((q,k)=>ready(time,k)>=q);
+        assert.equal(r.ok,enough(390,r.byVan[0])&&enough(450,r.combined));
+        assert.deepEqual([ready(Infinity,0),ready(Infinity,1)],r.combined);
+      }
+    }
+  }
+}
+for(const id of ['bake','change','flowers']){
+  const {brief}=await import('./site/'+id+'.mjs');
+  const sheet=readFileSync(new URL('site/'+id+'.txt',import.meta.url),'utf8');
+  const html=readFileSync(new URL('site/'+id+'.html',import.meta.url),'utf8');
+  assert.ok(index.includes('href="'+id+'.html"')&&html.includes('id="report"'));
+  for(const value of [brief.prompt,brief.use,brief.check,'REUSABLE PROMPT',...brief.sources.map(s=>s.url)])assert.ok(sheet.includes(value));
+}
+console.log('Three planning tools and exports, packing totals, tray rules and 300 capacity scenarios passed.');

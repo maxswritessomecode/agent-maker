@@ -1,0 +1,27 @@
+.jobPage .toolIntro{padding:32px 0 24px}
+.jobPage .toolIntro h1{font-size:clamp(44px,4.6vw,66px);max-width:760px}
+.jobPage .toolMenu{margin-bottom:14px}
+.jobPage #play{display:block;min-height:50vh}
+.jobSteps,.jobCheck{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);gap:6%}
+.jobSteps{border-top:1px solid var(--line);margin-top:48px;padding:48px 0}
+.jobSteps h2{font-size:clamp(38px,4vw,56px);margin:14px 0}
+.jobSteps a{display:inline-block;color:var(--blue);font-weight:600;text-decoration:underline;margin-top:18px}
+.packetBox{font-size:16px;font-weight:600}
+.packetBox textarea{width:100%;height:260px;display:block;background:#fffdf7;border:1px solid #899d91;padding:14px;border-radius:10px;color:var(--ink);font-family:inherit;line-height:1.5;font-size:16px;margin:10px 0 14px;resize:vertical}
+.packetBox>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.packetBox button{font-size:15px;padding:14px 20px}
+.jobCheck{grid-template-columns:1fr 1fr;background:#ffe8a8;padding:clamp(20px,3vw,40px);border-radius:16px;scroll-margin-top:22px}
+.jobCheck h2{font-size:34px;letter-spacing:-.04em;margin-bottom:13px}
+.jobSteps p,.jobCheck p{color:var(--ink);font-size:17px}
+@media(max-width:780px){.jobSteps,.jobCheck{grid-template-columns:1fr;gap:24px}.jobPage .toolIntro h1{font-size:clamp(38px,9.5vw,48px)}.jobPage .toolMenu{gap:10px 16px}.jobPage .toolIntro img{max-width:80px}.jobPage .toolIntro{padding:24px 0 18px}.jobPage .toolIntro .kicker{min-height:36px}}
+#report{display:none}
+#printPlan{font-size:15px;font-weight:600;color:var(--blue)}
+#printPlan:hover{text-decoration:underline}
+@media print{
+  .jobPage .toolIntro,.jobSteps,.jobCheck{display:none}
+  #report{display:block;color:#161616;font:10pt/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:9;widows:3;orphans:3}
+}
+
+.packetBox .pickPacket{margin-bottom:16px;gap:6px}
+.packetBox .pickPacket button{color:var(--blue);border:1px solid;border-radius:32px;padding:10px 14px;font-size:14px}
+.packetBox .pickPacket [aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}

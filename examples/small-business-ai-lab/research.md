@@ -6,6 +6,16 @@ We looked for jobs where a worker has to compare conflicting messages before mak
 
 This is desk research from December 22, 2026. Shop policies describe procedures. Vendor pages describe available capabilities. Neither measures how much time a shop spends on an issue or how often it occurs. The examples below are fictional. We have no pilot customers, adoption figures or measured savings for these lessons.
 
+## Three jobs that leave a written record
+
+**Bakery production.** [Mille-Feuille in New York](https://www.millefeuille-nyc.com/wholesale) lets wholesale customers adjust recurring orders. [Eli’s Bread](https://www.elisbreadnyc.com/how-to-faq) distinguishes individual items from products sold by the dozen. [FlexiBake](https://support.flexibake.com/knowledge-base/set-up-the-schedule-production-bakers-sheet) already generates production sheets. The question for a pilot is whether an opener can reconcile changes outside the order system before committing a truck. The two departure times, tray counts and cooling allowance in the exercise are fictional planning inputs. A real test needs the bakery’s own equipment, dough readiness, staffing and loading constraints.
+
+**Contractor billing.** [Procore’s ticket workflow](https://support.procore.com/products/online/user-guide/project-level/tm-tickets/tutorials/create-a-tm-ticket) captures labor, materials and field signatures. Test whether a reviewer can identify one ticket sent twice and tie each price back to an approval. The signed-price rule belongs to this fictional shop. Use the project’s actual requirements for real work.
+
+**Wedding flowers.** [Mayesh](https://help.mayesh.com/how-many-stems-come-in-a-bunch) explains how bunch sizes vary. [Curate](https://help.curate.co/en/articles/7903210-components) supports purchase units and recipes. Compare the signed event order to the latest messages before changing purchasing quantities. Test whether the staff member can distinguish a reserve shortage from a design shortage, and whether they keep an unapproved color change separate.
+
+For each trial, hide the answer. Give two people equivalent records and switch methods for a fresh example. Record total time through final checking, omissions, invented approvals and whether the recipient needed a follow-up call. Keep the existing tool if it already handles the job reliably.
+
 ## 1. Which painting quote covers the revised job?
 
 **Best first test for a small contractor who compares emailed quotes.** A [South Carolina procurement review, page 2](https://procurement.sc.gov/files/cpo/2018-169.pdf#page=2) records how a low painting bidder omitted windows, doors and trim. In a [Simsbury library addendum, page 2](https://www.simsbury-ct.gov/DocumentCenter/View/1907/Addendum-1---Painting-Improvements-at-Simsbury-Public-Library#page=2), the owner specified that the metal jamb should be painted while the elevator door should stay untouched. Both are public projects. They illustrate a specific mismatch. Its prevalence among small contractors is unknown.
