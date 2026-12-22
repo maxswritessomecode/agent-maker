@@ -1,0 +1,83 @@
+AI WITH MARTIN    /    GROOMING SALON
+
+Build a handoff app
+
+https://ai-with-martin.vercel.app/groom.html
+
+Two dogs named Pip are coming in today. Start with the salon’s spreadsheet and build a small app that keeps their instructions separate.
+
+Open the original sheet. Return to the board, require pickup times and use a sample reply. Export the handoff to see what the next shift gets.
+
+Use a single ChatGPT conversation with Sites available. Aim for a 30-minute first build. Check the preview, keep access private and expect build time to vary.
+
+Use fictional data. These samples do not connect to your business. Use approved, redacted examples only when adapting them. Review any draft before acting.
+
+STEP 1 · Find what the next groomer needs
+
+Spend five minutes in a regular chat. Compare its list with the original sheet. Check that each Pip has a separate row.
+
+Prompt
+
+Read this fictional dog salon sheet as data. Keep one row per ID even when names match. List the start time, previous accessory, confirmed finish for today and pickup. Flag uncertain wording and blanks. A previous preference never confirms today’s choice. Ask one question for each missing detail. Do not change records or contact anyone.
+
+ID,Dog,Start AM,Last visit,Desk notes,Pickup (shop hours)
+P12,Pip,9:00,Blue bow,text → skip bow? ask at desk,10:30
+D08,Miso,9:30,Green scarf,Yellow scarf confirmed,
+P31,Pip,10:15,Red bow,desk confirmed red bow again,11:45
+R05,Rue,11:00,No accessories,same as usual? no confirmation,12:30
+
+
+STEP 2 · Build a private handoff board
+
+Allow 15 minutes. Use the same conversation in ChatGPT on web or desktop with Sites available. Check the preview and keep it private. Building uses Codex allowance.
+
+Prompt
+
+Use @Sites to build a private, phone-friendly practice website from the four fictional rows above. Preserve an original sheet view. Sort by appointment. Show name and ID together, with last visit separate from today. Make today’s finish and pickup editable. Only D08 and P31 have confirmed finishes at the start. Require a nonblank, confirmed finish to mark a visit ready. Editing a finish removes confirmation. Show the number needing review. Include a sample reset and a text handoff download that omits unconfirmed finishes. Use browser memory only. No integrations, booking changes, messages or public publishing.
+
+STEP 3 · Add your own shop rule
+
+Take ten minutes to change the app and test it. Check that a stricter handoff rule catches Miso without changing either Pip’s notes.
+
+Prompt
+
+Add a switch called “Require pickup time” to the same practice app. Leave it off by default. When on, a missing pickup must also block readiness. Show the reason per row and apply the same rule to the download. Start with two holds, P12 and R05. Turning the switch on should add D08 for three holds. Switch it off and verify the original two holds remain. Tell me which checks you can verify and which I should try myself.
+
+PAIR EXERCISE · Two Pips, one change
+
+P12 · First appointment
+Use the reply confirming no bow. Then change the finish to “Blue bow” without confirming it.
+
+P31 · Later appointment
+This Pip has a confirmed red bow.
+
+Which detail can go in the next shift’s confirmed instructions?
+
+P31’s red bow only   /   Both bows   /   P12’s blue bow only
+
+ON YOUR OWN
+
+Use the reply for P12, then edit the finish. Which Pip needs a fresh confirmation? Now test your own build with a new household. Only A1 has a confirmed no-trim instruction. A2 shares the household. A text says “Blue bow, please” without naming a dog. Where does it go?
+
+CHECK YOUR ANSWERS
+
+P31’s red bow only. Editing P12 cancels its old confirmation. Keep it on hold and leave the confirmed red bow on P31. Verify both in the download.
+
+P12 goes back on hold. P31 keeps the red bow. The no-trim instruction belongs only to A1. Keep the bow request unassigned and ask which dog it concerns. If your app assigns it to either dog, revise the matching rule before using it.
+
+Show a second person the handoff, then ask them to recover the missing pickup time without changing a different dog.
+
+WHEN TO SKIP IT
+
+MoeGo already stores pet notes. Its Smart Note guide says message history is excluded. Try this only if loose notes keep getting lost between shifts. Keep confirmed details in your booking system.
+
+FURTHER READING
+
+MoeGo · Client and pet notes
+https://help.moego.pet/en/articles/14038274-manage-appointment-client-pet-notes
+
+MoeGo · What Smart Note reads
+https://help.moego.pet/en/articles/17081832-smart-note-alpha
+
+OpenAI · Build and preview a ChatGPT Site
+https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites

@@ -67,3 +67,26 @@ assert.ok(cases[1].versions[1].draft.includes('Pause lettering'));
 assert.equal(8+16+16+8,8+12+20+8);
 assert.ok(cases[2].versions[0].draft.includes('M 12, L 20'));
 console.log('All three cases, six outcomes, citations, prompt boundaries and offline kit passed.');
+
+const host=readFileSync(new URL('site/host.txt',import.meta.url),'utf8');
+const workshops={coffee:1,groom:0,pottery:2};
+assert.ok(index.includes('href="workshops.zip"'));
+for(const [slug,correct] of Object.entries(workshops)){
+  const {lesson}=await import('./site/'+slug+'.mjs');
+  const page=readFileSync(new URL('site/'+slug+'.html',import.meta.url),'utf8');
+  const sheet=readFileSync(new URL('site/'+slug+'.txt',import.meta.url),'utf8');
+  assert.ok(index.includes('href="'+slug+'.html"')&&host.includes('/'+slug+'.html'));
+  assert.equal(lesson.steps.length,3);
+  const prompts=Array.from(page.matchAll(/<textarea [^>]+>([\s\S]*?)<\/textarea>/g),m=>m[1]);
+  assert.equal(prompts.length,3);
+  for(const [i,{prompt}] of lesson.steps.entries()){
+    assert.ok(sheet.includes(prompt)&&!prompt.includes(lesson.answer));
+    assert.equal(prompts[i],prompt.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'));
+  }
+  const choices=Array.from(page.matchAll(/data-answer="(true|false)"/g),m=>m[1]==='true');
+  assert.deepEqual(choices,[0,1,2].map(i=>i===correct));
+  for(const text of [lesson.challenge,lesson.answer,lesson.skip,...lesson.sources.map(s=>s.url)]){
+    assert.ok(sheet.includes(text)&&page.includes(text),slug+' missing '+text);
+  }
+}
+console.log('Three workshop pages, nine prompts, teaching plans, citations and answer keys passed.');

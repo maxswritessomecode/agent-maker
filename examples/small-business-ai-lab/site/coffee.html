@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf8ef">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Teach the next shift · AI with Martin</title>
+<meta name="description" content="Listen to a café owner’s routine. Turn it into a guide in English and Spanish, then rehearse a difficult pickup with a new hire.">
+<meta property="og:image" content="https://ai-with-martin.vercel.app/share.png">
+<link rel="canonical" href="https://ai-with-martin.vercel.app/coffee.html">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="workshops.css">
+<link rel="stylesheet" href="coffee.css">
+<script type="module" src="learn.mjs"></script>
+</head>
+<body id="top" class="toolPage" data-session="coffee">
+<a href="#play" class="skip">Skip to practice</a>
+<header class="wrap"><a href="./" class="wordmark"><img src="mark.svg" width="40" height="40" alt="">AI with Martin</a>
+<div class="toolNav"><a class="takeHome" href="coffee.txt" download>Get the lesson ↓</a><a href="./#workshops">← Workshops</a></div></header>
+<main class="wrap">
+  <div class="toolIntro">
+    <div><div class="kicker">Café · Workshop 01</div><h1>Teach the next shift</h1><p>Listen to a café owner’s routine. Turn it into a guide in English and Spanish, then rehearse a difficult pickup with a new hire.</p></div>
+    <img src="coffee.svg" width="260" height="154" alt="">
+  </div>
+  <div class="toolMenu"><a href="#play"><span>01</span> Try it</a><a href="#recipe"><span>02</span> In ChatGPT</a><a href="#challenge"><span>03</span> Test yourself</a><small>Fictional data · No live AI · Refresh to reset</small></div>
+  <div id="play" tabindex="-1"></div>
+  <noscript>Enable JavaScript for the demo or follow the steps below on paper.</noscript>
+  <div class="demoHint"><p>Start with the owner’s note. Switch languages, ask the trainer a question and try all three rounds.</p><a href="#recipe">How to do this in ChatGPT ↓</a></div>
+  <section class="worksheet" id="recipe">
+    <div class="lede"><div class="kicker"><i></i>Guided practice</div>
+      <h2 class="subhead">Your turn in ChatGPT.</h2>
+      <p>Use the same chat for all three prompts. Review the transcript and ask a bilingual teammate to verify the guide before anyone trains from it.</p>
+      <p class="privacyNote">Use the fictional examples first. Keep private customer and employee details out of practice chats.</p>
+      <div class="carry"><a href="coffee.txt" download>Download lesson ↓</a><button id="printClass">Print lesson</button></div>
+    </div>
+    <div class="stepList">
+      <details class="studentStep" open>
+        <summary><span><small>Step 01</small>Turn a voice note into rules</span></summary>
+        <p>Use the fictional note below first. On your own, dictate your routine in ChatGPT or type it. Check the transcript before sending, especially times and exceptions. Leave out customer and staff details.</p>
+        <textarea readonly spellcheck="false" aria-label="Prompt 1">Act as my café trainer. Use only this owner note. List each action, when it applies and any exceptions. Cite the note number for every rule. Identify one missing policy and ask a question instead of guessing. Stop for owner review.
+
+1. When you open, read the handoff book and put the blue pickup sign by the window.
+2. For pickups, ask for the order number and match it to the bag label. If the numbers differ, hold the bag and get the shift lead.
+3. Close the pickup counter at 6 PM unless an evening class is running. In that case, ask the shift lead when to close.
+4. When the counter closes, take down the sign and log unresolved orders in the book. If I missed a rule, ask the shift lead before promising anything.</textarea>
+        <pre class="printPrompt">Act as my café trainer. Use only this owner note. List each action, when it applies and any exceptions. Cite the note number for every rule. Identify one missing policy and ask a question instead of guessing. Stop for owner review.
+
+1. When you open, read the handoff book and put the blue pickup sign by the window.
+2. For pickups, ask for the order number and match it to the bag label. If the numbers differ, hold the bag and get the shift lead.
+3. Close the pickup counter at 6 PM unless an evening class is running. In that case, ask the shift lead when to close.
+4. When the counter closes, take down the sign and log unresolved orders in the book. If I missed a rule, ask the shift lead before promising anything.</pre>
+        <div class="copyStep"><button class="cta">Copy prompt 1</button><span role="status"></span></div>
+      </details>
+      <details class="studentStep">
+        <summary><span><small>Step 02</small>Make a two-language shift guide</span></summary>
+        <p>Stay in the same chat. Check each rule with the owner before continuing. Ask a bilingual teammate to read back the exception in English, then compare with the original.</p>
+        <textarea readonly spellcheck="false" aria-label="Prompt 2">Use the owner note above and corrections I explicitly approved. Create a short shift guide in English and Spanish. Include opening and closing checkboxes, a pickup rule and when to refer a question to the shift lead. Pair each English instruction with its Spanish equivalent. Include exceptions in both languages and tie each instruction to a note number. Leave unsupported policies as questions. Mark this a draft.</textarea>
+        <pre class="printPrompt">Use the owner note above and corrections I explicitly approved. Create a short shift guide in English and Spanish. Include opening and closing checkboxes, a pickup rule and when to refer a question to the shift lead. Pair each English instruction with its Spanish equivalent. Include exceptions in both languages and tie each instruction to a note number. Leave unsupported policies as questions. Mark this a draft.</pre>
+        <div class="copyStep"><button class="cta">Copy prompt 2</button><span role="status"></span></div>
+      </details>
+      <details class="studentStep">
+        <summary><span><small>Step 03</small>Rehearse the handoff</span></summary>
+        <p>After review, paste the prompt in the same chat. Select Start Voice on the web or the Voice icon on mobile to speak, or stay in text. Compare the feedback to the note. Have a trainer observe a solo run.</p>
+        <textarea readonly spellcheck="false" aria-label="Prompt 3">Use the owner note as the answer key. Play a customer or coworker. Ask me to choose English or Spanish. Give three short scenarios, one at a time. Test a number mismatch, a closing exception and a request outside the guide. Wait for my answer before giving feedback. Award one point for each correct action, explain corrections with a note number and finish with my score out of three. Never invent a policy. This is rehearsal only.</textarea>
+        <pre class="printPrompt">Use the owner note as the answer key. Play a customer or coworker. Ask me to choose English or Spanish. Give three short scenarios, one at a time. Test a number mismatch, a closing exception and a request outside the guide. Wait for my answer before giving feedback. Award one point for each correct action, explain corrections with a note number and finish with my score out of three. Never invent a policy. This is rehearsal only.</pre>
+        <div class="copyStep"><button class="cta">Copy prompt 3</button><span role="status"></span></div>
+      </details>
+    </div>
+  </section>
+  <section class="toolsCheck" id="challenge">
+    <div class="checkCopy">
+      <div class="kicker">Independent practice</div>
+      <h2 class="subhead">Try a new situation.</h2>
+      <p class="question">The owner moves the regular pickup cutoff to 5 PM. Keep the class exception. Update both guides, then ask a trainee what to do at 5 PM when an evening class is running.</p>
+      <details class="answerKey"><summary>Check your answer</summary><p>Both versions should say 5 PM, including “las 5 de la tarde” in Spanish. The trainee should ask the shift lead when to close. Any automatic extension or fixed replacement time is invented.</p></details>
+    </div>
+    <div id="fresh">
+      <h3>Spot a translation mistake</h3>
+      <blockquote><b>Owner</b><br><span>Close the pickup counter at 6 PM unless an evening class is running. In that case, ask the shift lead when to close.</span></blockquote><blockquote><b>Flawed draft</b><br><span lang="es">Cierra el mostrador de recogida a las 6 de la tarde.</span></blockquote>
+      <p id="ask"><b>A class is still going at six. What should the Spanish guide tell the trainee?</b></p>
+      <div role="group" aria-labelledby="ask"><button aria-pressed="false" data-answer="false">Close at six</button><button aria-pressed="false" data-answer="true">Ask the shift lead</button><button aria-pressed="false" data-answer="false">Wait until seven</button></div>
+      <div class="answer" role="status"></div>
+      <div class="feedback" hidden><p>The draft says to close at six. It loses the exception. Repair the handbook, checklist and quiz together.</p><p lang="es">Cierra el mostrador de recogida a las 6 de la tarde, salvo que haya una clase en curso a esa hora. En ese caso, pregunta a la persona a cargo del turno cuándo cerrar.</p></div>
+    </div>
+  </section>
+  <section class="sourceList">
+    <div><b>Is this worth doing at your shop?</b><p>Use the existing handbook if it is current and easy to practice from. For questions the owner has not settled, ask first. Have a trainer observe real work even after a perfect practice score.</p></div>
+    <ul><li><a href="https://nyc-business.nyc.gov/nycbusiness/business-services/recruitment-and-training/restaurant-onboarding-and-training-playbook/restaurant-onboarding-and-training-playbook--training">NYC restaurant training playbook ↗</a></li><li><a href="https://help.openai.com/en/articles/12168547-voice-dictation-faq">OpenAI · Voice dictation ↗</a></li><li><a href="https://help.openai.com/en/articles/20001274-chatgpt-voice">OpenAI · ChatGPT Voice ↗</a></li></ul>
+  </section>
+  <div class="afterClass"><a href="./#workshops">← All workshops</a><a href="groom.html">Next · Build a handoff app →</a></div>
+</main>
+<footer><div class="wrap"><small>Independent teaching materials by Martin Shin · New York City</small><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

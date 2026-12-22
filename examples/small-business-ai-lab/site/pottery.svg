@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 154" stroke="#132c59" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffaf0">
+<title>Two hand-painted ceramic vessels with a sprig of leaves</title>
+<ellipse cx="133" cy="137" rx="100" ry="6" stroke="none" fill="#173468"/>
+<g stroke-width="2.4">
+<path d="M96 56Q92 21 68 12m31 44q14-26 44-33m-47 27q-19-25-44-12" fill="none"/>
+<path d="M85 22Q67-1 53 11q11 15 32 11Zm9 11q-3-20 13-28 6 12-13 28Zm24 1q24-23 39-10-17 14-39 10ZM73 36q-25-12-36 6 18 8 36-6Z" fill="#244bd8"/>
+<path d="M105 44q16-17 33 0-18 8-33 0Zm-27-5Q52 53 63 60q19-1 15-21Z" fill="#ffbf43"/>
+</g>
+<path d="M76 55q10 12-4 17c-36 16-21 63 12 64h29c31-5 42-51 8-64q-12-6-3-17Z" fill="#ffbf43"/>
+<ellipse cx="97" cy="54" rx="22" ry="6"/><ellipse cx="97" cy="54" rx="16" ry="2.5" fill="#182e58" stroke="none"/>
+<path d="M62 81q34 13 69 0 11 14 4 33-34 10-75 0-7-19 2-33Z" fill="#244bd8"/>
+<path d="M65 99q7-14 16 1t17 1 16 0 16-4" fill="none" stroke="#fffaf0" stroke-width="4"/>
+<path d="M74 124q22 6 43 0M84 66h25" fill="none"/>
+<g fill="#ffcb53" stroke="none"><circle cx="73" cy="106" r="3"/><circle cx="98" cy="109" r="3"/><circle cx="123" cy="105" r="3"/></g>
+<path d="M189 83q35-18 31 15-5 20-29 20l-1-9q15-1 19-13 3-12-16-4Z" fill="#244bd8"/>
+<path d="M129 80q1 53 17 57h37q16-4 16-57Z"/>
+<path d="M134 118q29 9 60 0l-7 15q-28 6-46 0z" fill="#244bd8"/>
+<ellipse cx="164" cy="80" rx="35" ry="10" fill="#ffcb53"/>
+<ellipse cx="164" cy="80" rx="28" ry="5" fill="#234cde" stroke-width="1.8"/>
+<circle cx="164" cy="105" r="8" fill="#ffbf43"/>
+<g stroke="#244bd8" stroke-width="2.2" fill="none"><path d="M164 92v2m0 22v3m-16-14h4m24 0h4m-26-11 2 3m16 16 3 3m-21 0 2-3m16-16 3-3M41 77l-10-6m9 17-11 1m175-32 8-9m-3 17 12-2"/></g>
+<path fill="#ffbf43" stroke-width="2" d="m175 28 4 12 11 4-11 4-4 12-4-12-11-4 11-4zm-18 24 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+</svg>

@@ -8,7 +8,9 @@ A bakery customer asks to pay at pickup. The draft says yes. Did the shop agree?
 
 **[AI with Martin](https://ai-with-martin.vercel.app/)** · [Workshop source](examples/small-business-ai-lab/) · [Teacher’s kit](examples/small-business-ai-lab/site/guide.pdf)
 
-Check a painting quote, a custom cake order or a shirt proof. Change one fact and see if the answer still holds. Read the [research and owner trial plan](examples/small-business-ai-lab/research.md).
+Choose a 30-minute workshop. [Train a café team in two languages](https://ai-with-martin.vercel.app/coffee.html), [build a grooming handoff app](https://ai-with-martin.vercel.app/groom.html) or [find groups for a weekday ceramics class](https://ai-with-martin.vercel.app/pottery.html). Each includes a working demo, three ChatGPT prompts and an exercise you can check yourself. [Take all three offline](https://ai-with-martin.vercel.app/workshops.zip).
+
+Have five minutes? Check a painting quote, a custom cake order or a shirt proof. Change one fact and see if the answer still holds. Read the [research and owner trial plan](examples/small-business-ai-lab/research.md).
 
 ## How Agent Maker works
 

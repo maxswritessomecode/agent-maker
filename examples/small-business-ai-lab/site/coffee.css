@@ -1,0 +1,77 @@
+.coffee{--cf-blue:#214bdc;--cf-ink:#142922;container-type:inline-size;color:var(--cf-ink);font:16px/1.46 'Helvetica Neue',Arial,sans-serif;background:#fffef9;border:1px solid #c6cfbf;border-radius:20px;overflow-wrap:anywhere}
+.coffee p{color:inherit;font-size:16px;line-height:1.46;margin:0;letter-spacing:0}
+.coffee button{font:600 15px/1.35 'Helvetica Neue',Arial,sans-serif;min-height:40px;cursor:pointer;padding:8px 13px;border-radius:32px}
+.coffee button:focus-visible,.coffee input:focus-visible{outline:3px solid #a13c0d;outline-offset:2px}
+.coffee .cf-bar,.coffee .cf-title,.coffee .cf-audio,.coffee .cf-tabs,.coffee .cf-progress,.coffee .cf-switch{display:flex;align-items:center;gap:10px}
+.coffee .cf-bar,.coffee .cf-title{justify-content:space-between;flex-wrap:wrap}
+.coffee .cf-bar{padding:18px 3%;border-bottom:1px solid #c6cfbf}
+.coffee .cf-bar>b{font:700 26px/1.15 Georgia,serif;letter-spacing:-.05em}
+.coffee .cf-bar>b span{color:var(--cf-blue)}
+.coffee .cf-switch{background:#eeeee3;border-radius:30px;gap:4px;padding:4px}
+.coffee .cf-switch button{min-height:36px;font-size:14px;padding:8px 16px}
+.coffee .cf-switch button[aria-pressed=true]{background:var(--cf-blue);color:white}
+.coffee .cf-grid{display:grid;grid-template-columns:42% 58%;align-items:start}
+.coffee .cf-source,.coffee .cf-panel{min-width:0;padding:28px 30px}
+.coffee .cf-source{margin:24px 0 24px 24px;background:#ffe6a0;border:1px solid #e9c66b;border-radius:14px;padding:26px}
+.coffee .cf-eyebrow,.coffee h4,.coffee .cf-speech b,.coffee .cf-feedback b{display:block;margin:0;color:#1a42b9;font:700 12px/1.36 'Helvetica Neue',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.coffee .cf-eyebrow{color:#664708}
+.coffee h3{font:400 clamp(30px,3.6cqw,41px)/1.07 Georgia,serif;letter-spacing:-.05em;margin:0 0 15px;text-wrap:balance}
+.coffee .cf-source h3{margin-top:8px}
+.coffee .cf-audio{margin-bottom:18px;flex-wrap:wrap;padding:0 0 17px;border-bottom:1px dashed #ba9844}
+.coffee .cf-audio button,.coffee .cf-next{background:var(--cf-ink);color:#fffef9;padding:10px 17px}
+.coffee .cf-audio button:hover,.coffee .cf-next:hover{background:#1f4c3b}
+.coffee .cf-voice{font-size:13px;line-height:1.32;flex:1 1 106px}
+.coffee ol{padding:0;list-style:none;counter-reset:cf-note;margin:0}
+.coffee ol li{counter-increment:cf-note;display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:16px;line-height:1.48}
+.coffee ol li+li{margin-top:15px}
+.coffee ol li:before{content:counter(cf-note);font:700 12px/22px 'Helvetica Neue',Arial,sans-serif;color:#714c00;border:1px solid #b3882b;width:22px;height:22px;border-radius:50%;text-align:center}
+.coffee .cf-tabs{border-bottom:1px solid #c6cfbf;gap:4px;margin-bottom:23px}
+.coffee .cf-tabs button{flex:1 1 auto;padding:12px 4px;border-radius:2px;border-bottom:3px solid transparent;color:#4e6056}
+.coffee .cf-tabs button[aria-pressed=true]{border-color:var(--cf-blue);color:var(--cf-blue)}
+.coffee .cf-tabs button:hover,.coffee .cf-switch button:hover:not([aria-pressed=true]){background:#edf1ff;color:#2343be}
+.coffee .cf-title{margin:0 0 12px}
+.coffee .cf-title h3{margin:0}
+.coffee .cf-title button,.coffee .cf-bottom button{color:var(--cf-blue);text-decoration:underline;text-underline-offset:4px;padding:7px 3px}
+.coffee .cf-title b{font-size:14px}
+.coffee .cf-progress{font-size:14px;gap:16px;margin:10px 0 20px}
+.coffee .cf-progress progress{min-width:0;flex:1;height:10px;accent-color:var(--cf-blue)}
+.coffee .cf-view>h4{margin:19px 0 6px}
+.coffee label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:7px 0;font:inherit}
+.coffee label:has(:checked){text-decoration:line-through;color:#42614f}
+.coffee input[type=checkbox]{accent-color:var(--cf-blue);width:19px;height:19px;flex:none;margin:2px 0}
+.coffee .cf-view p.cf-rule{background:#fff2c9;padding:10px 14px;border-left:3px solid #e8b421;margin:8px 0}
+.coffee .cf-view p.cf-small{font-size:14px;margin-top:16px;color:#455b50}
+.coffee .cf-options{margin:18px 0;display:grid;gap:9px}
+.coffee .cf-options button{border:1px solid #c1cbc2;border-radius:10px;padding:12px 15px;text-align:left;font-weight:500}
+.coffee .cf-options button:enabled:hover,.coffee .cf-options button[aria-pressed=true]{background:#ebefff;border-color:var(--cf-blue);color:#183cae}
+.coffee .cf-speech,.coffee .cf-feedback{border-radius:13px;background:#edf2ff;padding:17px;margin-top:17px}
+.coffee .cf-speech p{font:400 24px/1.25 Georgia,serif;letter-spacing:-.023em;margin-top:6px}
+.coffee .cf-feedback{margin:16px 0;background:#fff0bd}
+.coffee .cf-feedback p{margin-top:5px}
+.coffee .cf-feedback strong{display:block;margin-top:12px}
+.coffee .cf-options button:disabled{opacity:1;color:#48584e;cursor:default}
+.coffee .cf-options button.cf-good{color:#114a2c;background:#e7f7ec;border-color:#2c7a49}
+.coffee .cf-options button.cf-bad{color:#732909;background:#ffeddf;border-color:#b85224}
+.coffee .cf-bottom{padding:12px 3%;border-top:1px solid #c6cfbf}
+@container(max-width:850px){
+  .coffee .cf-grid{grid-template-columns:44% 56%}
+  .coffee .cf-source{margin:18px 0 18px 18px;padding:20px}
+  .coffee .cf-panel{padding:18px}
+}
+@container(max-width:690px){
+  .coffee .cf-grid{grid-template-columns:1fr}
+  .coffee .cf-source{margin:16px 16px 0;padding:18px}
+  .coffee .cf-bar,.coffee .cf-panel,.coffee .cf-bottom{padding:16px}
+  .coffee .cf-panel{scroll-margin-top:14px}
+  .coffee .cf-tabs button{font-size:14px}
+  .coffee .cf-audio{margin-bottom:12px;padding-bottom:12px}
+  .coffee ol li+li{margin-top:10px}
+}
+@container(max-width:340px){
+  .coffee .cf-tabs button{font-size:13px;padding:10px 2px}
+  .coffee .cf-bar>b{font-size:23px}
+  .coffee .cf-source{margin:10px 10px 0;padding:15px}
+  .coffee .cf-panel{padding:12px}
+  .coffee .cf-title h3{font-size:26px}
+  .coffee .cf-title button{font-size:14px}
+}

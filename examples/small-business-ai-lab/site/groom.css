@@ -1,0 +1,89 @@
+.groom {
+  --gr-blue:#214bdc; --gr-ink:#142922; --gr-line:#d7dcd2; --gr-light:#f7f8f1;
+  color:var(--gr-ink); background:#fffef9; border:1px solid #c8d0c0;
+  border-radius:18px; overflow:hidden; font:15px/1.45 'Helvetica Neue',Arial,sans-serif;
+  text-align:left; container:handoff / inline-size;
+}
+.groom * {box-sizing:border-box}
+.groom [hidden] {display:none!important}
+.groom :is(button,input) {color:inherit; font:inherit; margin:0}
+.groom button {appearance:none; background:none; cursor:pointer; border:0; text-align:inherit; padding:0}
+.groom :is(button,input):focus-visible {outline:3px solid #a04521; outline-offset:2px}
+.groom .gr-head,.groom .gr-bottom,.groom .gr-caption,.groom .gr-reply,.groom .gr-ticketTop {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px
+}
+.groom .gr-head {padding:18px 3%; border-bottom:1px solid var(--gr-line)}
+.groom .gr-head strong,.groom .gr-ticketTop strong {font:700 28px/1.1 Georgia,serif; letter-spacing:-.045em}
+.groom .gr-head strong {color:var(--gr-blue)}
+.groom .gr-tabs {display:flex; background:#ebeee6; border-radius:32px; padding:3px}
+.groom .gr-tabs button {padding:9px 15px; border-radius:32px; font-size:14px; font-weight:600}
+.groom .gr-tabs button[aria-pressed=true],.groom .gr-save {background:var(--gr-blue); color:white}
+.groom .gr-board {display:grid; grid-template-columns:42% 58%}
+.groom .gr-jobs,.groom .gr-ticket {padding:clamp(20px,3cqw,34px); min-width:0}
+.groom .gr-jobs {background:var(--gr-light); border-right:1px solid var(--gr-line)}
+.groom .gr-caption {margin-bottom:12px}
+.groom .gr-caption strong {font-size:17px; letter-spacing:-.02em}
+.groom .gr-count {font-size:14px; font-weight:600; color:#49594f}
+.groom .gr-queue {display:grid; gap:8px}
+.groom .gr-queue button {display:flex; align-items:center; gap:12px; padding:11px 12px; background:white; border:1px solid var(--gr-line); border-radius:12px}
+.groom .gr-queue button:hover {border-color:#738ada}
+.groom .gr-queue button[aria-pressed=true] {border-color:var(--gr-blue); box-shadow:inset 0 0 0 1px var(--gr-blue); background:#edf1ff}
+.groom .gr-queue b {display:block; font-size:17px; line-height:1.3; white-space:nowrap}
+.groom .gr-queue small,.groom .gr-queue time {font-size:13px; font-weight:400; color:#465749}
+.groom .gr-tag {margin-left:auto; display:inline-block; font-size:12px; font-weight:700; padding:4px 9px; border-radius:20px; background:#dff2df; color:#1d5a35}
+.groom .gr-tag.gr-hold {background:#ffe591; color:#644009}
+.groom .gr-rule,.groom .gr-confirm {display:flex; align-items:center; gap:10px; width:fit-content; min-height:32px; cursor:pointer; font-weight:600; font-size:14px}
+.groom .gr-rule {margin-top:14px}
+.groom input[type=checkbox] {width:19px; height:19px; accent-color:var(--gr-blue); flex:none}
+.groom .gr-ticketTop {margin:0 0 18px}
+.groom .gr-ticketTop span {font:600 14px/1.25 ui-monospace,monospace; color:#47594c}
+.groom .gr-evidence {border-left:4px solid #e5b329; padding:10px 14px; background:#fff4ce; border-radius:0 8px 8px 0}
+.groom .gr-evidence span,.groom .gr-reply b {display:block; margin-bottom:4px; font-size:13px; color:#574a23}
+.groom .gr-evidence b {font-size:17px; font-weight:500}
+.groom .gr-fields {display:grid; grid-template-columns:minmax(0,1fr) minmax(146px,35%); margin:22px 0 8px; gap:12px}
+.groom .gr-fields label {min-width:0; font-weight:600; font-size:14px}
+.groom .gr-fields input {display:block; font-weight:400; margin-top:6px; width:100%; min-width:0; height:46px; padding:8px 10px; border-radius:8px; background:white; border:1px solid #99a696; font-size:16px}
+.groom .gr-fields input::placeholder {color:#617065; opacity:1}
+.groom .gr-reason {font-size:14px; color:#894700; margin-top:4px; font-weight:600}
+.groom .gr-reason.gr-ok {color:#22623e}
+.groom .gr-reply {margin-top:20px; padding-top:18px; border-top:1px dashed #a8b0a2}
+.groom .gr-reply b {color:#44584f}
+.groom .gr-reply button,.groom .gr-save,.groom .gr-down {font-size:14px; font-weight:600; border:1px solid var(--gr-blue); border-radius:32px; padding:10px 17px}
+.groom .gr-reply button,.groom .gr-down {color:var(--gr-blue)}
+.groom .gr-reply button:hover,.groom .gr-down:hover {background:#edf1ff}
+.groom .gr-save:hover {background:#122f99}
+.groom .gr-bottom {padding:16px 3%; justify-content:flex-start; gap:12px 20px; border-top:1px solid var(--gr-line)}
+.groom .gr-reset {font-size:14px; color:var(--gr-blue); text-decoration:underline; text-underline-offset:4px; min-height:34px}
+.groom .gr-bottom span {margin-left:auto; color:#49584c; font-size:13px}
+.groom .gr-sheet {padding:22px 3%}
+.groom .gr-sheet p {font:inherit; font-size:16px; letter-spacing:0; margin:0}
+.groom .gr-sheet>div {overflow:auto; margin:16px 0}
+.groom .gr-sheet table {border-collapse:collapse; text-align:left; font-size:14px; margin:0; width:100%; white-space:nowrap}
+.groom .gr-sheet th,.groom .gr-sheet td {border:1px solid var(--gr-line); padding:12px 10px; background:white; color:inherit}
+.groom .gr-sheet th {background:#eef1e8}
+@container handoff (max-width:730px) {
+  .groom .gr-board {grid-template-columns:100%}
+  .groom .gr-jobs {border-right:none; border-bottom:1px solid var(--gr-line)}
+  .groom .gr-queue {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .groom .gr-queue button {gap:6px; padding:8px}
+  .groom .gr-queue svg {width:36px; height:36px}
+  .groom .gr-head,.groom .gr-bottom {padding:16px 18px}
+  .groom .gr-bottom span {margin-left:0}
+}
+@container handoff (max-width:530px) {
+  .groom .gr-queue svg {display:none}
+  .groom .gr-tag {font-size:11px; padding:3px 6px}
+  .groom .gr-queue b {font-size:15px}
+  .groom .gr-fields {grid-template-columns:100%}
+  .groom .gr-jobs,.groom .gr-ticket,.groom .gr-head,.groom .gr-bottom {padding:16px}
+  .groom .gr-tabs button {padding:9px 12px}
+  .groom .gr-bottom {gap:8px 14px}
+}
+@container handoff (max-width:340px) {
+  .groom .gr-queue button {align-items:flex-start; flex-direction:column}
+  .groom .gr-tag {margin:0}
+  .groom .gr-caption {gap:4px}
+  .groom .gr-caption strong {font-size:15px}
+  .groom .gr-head,.groom .gr-bottom,.groom .gr-jobs,.groom .gr-ticket {padding:12px}
+  .groom .gr-tabs button {padding:9px 10px; font-size:13px}
+}

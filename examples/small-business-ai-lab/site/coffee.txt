@@ -1,0 +1,82 @@
+AI WITH MARTIN    /    CAFÉ
+
+Teach the next shift
+
+https://ai-with-martin.vercel.app/coffee.html
+
+Listen to a café owner’s routine. Turn it into a guide in English and Spanish, then rehearse a difficult pickup with a new hire.
+
+Start with the owner’s note. Switch languages, ask the trainer a question and try all three rounds.
+
+Use the same chat for all three prompts. Review the transcript and ask a bilingual teammate to verify the guide before anyone trains from it.
+
+Use fictional data. These samples do not connect to your business. Use approved, redacted examples only when adapting them. Review any draft before acting.
+
+STEP 1 · Turn a voice note into rules
+
+Use the fictional note below first. On your own, dictate your routine in ChatGPT or type it. Check the transcript before sending, especially times and exceptions. Leave out customer and staff details.
+
+Prompt
+
+Act as my café trainer. Use only this owner note. List each action, when it applies and any exceptions. Cite the note number for every rule. Identify one missing policy and ask a question instead of guessing. Stop for owner review.
+
+1. When you open, read the handoff book and put the blue pickup sign by the window.
+2. For pickups, ask for the order number and match it to the bag label. If the numbers differ, hold the bag and get the shift lead.
+3. Close the pickup counter at 6 PM unless an evening class is running. In that case, ask the shift lead when to close.
+4. When the counter closes, take down the sign and log unresolved orders in the book. If I missed a rule, ask the shift lead before promising anything.
+
+STEP 2 · Make a two-language shift guide
+
+Stay in the same chat. Check each rule with the owner before continuing. Ask a bilingual teammate to read back the exception in English, then compare with the original.
+
+Prompt
+
+Use the owner note above and corrections I explicitly approved. Create a short shift guide in English and Spanish. Include opening and closing checkboxes, a pickup rule and when to refer a question to the shift lead. Pair each English instruction with its Spanish equivalent. Include exceptions in both languages and tie each instruction to a note number. Leave unsupported policies as questions. Mark this a draft.
+
+STEP 3 · Rehearse the handoff
+
+After review, paste the prompt in the same chat. Select Start Voice on the web or the Voice icon on mobile to speak, or stay in text. Compare the feedback to the note. Have a trainer observe a solo run.
+
+Prompt
+
+Use the owner note as the answer key. Play a customer or coworker. Ask me to choose English or Spanish. Give three short scenarios, one at a time. Test a number mismatch, a closing exception and a request outside the guide. Wait for my answer before giving feedback. Award one point for each correct action, explain corrections with a note number and finish with my score out of three. Never invent a policy. This is rehearsal only.
+
+PAIR EXERCISE · Spot a translation mistake
+
+Owner
+Close the pickup counter at 6 PM unless an evening class is running. In that case, ask the shift lead when to close.
+
+Flawed draft
+Cierra el mostrador de recogida a las 6 de la tarde.
+
+A class is still going at six. What should the Spanish guide tell the trainee?
+
+Close at six   /   Ask the shift lead   /   Wait until seven
+
+ON YOUR OWN
+
+The owner moves the regular pickup cutoff to 5 PM. Keep the class exception. Update both guides, then ask a trainee what to do at 5 PM when an evening class is running.
+
+CHECK YOUR ANSWERS
+
+Ask the shift lead. The draft says to close at six. It loses the exception. Repair the handbook, checklist and quiz together.
+Cierra el mostrador de recogida a las 6 de la tarde, salvo que haya una clase en curso a esa hora. En ese caso, pregunta a la persona a cargo del turno cuándo cerrar.
+
+Both versions should say 5 PM, including “las 5 de la tarde” in Spanish. The trainee should ask the shift lead when to close. Any automatic extension or fixed replacement time is invented.
+
+Hand a teammate a bilingual checklist. Ask them to role-play an ordinary closing and a closing during a class.
+
+WHEN TO SKIP IT
+
+Use the existing handbook if it is current and easy to practice from. For questions the owner has not settled, ask first. Have a trainer observe real work even after a perfect practice score.
+
+FURTHER READING
+
+NYC restaurant training playbook
+https://nyc-business.nyc.gov/nycbusiness/business-services/recruitment-and-training/restaurant-onboarding-and-training-playbook/restaurant-onboarding-and-training-playbook--training
+
+OpenAI · Voice dictation
+https://help.openai.com/en/articles/12168547-voice-dictation-faq
+
+OpenAI · ChatGPT Voice
+https://help.openai.com/en/articles/20001274-chatgpt-voice

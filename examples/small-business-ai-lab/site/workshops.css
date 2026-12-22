@@ -1,0 +1,149 @@
+.ownerMenu{display:grid;grid-template-columns:34% 61%;justify-content:space-between;padding:clamp(52px,5.4vw,92px) 0 clamp(68px,7.8vw,115px);border-top:1px solid var(--line);align-items:center}
+.ownerIntro h2{font-size:clamp(44px,4.85vw,73px);line-height:1.01}
+.ownerIntro p{max-width:380px}
+.ownerDownload,.toolNav a,.carry a,.sourceList a,.afterClass>a,.demoHint a,.takeHome{font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.ownerDownload{display:inline-flex;gap:10px;align-items:center;margin-top:25px;font-size:17px}
+.ownerIntro small{display:block;margin-top:7px;color:var(--muted);font-size:13px}
+.ownerList{display:grid;gap:14px}
+.ownerList>a{display:grid;align-items:center;grid-template-columns:26% 1fr auto;gap:18px;padding:clamp(20px,2.05vw,33px) 4% clamp(20px,2.05vw,33px) 2%;background:#ffe399;border-radius:15px;border:1px solid transparent;transition:border-color .15s,transform .15s}
+.ownerList>a:nth-child(2){background:#e0e8fd}.ownerList>a:nth-child(3){background:#d8ecdf}
+.ownerList>a:hover{border-color:var(--blue);transform:translateY(-2px)}
+.ownerList>a img{display:block;width:100%;height:auto}
+.ownerList small,.lessonTag,.studentStep small,.timer{letter-spacing:.09em;font:700 11px/1.4 'Helvetica Neue',Arial,sans-serif;text-transform:uppercase}
+.ownerList small{display:block;color:#273c54}
+.ownerList h3{margin:6px 0 9px;font-size:clamp(28px,2.6vw,40px);line-height:1.04;letter-spacing:-.045em}
+.ownerList p{font-size:16px;color:#294039;line-height:1.4;text-wrap:pretty}
+.ownerList>a>span{font-size:25px;line-height:1;width:42px;height:42px;border:1px solid currentColor;display:grid;place-items:center;border-radius:50%;color:var(--blue)}
+.ownerList>a:hover>span{color:white;background:var(--blue);border-color:var(--blue)}
+.toolPage>.wrap,.toolPage>footer .wrap{max-width:1140px}
+.toolNav{display:flex;gap:24px;align-items:center}
+.toolNav a{font-size:15px;text-decoration:none}
+.toolNav a:hover{text-decoration:underline}
+.toolIntro{padding:40px 0 30px;display:grid;grid-template-columns:1fr 23%;gap:20px;align-items:center}
+.toolIntro img{width:100%;height:auto;display:block}
+.toolIntro h1{font-size:clamp(48px,5.25vw,75px);line-height:1.02;letter-spacing:-.055em;margin:14px 0 15px;max-width:800px}
+.toolIntro p{max-width:725px;text-wrap:pretty}
+.toolIntro .kicker{font-size:12px;letter-spacing:.09em}
+.toolMenu{border-block:1px solid var(--line);padding:13px 0;margin-bottom:30px;display:flex;align-items:center;gap:23px;flex-wrap:wrap}
+.toolMenu a{font-weight:600;font-size:15px;color:var(--blue)}
+.toolMenu a:hover{text-decoration:underline}
+.toolMenu small{margin-left:auto;color:var(--muted);font-size:13px}
+.toolMenu span{font-weight:500;font-size:12px;margin-right:4px}
+#play,#recipe,#challenge{scroll-margin-top:22px}
+.demoHint{margin:15px 0 0;display:flex;gap:12px 25px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.demoHint p,.demoHint a{font-size:14px}
+#play{min-height:220px}
+#play:empty{display:none}
+.worksheet{border-top:1px solid var(--line);margin-top:54px;padding:54px 0;display:grid;grid-template-columns:33% 61%;justify-content:space-between;align-items:start}
+.toolPage h2.subhead{font-size:clamp(40px,4vw,60px);line-height:1.03;letter-spacing:-.05em;margin:15px 0}
+.worksheet .lede p,.checkCopy p{font-size:17px}
+.carry{display:grid;justify-items:start;gap:13px;margin-top:24px;font-size:15px}
+.carry button,.toolsCheck button.naked{font:inherit;color:var(--blue);font-weight:600;text-decoration:underline}
+.studentStep{border-bottom:1px solid var(--line);padding:18px 0}
+.studentStep:first-child{padding-top:0}
+.studentStep summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;gap:15px;min-height:44px;font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.studentStep summary::-webkit-details-marker{display:none}
+.studentStep small{display:block;color:var(--blue);margin-bottom:5px}
+.studentStep summary:after{content:'+';color:var(--blue);font-size:23px;font-weight:400}
+.studentStep[open] summary:after{content:'−'}
+.studentStep p{margin:12px 0 14px;font-size:16px}
+.studentStep textarea{margin:0;min-height:135px;height:150px;background:#fffef9;white-space:pre-wrap;color:var(--ink);font:14px/1.5 ui-monospace,monospace}
+.studentStep .copyStep{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px}
+.copyStep button{padding:11px 19px;font-size:14px}
+.copyStep span{font-size:14px;color:var(--muted)}
+.toolsCheck{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:4%;background:#ffeaaf;padding:clamp(23px,3.3vw,46px);border-radius:17px}
+.toolsCheck p,.toolsCheck li,.sourceList li{font-size:16px;color:var(--ink)}
+.toolsCheck .checkCopy h2{margin:12px 0;font-size:clamp(36px,3.55vw,53px)}
+.toolsCheck .question{margin:10px 0 16px}
+.toolsCheck summary,.ownerTry summary{font-weight:700;cursor:pointer;color:#183fb5}
+.toolsCheck details p{margin-top:8px}
+#fresh{background:var(--cream);border:1px solid #cfb567;padding:22px;border-radius:12px}
+#fresh h3{font-size:26px;letter-spacing:-.03em;margin:0 0 10px}
+#fresh p{font-size:16px;margin:9px 0}
+#fresh blockquote{margin:12px 0;padding-left:14px;border-left:3px solid #e4aa15;font-size:16px}
+#fresh button{border:1px solid var(--blue);color:var(--blue);font-size:15px;font-weight:600;border-radius:10px;padding:10px 14px;margin:6px 5px 0 0}
+#fresh button:hover,#fresh button[aria-pressed=true]{background:var(--blue);color:white}
+#fresh .answer{font-size:15px;margin-top:14px}
+.sourceList{margin:38px 0;display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:start}
+.sourceList p{font-size:16px;margin-top:9px}
+.sourceList ul{list-style:none;padding:0;margin:0}
+.sourceList li{padding:0 0 11px}
+.sourceList a{font-size:15px}
+.sourceList b{font-size:18px}
+.afterClass{padding:21px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.printPrompt{display:none}
+@media(max-width:1010px){
+  .ownerMenu{grid-template-columns:32% 64%}
+  .ownerList>a{gap:12px;padding-right:18px}
+  .ownerList p{font-size:15px}
+  .ownerList>a>span{width:34px;height:34px;font-size:20px}
+  .toolMenu small{margin-left:0}
+}
+@media(max-width:850px){
+  .ownerMenu,.worksheet{grid-template-columns:1fr;gap:32px}
+  .ownerIntro p{max-width:580px}
+  .ownerIntro h2{margin:16px 0}
+  .ownerList>a{padding:22px 24px 22px 16px;grid-template-columns:22% 1fr auto;gap:16px}
+  .toolsCheck,.sourceList{grid-template-columns:1fr;gap:22px}
+  .toolIntro{grid-template-columns:1fr 20%;gap:8px}
+  .toolIntro h1{font-size:47px}
+  .toolMenu{gap:12px 20px}
+  .toolMenu small{width:100%}
+  .carry{display:flex;gap:12px 24px;flex-wrap:wrap}
+}
+@media(max-width:600px){
+  .toolIntro{display:block;position:relative;padding:25px 0 22px}
+  .toolIntro img{position:absolute;top:10px;right:0;width:24%;max-width:95px}
+  .toolIntro .kicker{max-width:74%;font-size:10px;min-height:35px}
+  .toolIntro h1{font-size:clamp(39px,10.8vw,53px)}
+  .toolIntro p{font-size:17px}
+  .toolNav a{font-size:13px}
+  .toolNav .takeHome{display:none}
+  .toolMenu{gap:8px 15px;padding:11px 0;margin-bottom:20px}
+  .toolMenu a{font-size:14px}
+  .toolMenu a span{display:none}
+  .toolMenu small{font-size:12px}
+  .ownerList>a{grid-template-columns:1fr 95px;gap:8px;padding:20px}
+  .ownerList>a>img{grid-column:2;grid-row:1;width:100%;align-self:start}
+  .ownerList>a>div{display:contents}
+  .ownerList small,.ownerList h3{grid-column:1}
+  .ownerList small{align-self:end;letter-spacing:.06em;font-size:10px}
+  .ownerList h3{margin:0;font-size:29px}
+  .ownerList>a>img{grid-row:1/3;align-self:center}
+  .ownerList p{grid-column:1/-1}
+  .ownerList>a>span{display:none}
+  .ownerList h3:after{content:' ↗';color:#2046bd;font:19px Arial}
+  .worksheet{margin-top:34px;padding:34px 0}
+  .studentStep summary{font-size:19px}
+  .studentStep textarea{font-size:16px}
+  .toolsCheck{padding:20px}
+  #fresh{padding:17px}
+  .sourceList{margin:27px 0}
+  .afterClass a{font-size:15px}
+  header.wrap nav{gap:10px}
+  header.wrap nav a{font-size:13px}
+}
+@media(max-width:370px){
+  .ownerList>a{grid-template-columns:1fr 70px;padding:16px}
+  .ownerList h3{font-size:26px}
+  .toolNav a{font-size:12px}
+  header.wrap nav a{font-size:12px}
+  .toolMenu{gap:9px}
+  .toolMenu a{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.ownerList>a:hover{transform:none}}
+@media print{
+  @page{margin:15mm}
+  .toolPage header,.toolPage footer,.toolMenu,.demoHint,.toolIntro img,#play,.carry,.sourceList,.afterClass,.studentStep textarea,.copyStep,#fresh button{display:none!important}
+  .toolIntro,.worksheet,.toolsCheck{display:block;padding:8px 0;margin:0;border:0}
+  .toolPage .wrap{width:100%}
+  .toolPage .toolIntro h1,.toolPage h2.subhead,.toolsCheck h2{font-size:24pt}
+  .toolPage .toolIntro p,.toolPage .worksheet p,.toolsCheck p{font-size:11pt}
+  .studentStep summary{font-size:15pt}.studentStep summary:after{content:none}
+  .studentStep,#fresh,.checkCopy{break-inside:avoid;margin-bottom:8px}
+  .printPrompt{display:block;white-space:pre-wrap;font:10.5pt/1.35 monospace;overflow-wrap:anywhere}
+  #fresh{margin-top:18px}
+}
+.worksheet .lede .privacyNote{font-size:14px;margin-top:14px}
+#fresh .feedback p[lang=es]{font-style:italic}
+@media print{#fresh .feedback[hidden]{display:block}#fresh .answer{display:none}.studentStep .printPrompt{white-space:pre-wrap}.toolPage #challenge{break-inside:avoid}}

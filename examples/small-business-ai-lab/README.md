@@ -1,5 +1,21 @@
 # AI with Martin
 
+## Teach one job in 30 minutes
+
+Pick a workshop with an owner. Try the demo, change one detail, then hand the controls to a teammate. Ask them to show you which original fact supports their decision.
+
+| Workshop | What the owner makes | What to watch for |
+| --- | --- | --- |
+| [Café](https://ai-with-martin.vercel.app/coffee.html) | English and Spanish shift guides from an owner’s note | Does the evening class exception survive translation? |
+| [Grooming salon](https://ai-with-martin.vercel.app/groom.html) | A handoff board from a sample spreadsheet | Does a correction affect only the right dog when two share a name? |
+| [Ceramics studio](https://ai-with-martin.vercel.app/pottery.html) | A weekday offer and a tracker for potential customers | Can a public page establish that a group is free on Tuesday? |
+
+[Download all three workshops](https://ai-with-martin.vercel.app/workshops.zip), unzip the folder and open `index.html`. The demos, prompts, handouts and [teaching plans](site/host.txt) work offline. ChatGPT and external references need a connection. Read-aloud depends on installed voices. Refreshing clears practice changes, so save any exports first.
+
+Use the shop’s existing handbook, booking software or sales list if it already covers the job. These examples use fictional records. We have yet to test them with owners. For a trial, compare the time and errors of both methods on the same approved sample, including human review.
+
+## Quick cases
+
 [Choose a case](https://ai-with-martin.vercel.app/#cases) · [Research and trial plan](research.md) · [Print the three-page kit](site/guide.pdf) · [Teach the workshop](site/facilitator.md)
 
 Choose a job, make a decision and change a single record. Each case has two versions, a prompt for each version, a checked example answer and a reusable template. [Download the practice kit](site/practice.txt) to run the exercise offline.
@@ -23,6 +39,7 @@ The simulation runs entirely in the browser. No sign-in, API key, analytics or f
 
 From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory site` and open [localhost](http://127.0.0.1:8000/).
 
+- After changing a workshop module, shared styles or templates, run `node build-workshops.mjs` (Node 22+ and Python 3). It rebuilds three HTML pages, the lesson downloads, host notes and the offline ZIP.
 - Run `node check.mjs` to verify the fixtures, counts and teaching materials.
 - After editing the lessons, cases or orders, run `node exports.mjs` to regenerate both text downloads and the CSV.
 - Run `python3 build_guide.py` with ReportLab 4.4.10 to rebuild the worksheet, agenda and answer key.
