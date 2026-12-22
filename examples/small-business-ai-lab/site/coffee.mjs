@@ -212,7 +212,7 @@ export function mount(root){
     if(focus!==a){
       const region=el(focus==='a0'?'.cf-panel':'.cf-next');
       const bounds=region.getBoundingClientRect();
-      if(bounds.top<0||bounds.bottom>innerHeight)region.scrollIntoView({block:focus==='a0'?'start':'nearest'});
+      if(bounds.top<document.querySelector('header').getBoundingClientRect().bottom||bounds.bottom>innerHeight)region.scrollIntoView({block:focus==='a0'?'start':'nearest'});
     }
   });
   if(synth)synth.getVoices();

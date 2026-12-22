@@ -83,7 +83,7 @@
   .catalogFoot{align-items:start;flex-direction:column;gap:10px}
   .experiment,.take{grid-template-columns:1fr;gap:32px;padding:26px 0 40px}
   .scene{padding:34px 0;gap:12px}.scene img{width:26%}.scene h1{font-size:43px}
-  .practicePage textarea{font-size:16px}.practicePage header{min-height:72px}
+  .practicePage textarea{font-size:16px}
   #records li{gap:10px;padding:15px 0}.call,.keep{padding:24px}
   .take{padding-top:42px}
 }

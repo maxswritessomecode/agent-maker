@@ -91,8 +91,8 @@ for (const [index,c] of courses.entries()){
 </head>
 <body id="top" class="toolPage" data-session="${s}">
 <a href="#play" class="skip">Skip to practice</a>
-<header class="wrap"><a href="./" class="wordmark"><img src="mark.svg" width="40" height="40" alt="">AI with Martin</a>
-<div class="toolNav"><a class="takeHome" href="${s}.txt" download>Get the lesson ↓</a><a href="./#workshops">← Workshops</a></div></header>
+<header><div class="wrap"><a href="./" class="wordmark"><img src="mark.svg" width="40" height="40" alt="">AI with Martin</a>
+<div class="toolNav"><a class="takeHome" href="${s}.txt" download>Get the lesson ↓</a><a href="./#workshops">← Workshops</a></div></div></header>
 <main class="wrap">
   <div class="toolIntro">
     <div><div class="kicker">${c.sector} · Workshop 0${index+1}</div><h1>${esc(c.title)}</h1><p>${esc(c.intro)}</p></div>

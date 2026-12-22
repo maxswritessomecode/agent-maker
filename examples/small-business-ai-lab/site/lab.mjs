@@ -40,7 +40,12 @@ function render(focus=false){
   }
   const title=sheet.querySelector('h3');
   title.tabIndex=-1;
-  if(focus){title.focus({preventScroll:true}); if(title.getBoundingClientRect().top<0)sheet.scrollIntoView({block:'center'})}
+  if(focus){
+    title.focus({preventScroll:true});
+    if(sheet.getBoundingClientRect().top<document.querySelector('header').getBoundingClientRect().bottom){
+      sheet.scrollIntoView({block:'start'});
+    }
+  }
 }
 
 const docs={
