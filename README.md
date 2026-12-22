@@ -6,6 +6,10 @@ Agent Maker helps you decide which parts of your work an AI assistant could hand
 
 A bakery customer asks to pay at pickup. The draft says yes. Did the shop agree? Try three practice orders, then use the facilitator guide to teach someone else. No install or account needed for the exercise.
 
+**[AI with Martin](https://ai-with-martin.vercel.app/)** · [Workshop source](examples/small-business-ai-lab/) · [Teacher’s kit](examples/small-business-ai-lab/site/guide.pdf)
+
+Run a morning shift with 20 fictional orders. Check an assistant’s work, then try one of eight ChatGPT exercises for small businesses.
+
 ## How Agent Maker works
 
 Use the skill with Codex, Claude Code or a compatible assistant. Start with one approved work sample. Review the proposed inputs, permitted actions and stopping point before deciding what to build.

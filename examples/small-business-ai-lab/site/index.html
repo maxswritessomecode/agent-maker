@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf8ef">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>AI with Martin · Hands-on ChatGPT lessons for small businesses</title>
+  <meta name="description" content="Try a shift at a fictional bakery. Check an AI assistant’s work, borrow eight prompts and teach a free 30-minute workshop with Martin Shin’s guide.">
+  <meta property="og:title" content="AI with Martin · A little less busywork">
+  <meta property="og:description" content="Run a bakery shift in three minutes. Learn where AI can help and which decisions to keep.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ai-with-martin.vercel.app/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ai-with-martin.vercel.app/">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="lessons.js"></script>
+  <script type="module" src="lab.mjs"></script>
+</head>
+<body id="top">
+  <a href="#shift" class="skip">Skip to the exercise</a>
+  <header class="wrap">
+    <a class="wordmark" href="#top"><img src="mark.svg" alt="" width="40" height="40">AI with Martin</a>
+    <nav aria-label="Main"><a href="#shift">Bakery demo</a><a href="#guides">Prompt library</a><a href="#workshop">Workshop</a></nav>
+    <a href="#about" class="aboutLink">About <span aria-hidden="true">↘</span></a>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="headline">
+      <div>
+        <div class="kicker"><svg viewBox="0 0 36 26" width="34" height="26" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path fill="#ffcf45" d="M8 21a10 10 0 0 1 20 0Z"/><path d="M2 21h32M18 3v4M6 8l3 3m21-3-3 3M2 15l3 1m28-1-3 1M11 25h14"/></g></svg> AI lessons for small businesses</div>
+        <h1 id="headline">A little less <br><em>busywork.<svg viewBox="0 0 360 22" aria-hidden="true" preserveAspectRatio="none"><path d="M5 17Q143 -2 351 9M88 19Q186 8 289 14" fill="none" stroke="#ffc437" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
+        <p>Give ChatGPT a stack of bakery orders. See what it can sort, catch what it misses, and take a prompt back to your own shop.</p>
+        <div class="actions"><a class="cta" href="#shift">Try a bakery shift <span aria-hidden="true">→</span></a><small>3 minutes · No sign-in</small></div>
+      </div>
+      <img class="store" src="bakery.svg" width="620" height="490" alt="A blue-striped awning shades a bakery window. A bicycle carries fresh baguettes.">
+    </section>
+    <section id="shift" class="blue" aria-labelledby="demo-title">
+      <div class="wrap demo">
+        <div class="intro">
+          <div class="kicker"><i></i>Hands-on demo</div>
+          <h2 id="demo-title">It’s 8 AM at<br>Corner Bakery.</h2>
+          <p>You have 20 pickup orders. A Dot in ChatGPT can count the pastries and flag tricky tickets. Here are three example drafts. Which ones would you trust?</p>
+          <div class="demoTools"><button id="tickets">See all 20 tickets <span aria-hidden="true">↗</span></button><button id="dot">Try this with a Dot <span aria-hidden="true">↗</span></button></div>
+          <small>Fictional orders · Scripted practice · No live AI</small>
+        </div>
+        <div class="paper" id="practice" aria-label="Ticket review">
+          <div id="sheet"></div>
+          <noscript>Turn on JavaScript to review the orders. You can also <a href="guide.pdf">practice on paper</a>.</noscript>
+        </div>
+      </div>
+    </section>
+    <section id="guides" class="wrap guides" aria-labelledby="guide-title">
+      <div class="kicker"><i></i>Prompt library</div>
+      <h2 id="guide-title">What’s on your list?</h2>
+      <p>Pick a job for ChatGPT. Each guide starts fresh with its own sample data, a prompt to copy, and a way to check the answer.</p>
+      <div class="filters" role="group" aria-label="Filter by ChatGPT tool"></div>
+      <div class="lessonGrid" id="lessons"></div>
+      <p class="fine">Features vary by plan and workspace. The Space and Sites prompts create private practice materials in your account. Building a Site uses Codex allowance.</p>
+    </section>
+    <section id="workshop" aria-labelledby="workshop-title">
+      <div class="wrap workshop">
+        <div>
+          <div class="kicker"><i></i>Free workshop kit</div>
+          <h2 id="workshop-title">Bring a coworker.<br>Take half an hour.</h2>
+          <p>One person runs the counter. The other checks the orders. Switch roles and see which details survive the handoff.</p>
+          <a class="cta" href="guide.pdf" download>Download the guide <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="resources">
+          <a href="https://maxswritessomecode.github.io/agent-maker/"><div><small>Warm-up · 2 minutes</small>Would you send this?</div><span aria-hidden="true">↗</span></a>
+          <a href="guide.pdf"><div><small>Print or read · PDF</small>Workshop and worksheet</div><span aria-hidden="true">↗</span></a>
+          <a href="prompts.txt" download><div><small>Take home · Plain text</small>All eight prompts</div><span aria-hidden="true">↓</span></a>
+          <a href="orders.csv" download><div><small>Practice data · CSV</small>The 20 bakery tickets</div><span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="wrap author">
+      <div class="kicker"><i></i>About the teacher</div>
+      <div><h2>I’m Martin Shin.</h2>
+        <p>I’m based in New York City. I built these exercises around a question I ask about my own work. <em>How would I know if the assistant got it wrong?</em></p>
+        <p>In a bakery, six extra croissants make the mistake easy to see. Try the same test with one small job from your day.</p>
+        <div class="links"><a href="https://www.linkedin.com/in/martinsprofile/">LinkedIn ↗</a><a href="https://github.com/maxswritessomecode/agent-maker/tree/main/examples/small-business-ai-lab">Source on GitHub ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><small>Independent educational project by Martin Shin. No affiliation with OpenAI.</small><a href="#top">Back to top ↑</a></div></footer>
+  <dialog aria-labelledby="detailTitle" id="detail">
+    <div class="dialogBar"><strong id="toolName"></strong><button aria-label="Close" id="close" autofocus>×</button></div>
+    <div id="detailContent"></div>
+  </dialog>
+</body>
+</html>
