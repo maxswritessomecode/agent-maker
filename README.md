@@ -1,8 +1,14 @@
 # Agent Maker: Create AI Agents for the Work You Already Do
 
-Agent Maker is an installable Agent Skill for Codex, Claude Code, GitHub Copilot-style custom agents, and other AI assistant workflows. It looks at the work you already do and recommends the 1-3 agents most worth building.
+Agent Maker helps you decide which parts of your work an AI assistant could handle. It reviews approved examples, suggests up to three recurring tasks and gives you a plan to review before anything runs.
 
-It is not another blank-box agent builder. Agent Maker starts before the build step: it helps users discover what should become an AI assistant, using evidence, boundaries, and draft scaffold specs.
+**[Try the two-minute workshop](https://maxswritessomecode.github.io/agent-maker/)** · [Printable exercise](examples/customer-reply/site/workshop.pdf) · [Customer reply example and source](examples/customer-reply/)
+
+A bakery customer asks to pay at pickup. The draft says yes. Did the shop agree? Try three practice orders, then use the facilitator guide to teach someone else. No install or account needed for the exercise.
+
+## How Agent Maker works
+
+Use the skill with Codex, Claude Code or a compatible assistant. Start with one approved work sample. Review the proposed inputs, permitted actions and stopping point before deciding what to build.
 
 ![Agent Maker sample output](assets/agent-maker-output.svg)
 
@@ -10,27 +16,13 @@ It is not another blank-box agent builder. Agent Maker starts before the build s
 Use $agent-maker to inspect my approved email, calendar, chat, meeting notes, and project docs from the last 10 days. Recommend 1-3 draft-only agents that could help me do my job.
 ```
 
-## What Is Agent Maker?
-
-Most agent builders start with:
-
-> Describe the agent you want.
-
-That is hard for people who know AI could help but do not know where to start. Agent Maker starts with:
-
-> Look at the work I already do, then tell me which agents would actually help.
-
-It produces reviewable recommendations, Markdown proposals, and scaffold specs. Nothing is activated until the user approves it.
-
 ## First 5 Minutes
 
 1. Install this repo as a skill in your AI assistant.
 
 ```text
-Install the agent-maker skill from <github-owner>/<repo>, path skills/agent-maker.
+Install the agent-maker skill from maxswritessomecode/agent-maker, path skills/agent-maker.
 ```
-
-Replace `<github-owner>/<repo>` with the published GitHub repo, for example `your-org/agent-maker`.
 
 For a local clone:
 
