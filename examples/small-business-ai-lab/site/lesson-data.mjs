@@ -48,49 +48,50 @@ export const lessons = [
     next: ['Can the bakery take 36 more?', './#story']
   },
   {
-    id: 'cafe', shop: 'Café', art: 'coffee', skill: 'Explain the exception',
-    headline: 'Should we take the sign down?',
-    scene: 'It’s 5:55. Your new hire is closing the pickup counter for the first time. There’s a class in the back room and it’s still going.',
-    record: 'What you told the team',
+    id: 'cafe', shop: 'Café', art: 'coffee', skill: 'Price a catering order',
+    headline: 'Can we still do $14 a box?',
+    scene: 'An office wants 30 breakfast boxes delivered at 8 a.m. You quote $420. Then the organizer calls back. “We’re down to 20. Can you keep the same price per person?”',
+    record: 'Notes from the café',
     notes: [
-      ['Most nights', '“We close the pickup counter at six.”'],
-      ['On class nights', '“If a class is still going at six, ask the shift lead when to close.”'],
-      ['After closing', '“Once the counter is closed, take the pickup sign out of the window.”']
+      ['Kitchen', 'Each box costs $5 for food and packaging. Bringing someone in early costs $88 for the whole order, even at 20 boxes.'],
+      ['8 a.m. delivery', 'The courier costs $28. Packing during the rush means turning away about 12 regulars. Each sale usually leaves us $6 after costs.'],
+      ['10 a.m. pickup', 'The office can pick up after the rush. We still need the extra shift, but we keep our regulars and skip the courier.'],
+      ['Owner', 'Card fees are 3% of the full order. I want at least $50 left after these costs. Leave tax out of this example.']
     ],
-    decision: 'The clock hits six. What should the new hire do?',
+    decision: 'What would you offer for 20 boxes at $14 each?',
     picks: [
-      ['Ask the shift lead', 'Right. Only the shift lead can tell you when to close tonight.'],
-      ['Take down the sign', 'That works on an ordinary night. What did the owner say about a class?'],
-      ['Wait until class ends', 'That sounds reasonable, but the owner never gave that instruction. Who decides?']
+      ['Keep the 8 a.m. delivery', 'The courier and shift cost just as much as before. What do you lose at the counter during the rush?'],
+      ['Offer 10 a.m. pickup', 'That works. Pickup saves the courier fee and keeps the counter open for regulars. Next, check how much is left.'],
+      ['Pass on the whole order', 'Try the pickup option first. Which two costs go away after the rush?']
     ],
-    correct: 0,
-    first: 'Can you translate my closing notes?',
-    why: 'Think about the person reading this with a line of customers in front of them. Tell ChatGPT who it’s for and which detail they can’t afford to miss.',
-    request: 'Our new hire is closing tonight. Can you turn my notes into a short guide in English and Spanish? Explain what to do at six and what changes if there’s still a class going on. Stick to my notes.',
-    context: 'This is for the pickup counter at our café.',
-    draft: 'Close the counter at six. If a class is running, close when it ends. Then take down the sign.',
-    catch: 'Which part would make you stop before handing this to a new hire?',
+    correct: 1,
+    first: 'Is this catering job worth it?',
+    why: 'ChatGPT needs to know which costs change when the headcount drops. Tell it what you’d earn on a normal morning, too.',
+    request: 'Compare 30 boxes delivered at 8, 20 delivered at 8 and 20 picked up at 10. Show what’s left on each order and flag any that miss my target. Show your math. Draft a two-sentence reply offering the option that works for 20. Keep our costs private.',
+    context: 'I run a café. I quoted $420 for 30 breakfast boxes. The office now wants 20 at the same $14 each. Use the same rush and staffing assumptions for 20 and 30 boxes.',
+    draft: 'For 20 boxes delivered, you take in $280. Subtract $100 for the boxes, $88 for the shift, $28 for delivery and $8.40 for the card fee. That leaves $55.60. I’d take it.',
+    catch: 'The math adds up. What did the reply miss?',
     options: [
-      ['“At six”', 'Six is the normal closing time. Look at what the draft tells someone to do on a class night.'],
-      ['“Close when it ends”', 'Exactly. The draft made up a closing time. The shift lead makes that call.'],
-      ['“Take down the sign”', 'That part is in the note. Check who gets to decide when the counter closes.']
+      ['The cost of the boxes', 'It included all 20 at $5 each. Look for something you’d give up by taking the job.'],
+      ['The card fee', 'Three percent of $280 is $8.40. The missing cost won’t show up on a receipt.'],
+      ['What the café loses at the counter', 'Exactly. Losing 12 sales at $6 each costs about $72. That changes the answer.']
     ],
-    evidence: 1,
-    pushback: 'I didn’t say to close when class ends. Who do my notes say to ask? Put that in both versions, along with when to take the sign down.',
-    repaired: 'Close the pickup counter at six. If a class is still going at six, ask the shift lead when to close. Take down the sign after closing.',
-    secondLanguage: 'Cierra el mostrador de recogida a las seis. Si a esa hora todavía hay una clase, pregúntale a la persona a cargo del turno cuándo cerrar. Quita el letrero después de cerrar.',
-    lesson: 'Ask a coworker who reads Spanish to explain the rule back to you. If they say “I’d ask the shift lead,” the important part made it through.',
-    soloTitle: 'Where does the yogurt go?',
-    solo: 'It’s Saturday morning. A new hire has two pickup bags, one with muffins and one with yogurt. What would you ask ChatGPT to write for the shelf?',
+    evidence: 2,
+    pushback: 'What about the 12 customers we’d turn away? Use the $6 we keep from each sale. Count that loss only at 8 a.m. Show me all three options again.',
+    repaired: 'At 8 a.m., 30 boxes leave $69.40. With 20, the $55.60 left on the order is less than the $72 we’d lose at the counter. We’d be $16.40 worse off. Pickup at 10 leaves $83.60.',
+    lesson: 'I’d write back, “We can keep the $14 price for 20 boxes if you pick them up at 10. Would that work for your team?”',
+    soloTitle: 'Would a $30 delivery fee cover it?',
+    solo: 'The office needs 24 boxes at 8 a.m. They’ll pay a $30 delivery fee. What would you ask ChatGPT to check before you say yes?',
     fresh: [
-      ['Pickup bags', 'Most bags go on the shelf by the door.'],
-      ['Anything chilled', 'Put the whole bag in the fridge. Leave a pickup card on the shelf.']
+      ['Customer', '24 boxes at $14 each, plus $30 for delivery. One card payment, before tax.'],
+      ['Café costs', '$5 per box, $88 for the extra shift and $28 for the courier. Card fee is 3% of everything charged.'],
+      ['Morning rush', 'We’d miss 12 sales worth $6 each after costs. We want at least $50 left after covering that loss.']
     ],
-    key: 'The bag of muffins goes on the shelf. The entire bag with yogurt goes in the fridge. Only its pickup card goes on the shelf.',
-    checks: ['Would a new hire know where to put each bag?', 'Did you keep the pickup card in the instructions?'],
-    keep: 'Write a short note for someone doing [job] for the first time. Use only these notes. Say what usually happens, what changes on an unusual day, and who to ask if the notes don’t cover it.',
-    field: 'Choose one rule people often ask you about. Give a coworker the draft and ask them to walk you through an ordinary day and a day when the rule changes.',
-    next: ['Practice a shift in English or Spanish', 'coffee.html']
+    key: 'Almost. The card charge is $366 and its fee is $10.98. Subtract $120 for the boxes, $88 for the shift, $28 for the courier and $72 in missed sales. That leaves $47.02, or $2.98 short.',
+    checks: ['Did you apply the card fee to the delivery charge too?', 'Did you subtract the $72 just once and compare the result with $50?'],
+    keep: 'Compare these order sizes and pickup times. Separate costs per item from costs per order. Include any sales we’d miss, using what we’d keep after costs. Show the math and flag assumptions. Which options clear my target? Draft a short reply without our internal figures.',
+    field: 'Try a past catering order. Compare your estimate with the actual time sheets, delivery receipt and card fee. If you’re unsure how many sales you lost, test a quiet morning and a busy one.',
+    next: ['Try the quote calculator', '#quote']
   },
   {
     id: 'restaurant', shop: 'Restaurant', art: 'invoice', skill: 'Check a bill',

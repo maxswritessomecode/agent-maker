@@ -21,25 +21,42 @@ function notice(msg){$('notices').textContent=msg}
 function arrive(id='queue'){
   const el=$(id);el.scrollIntoView({behavior:'instant',block:'start'});
 }
-function changeQueue(target,index=target.index){
-  queue=target;queue.index=index;render();arrive();
+const headerBottom=()=>document.querySelector('header').getBoundingClientRect().bottom+6;
+function visitSelection(){
+  const id=queue.rows.length?'ticket':'empty';
+  $(id).focus({preventScroll:true});
+  arrive(id);
+}
+function changeQueue(target,index=target.index,tab=false){
+  queue=target;queue.index=index;render();
+  if(tab)arrive();else visitSelection();
 }
 function showRow(index){
   queue.index=index;render();
-  if(matchMedia('(max-width: 880px)').matches)arrive('board');
-  else if($('ticket').getBoundingClientRect().top<70)arrive('board');
+  const r=$('ticket').getBoundingClientRect();
+  if(r.top<headerBottom()||r.top+160>innerHeight)arrive('ticket');
   $('ticket').focus({preventScroll:true});
 }
-function counts(){
+function tally(){
   const summary={Hold:0,Review:0,Checked:0};
   for(const row of queue.rows)summary[review(row).state]++;
+  return summary;
+}
+function counts(){
+  const summary=tally();
   return [summary.Hold+' on hold',summary.Review+' to review',...(summary.Checked?[summary.Checked+' checked']:[])].join(' · ');
 }
 function pill(state){return '<span class="pill '+state+'">'+state+'</span>'}
 function drawList(){
-  $('counts').textContent=counts();
+  const {Hold,Review,Checked}=tally();
+  $('counts').innerHTML=`<span><b>${Hold}</b> on hold</span><span><b>${Review}</b> to review</span><span><b>${Checked}</b> checked</span>`;
   $('list').innerHTML=queue.rows.map((row,i)=>`<button data-index="${i}" aria-pressed="${queue.index===i}"><strong>${esc(row.job)}</strong><span>${esc(row.quantity??'?')} · ${esc(row.due||'Time unknown')}</span>${pill(review(row).state)}</button>`).join('');
-  $('selectJob').replaceChildren(...queue.rows.map((row,i)=>new Option(row.job+' · '+review(row).state,i,false,i===queue.index)));
+  const list=$('list'),active=list.children[queue.index];
+  if(active&&list.clientHeight){
+    const y=active.getBoundingClientRect().top-list.getBoundingClientRect().top;
+    if(y<0||y+active.offsetHeight>list.clientHeight)list.scrollTop+=y;
+  }
+  $('selectJob').replaceChildren(...queue.rows.map((row,i)=>new Option(review(row).state+' · '+row.job,i,false,i===queue.index)));
 }
 $('selectJob').onchange=()=>showRow(Number($('selectJob').value));
 $('list').onclick=e=>{
@@ -47,7 +64,7 @@ $('list').onclick=e=>{
   if(btn)showRow(Number(btn.dataset.index));
 };
 function sourceNotes(row){
-  if(!row.messages)return `<dl class="pasted"><dt>Customer’s words</dt><dd>${esc(row.quote||'No approval recorded')}</dd>${row.request||row.change==='Yes'?'<dt>Customer request · '+esc(row.requestTime||'Time missing')+'</dt><dd>'+esc(row.request||'Find the original request')+'</dd>':''}<dt>Latest note</dt><dd>${esc(row.latest||'Missing')}</dd></dl>
+  if(!row.messages)return `<dl class="pasted"><dt>Customer’s words</dt><dd>${esc(row.quote||'No approval recorded')}</dd>${row.request||row.requestTime||row.change==='Yes'?'<dt>Customer request · '+esc(row.requestTime||'Time missing')+'</dt><dd>'+esc(row.request||'Find the original request')+'</dd>':''}<dt>Latest note</dt><dd>${esc(row.latest||'Missing')}</dd></dl>
   <p class="small">Check the original thread. Pasted text can leave out a later change.</p>`;
   const match=(hint,line)=>hint&&line.includes(hint);
   return '<ol class="thread">'+row.messages.map(([time,who,line],i)=>`<li id="line${i}" tabindex="-1" class="${match(row.quote,line)?'quoted':''}"><small>${time} · ${who}</small><p>${esc(line)}</p></li>`).join('')+'</ol>';
@@ -127,7 +144,7 @@ function redraw(message,id){
   const target=document.querySelector('#ticket '+id);
   if(target){
     target.tabIndex=-1;target.focus({preventScroll:true});
-    if(target.getBoundingClientRect().bottom>innerHeight||target.getBoundingClientRect().top<90)target.scrollIntoView({block:'center',behavior:'instant'});
+    if(target.getBoundingClientRect().bottom>innerHeight||target.getBoundingClientRect().top<headerBottom())target.scrollIntoView({block:'center',behavior:'instant'});
   }
   notice(message);
 }
@@ -139,7 +156,7 @@ $('ticket').onclick=e=>{
     document.querySelectorAll('.pinned').forEach(n=>n.classList.remove('pinned'));
     const line=$('line'+button.dataset.line);
     line.classList.add('pinned');line.focus({preventScroll:true});
-    if(line.getBoundingClientRect().top<80||line.getBoundingClientRect().bottom>innerHeight)line.scrollIntoView({block:'center',behavior:'instant'});
+    if(line.getBoundingClientRect().top<headerBottom()||line.getBoundingClientRect().bottom>innerHeight)line.scrollIntoView({block:'center',behavior:'instant'});
     return;
   }
   switch(button.id){
@@ -166,18 +183,22 @@ function confirmDelete(all){
   $('no').onclick=()=>d.close();
   $('yes').onclick=()=>{
     if(all)own.rows=[];else own.rows.splice(own.index,1);
-    own.index=Math.max(0,Math.min(own.index,own.rows.length-1));d.close();render();arrive();
+    own.index=Math.max(0,Math.min(own.index,own.rows.length-1));d.close();render();visitSelection();
   };
 }
-$('demoTab').onclick=()=>changeQueue(demo);
-$('ownTab').onclick=()=>changeQueue(own);
+$('demoTab').onclick=()=>changeQueue(demo,demo.index,true);
+$('ownTab').onclick=()=>changeQueue(own,own.index,true);
 for(const b of document.querySelectorAll('.startOwn'))b.onclick=()=>changeQueue(own);
 $('menus').onclick=()=>changeQueue(demo,1);
-$('openLead').onclick=()=>changeQueue(demo,0);
+$('openLead').onclick=e=>{e.preventDefault();changeQueue(demo,0)};
 $('reset').onclick=()=>{
   if(queue===own)return confirmDelete(true);
   demo.rows=sample();changeQueue(demo,0);
 };
+function showError(node,error){
+  node.textContent=error.message;
+  node.tabIndex=-1;node.focus({preventScroll:true});node.scrollIntoView({block:'center',behavior:'instant'});
+}
 function editor(row){
   const hints=['Ticket name or number','e.g. 48','e.g. Fri 4 pm','v3','v2','Exact customer wording','What came in last?','','Exact words if still open','e.g. 10:06'];
   pop(row?'Edit job':'Add a job',`<p>Use a unique ticket name. Leave anything you can’t confirm blank. Edits clear the staff check.</p>
@@ -197,7 +218,7 @@ function editor(row){
       if(row)own.rows[own.index]=item;
       else{own.index=own.rows.length;own.rows.push(item)}
       d.close();changeQueue(own);
-    }catch(err){form.querySelector('.error').textContent=err.message}
+    }catch(err){showError(form.querySelector('.error'),err)}
   };
 }
 function importer(){
@@ -218,7 +239,7 @@ function importer(){
       if(own.rows.length+rows.length>100)throw Error('The queue holds 100 jobs. Try fewer rows.');
       if(rows.some(r=>own.rows.some(o=>r.job.toLowerCase()===o.job.toLowerCase())))throw Error('A job name is already in your queue. Check for duplicates before adding these rows.');
       own.index=own.rows.length;own.rows.push(...rows);d.close();changeQueue(own);
-    }catch(err){$('invalid').textContent=err.message}
+    }catch(err){showError($('invalid'),err)}
   };
 }
 $('add').onclick=$('addFirst').onclick=()=>editor(null);
@@ -230,9 +251,11 @@ function save(name,text,type){
 function copyBox(title,text,help,editable=false){
   pop(title,`<p>${esc(help)}</p><textarea id="copyText" aria-label="Text to copy" rows="8" ${editable?'':'readonly'}></textarea><button id="copyThis" class="primary">Copy text</button><p role="status" id="copyStatus"></p>`);
   $('copyText').value=text;
+  $('copyText').oninput=()=>{$('copyStatus').textContent=''};
   $('copyThis').onclick=async()=>{
     const f=$('copyText');
-    try{await navigator.clipboard.writeText(f.value);if($('copyText')===f)$('copyStatus').textContent='Copied.'}
+    const value=f.value;
+    try{await navigator.clipboard.writeText(value);if($('copyText')===f&&f.value===value)$('copyStatus').textContent='Copied.'}
     catch{if($('copyText')!==f)return;f.focus();f.select();$('copyStatus').textContent='Text selected. Choose Copy on your device.'}
   };
 }

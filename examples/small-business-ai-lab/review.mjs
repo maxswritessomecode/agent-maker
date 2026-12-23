@@ -14,6 +14,31 @@ const shots=[],errors=[];
 const sizes=[[320,568],[390,844],[820,620],[1280,900]];
 const topOf=el=>el.getBoundingClientRect().top+scrollY;
 
+// A full-page overflow check misses a pill that stretches to fit a job name.
+// Measure actual ink as well as container edges through every status change.
+async function checkQueueLayout(p){
+  const positions=await p.locator('#list button:visible').evaluateAll(rows=>rows.map(row=>{
+    const pill=row.querySelector('.pill'), label=row.querySelector('span:not(.pill)');
+    const range=document.createRange();
+    range.selectNodeContents(pill);
+    const text=range.getBoundingClientRect(), box=pill.getBoundingClientRect(), meta=label.getBoundingClientRect();
+    return {left:box.left,right:box.right,height:box.height,
+      name:row.querySelector('strong').textContent,
+      centerError:(text.left+text.right-box.left-box.right)/2,
+      baselineError:(meta.top+meta.bottom-box.top-box.bottom)/2};
+  }));
+  for(const pos of positions){
+    for(const key of ['left','right','height']){
+      assert.ok(Math.abs(pos[key]-positions[0][key])<.5,pos.name+' status '+key);
+    }
+    assert.ok(Math.abs(pos.centerError)<.5&&Math.abs(pos.baselineError)<.5,pos.name+' status misaligned');
+  }
+  const values=await p.locator('.facts > div > :last-child').evaluateAll(els=>els.map(e=>e.getBoundingClientRect().top));
+  assert.equal(values.length,3);
+  assert.ok(Math.max(...values)-Math.min(...values)<1,'Proof values moved when a label wrapped');
+  return p.locator('#counts').evaluate(e=>e.getBoundingClientRect().height);
+}
+
 async function review(width,height){
   const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
   p.setDefaultTimeout(6000);
@@ -63,7 +88,8 @@ async function review(width,height){
   await checkPrint();
   await click('.opener .primary');
   await capture('queue');
-  assert.equal(await $('#counts').textContent(),'3 on hold · 2 to review');
+  assert.deepEqual(await $('#counts b').allTextContents(),['3','2','0']);
+  const initialHeight=await checkQueueLayout(p);
   await click('[data-line="1"]');
   assert.match(await $('.pinned p').textContent(),/Go ahead/);
   await click('#copy');
@@ -74,8 +100,12 @@ async function review(width,height){
   await capture('stock','.verdict');
   await click('#swap');
   assert.equal(await $('.stamp').textContent(),'Review');
+  assert.equal(await checkQueueLayout(p),initialHeight);
   await click('#confirm');
   assert.equal(await $('.stamp').textContent(),'Checked');
+  assert.equal(await checkQueueLayout(p),initialHeight);
+  assert.deepEqual(await $('#counts b').allTextContents(),['2','2','1']);
+  await capture('checked','#board');
   await click('#next');
   assert.equal(await $('.stamp').textContent(),'Hold');
   assert.match(await $('.thread').textContent(),/prices/);
@@ -130,6 +160,24 @@ async function review(width,height){
       assert.ok(await $('#'+id).isHidden(),job.id+' showed '+id+' before an attempt');
     }
     await capture(job.id+'-notes');
+    if(job.id==='cafe'){
+      await click('.lessonLead a[href="#quote"]');
+      await $('#bill').waitFor();
+      await capture('quote');
+      for(const [qty,delivery,pickup] of [[30,'$69.40','$169.40'],[20,'−$16.40','$83.60'],[24,'$47.02','$117.92']]){
+        await click('[data-boxes="'+qty+'"]');
+        assert.deepEqual(await $('#bill tr:last-child td').allTextContents(),[delivery,pickup]);
+      }
+      await capture('comparison','.quoteResults');
+      await $('#q-qty').fill('0');
+      assert.ok(await $('#comparison').isHidden());
+      const tops=await $('.amounts input').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));
+      for(let i=0;i<tops.length;i+=2)assert.ok(Math.abs(tops[i]-tops[i+1])<1,'Quote inputs shifted after a validation error');
+      await click('#resetQuote');
+      assert.ok(await $('#comparison').isVisible());
+      await click('#quote summary');
+      await $('#decision').evaluate(el=>el.scrollIntoView({block:'start'}));
+    }
     await $('#guess button').nth((job.correct+1)%3).click();
     assert.ok(await $('#guessNext').isHidden());
     await $('#guess button').nth(job.correct).click();
@@ -250,6 +298,15 @@ async function review(width,height){
 }
 
 try{
+  const edges=await browser.newPage();
+  await edges.goto(lab);
+  await edges.locator('#reply').waitFor();
+  for(const width of [601,680,681,880,881,1024,1030,1031,1440]){
+    await edges.setViewportSize({width,height:900});
+    assert.equal(await edges.locator('#list').isVisible(),width>880);
+    await checkQueueLayout(edges);
+  }
+  await edges.close();
   for(const size of sizes)await review(...size);
   assert.deepEqual(errors,[]);
   const rows=shots.filter(f=>f.endsWith('-390.png')).map(phone=>{

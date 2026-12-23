@@ -1,3 +1,4 @@
+import {calculator,setupCalculator} from './catering.mjs';
 import {lessons} from './lesson-data.mjs';
 
 const id=new URL(location.href).searchParams.get('shop');
@@ -21,7 +22,8 @@ document.title=job.headline+' · AI with Martin';
 byId('lesson').innerHTML=`
   <div class="wrap lessonLead">
     <div><div class="kicker">Lesson ${index+1} of 3 · ${job.skill}</div>
-    <h1>${job.headline}</h1><p>${job.scene}</p></div>
+    <h1>${job.headline}</h1><p>${job.scene}</p>
+      ${job.id==='cafe'?'<a class="plainLink" href="#quote">Try the quote calculator ↓</a>':''}</div>
     <img src="${job.art}.svg" width="260" height="154" alt="">
   </div>
   <div class="wrap lessonInfo"><span>Practice here with sample replies. No sign-in needed.</span>
@@ -101,7 +103,8 @@ byId('lesson').innerHTML=`
   <div class="wrap onward" id="continue" hidden>
     <a class="plainLink" href="./#learn">See all lessons</a>
     <a class="cta" href="${next?'lesson.html?shop='+next.id:'./#moreLessons'}">${next?'Next up · '+next.shop:'Choose your next job'} <span aria-hidden="true">→</span></a>
-  </div>`;
+  </div>
+  ${job.id==='cafe'?calculator(copy):''}`;
 
 const sample=job.context+'\n'+lines(job.notes);
 byId('included').textContent=sample;
@@ -163,6 +166,7 @@ const texts={
   mine:()=>mine.value.trim()+'\n\n'+lines(job.fresh),
   keep:()=>job.keep
 };
+if(job.id==='cafe')texts.quote=setupCalculator();
 for(const button of document.querySelectorAll('[data-copy]'))button.onclick=async()=>{
   if(button.dataset.copy==='mine'&&!mine.value.trim()){
     remind();byId('reminder').textContent='Type a question here first so there’s something to copy with the notes.';return;

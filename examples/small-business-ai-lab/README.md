@@ -103,6 +103,8 @@ Open the gallery and compare the phone and desktop views. Repeat into a new dire
 
 | Failure to watch for | What to verify |
 | --- | --- |
+| A status label moves across rows | Compare the first and last job and measure the badge edges and centered text at 881px and above. Recheck after a status change. Confirm the selected row stays in view in a long list. |
+| A quote looks profitable because the rush was left out | Check all three quantities, a quiet morning, the card fee on delivery and invalid inputs. Confirm a copied prompt uses the latest amounts. |
 | A shop reply hides the customer’s request | Print the original queue. The 10:06 request, v2 approval and v3 proof must all appear. Check a fresh paste and a later stop too. |
 | One active tip hides five others in print | Share a direct link, try both copy permission paths and inspect all six topics in print preview. |
 | A tidy page still assumes prior knowledge | Read the first screen without tool names. Can you say what is at stake? Check the calculation by hand, including partial batches. |
@@ -116,7 +118,9 @@ Keep a short record of what failed, the size and steps that reproduced it, and w
 
 ## First time using ChatGPT?
 
-[Start at the bakery](https://ai-with-martin.vercel.app/lesson.html?shop=bakery). Check a count, ask for the message that backs it up and see what happens when a coworker forwards an old email. Then try [the café](https://ai-with-martin.vercel.app/lesson.html?shop=cafe) and [the supplier bill](https://ai-with-martin.vercel.app/lesson.html?shop=restaurant).
+[Start at the bakery](https://ai-with-martin.vercel.app/lesson.html?shop=bakery). Check a count, ask for the message that backs it up and see what happens when a coworker forwards an old email. Then try [the café catering quote](https://ai-with-martin.vercel.app/lesson.html?shop=cafe) and [the supplier bill](https://ai-with-martin.vercel.app/lesson.html?shop=restaurant).
+
+The [café calculator](https://ai-with-martin.vercel.app/lesson.html?shop=cafe#quote) lets you compare delivering 30 or 20 breakfasts with pickup after the morning rush. Change the number of sales you expect to miss. Use the amount you’d keep from each sale after its costs. The fee on the full card charge is rounded once. Altering a preset only changes the box count and delivery charge. Reset restores all the example costs.
 
 Each lesson asks for a decision before showing the example. Give the learner time to find a mistake. Ask them to say what they would type back. For the last exercise, stand back and let them write their own question. They can check their answer and save a practice sheet. The site uses sample replies and never sends the learner’s words to a model.
 

@@ -258,3 +258,28 @@ for(const tip of topics){
   for(const [,slug] of tip.apps||[])assert.ok(basics.includes('https://chatgpt.com/plugins/'+slug));
 }
 console.log('Six quick guides, eight examples and provider links passed.');
+
+import {estimate,example} from './site/catering.mjs';
+const breakfast=course.find(t=>t.id==='cafe');
+for(const [qty,delivery,morning,later] of [[30,0,6940,16940],[20,0,-1640,8360],[24,30,4702,11792]]){
+  const {rush,pickup}=estimate({...example,qty,delivery});
+  assert.equal(rush.left,morning);
+  assert.equal(pickup.left,later);
+  assert.equal(rush.reaches,morning>=5000);
+  const result=qty===24?breakfast.key:breakfast.repaired;
+  assert.ok(result.includes('$'+(Math.abs(morning)/100).toFixed(2)));
+}
+assert.equal(estimate({...example,qty:24,delivery:30}).rush.card,1098);
+assert.equal(estimate({...example,missed:0}).rush.left,5560);
+assert.equal(estimate({...example,qty:28}).rush.reaches,true);
+assert.equal(estimate({...example,qty:27}).rush.reaches,false);
+for(const k in example){
+  assert.equal(estimate({...example,[k]:''}).invalid,k);
+  assert.equal(estimate({...example,[k]:'-1'}).invalid,k);
+}
+assert.equal(estimate({...example,qty:'1.5'}).invalid,'qty');
+assert.equal(estimate({...example,price:'2.551'}).invalid,'price');
+assert.equal(estimate({...example,card:'101'}).invalid,'card');
+assert.equal(estimate({...example,qty:1,card:1,price:.5}).rush.card,1);
+assert.match(handoff([clean({...valid,requestTime:'9:32'})]),/9:32/);
+console.log('Café pickup and delivery estimates, card rounding and invalid inputs passed.');

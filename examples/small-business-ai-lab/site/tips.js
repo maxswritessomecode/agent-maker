@@ -15,8 +15,10 @@
       if(focus)target.focus({preventScroll:true});
       target.scrollIntoView({block:'start'});
     }else if(location.hash==='#topics'){
-      if(focus)links.find(a=>a.hasAttribute('aria-current')).focus({preventScroll:true});
+      const activeLink=links.find(a=>a.hasAttribute('aria-current'));
+      if(focus)activeLink.focus({preventScroll:true});
       menu.scrollIntoView({block:'start'});
+      if(focus)activeLink.scrollIntoView({block:'nearest'});
     }else if(location.hash==='#access')document.querySelector('#access').scrollIntoView({block:'start'});
   };
   window.addEventListener('hashchange',()=>show(true));

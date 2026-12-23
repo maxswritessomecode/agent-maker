@@ -121,7 +121,7 @@ export function handoff(rows){
     return [state.toUpperCase()+' · '+row.job+' · '+(row.quantity||'Qty?')+' · '+(row.due||'Due?'),
       'File '+(row.current||'?')+' / approved '+(row.approved||'unknown')+' / open change '+row.change,
       'Customer — '+(row.quote||'No approval recorded'),
-      ...(row.request||row.change==='Yes'?['Request · '+(row.requestTime||'Time missing')+' — '+(row.request||'Find the original customer request.')]:[]),
+      ...(row.request||row.requestTime||row.change==='Yes'?['Request · '+(row.requestTime||'Time missing')+' — '+(row.request||'Find the original customer request.')]:[]),
       'Latest — '+(row.latest||'Missing'),
       ...(row.sizes?['S / M / L / XL · Ordered '+ordered.join('/')+' · Pulled '+row.sizes.join('/')]:[]),
       reasons.length?reasons.join(' '):row.checked?'Staff checked against original messages. Follow shop release rules.':'Have a person check the order against the original messages.'
