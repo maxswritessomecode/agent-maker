@@ -45,7 +45,7 @@ Choose a job, make a decision and change a single record. Each case has two vers
 3. Try one of the [original counter prompts](site/counter.txt). Dots can sort a batch, Tasks can remind the opener, Space can hold a handoff and Sites can host a practice board. Use the guide’s new batch of slips separately from the opening shift.
 4. Change one fact. Check whether the answer changes in the right place. Include review time when comparing the result with working by hand.
 
-The simulation runs entirely in the browser. No sign-in, API key, analytics or form submissions. The public demo uses authored examples. It runs no models and connects to no customer systems. Trying a prompt in ChatGPT is a separate choice, subject to feature availability and usage limits.
+The simulation runs entirely in the browser. No sign-in, API key or form submissions. The live site uses [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy) for aggregate traffic and referral sources. The page-view URL omits searches and fragments. Worksheet entries and button clicks are excluded. The offline kit has no analytics. The public demo uses authored examples. It runs no models and connects to no customer systems. Trying a prompt in ChatGPT is a separate choice, subject to feature availability and usage limits.
 
 ## Run and check
 

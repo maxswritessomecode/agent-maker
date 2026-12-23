@@ -79,7 +79,7 @@ for (const [index,c] of courses.entries()){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbf8ef">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ai-with-martin.vercel.app/_vercel/insights/view; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>${esc(c.title)} · AI with Martin</title>
 <meta name="description" content="${esc(c.intro)}">
 <meta property="og:image" content="${link}share.png">
@@ -89,6 +89,7 @@ for (const [index,c] of courses.entries()){
 <link rel="stylesheet" href="workshops.css">
 <link rel="stylesheet" href="${s}.css">
 <script type="module" src="learn.mjs"></script>
+<script defer src="traffic.js"></script>
 </head>
 <body id="top" class="toolPage" data-session="${s}">
 <a href="#play" class="skip">Skip to practice</a>
@@ -135,7 +136,7 @@ for (const [index,c] of courses.entries()){
   </section>
   <div class="afterClass"><a href="./#workshops">← All workshops</a><a href="${next.slug}.html">Next · ${next.title} →</a></div>
 </main>
-<footer><div class="wrap"><small>Independent teaching materials by Martin Shin · New York City</small><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><small>Independent teaching materials by Martin Shin · New York City<br><span class="privacyNote">Vercel counts visits and referring sites. Worksheet entries stay in your browser.</span></small><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>
 `;

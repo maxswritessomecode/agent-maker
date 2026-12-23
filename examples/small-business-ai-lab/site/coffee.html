@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbf8ef">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ai-with-martin.vercel.app/_vercel/insights/view; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Teach the next shift · AI with Martin</title>
 <meta name="description" content="Listen to a café owner’s routine. Turn it into a guide in English and Spanish, then rehearse a difficult pickup with a new hire.">
 <meta property="og:image" content="https://ai-with-martin.vercel.app/share.png">
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="workshops.css">
 <link rel="stylesheet" href="coffee.css">
 <script type="module" src="learn.mjs"></script>
+<script defer src="traffic.js"></script>
 </head>
 <body id="top" class="toolPage" data-session="coffee">
 <a href="#play" class="skip">Skip to practice</a>
@@ -91,6 +92,6 @@
   </section>
   <div class="afterClass"><a href="./#workshops">← All workshops</a><a href="groom.html">Next · Build a handoff app →</a></div>
 </main>
-<footer><div class="wrap"><small>Independent teaching materials by Martin Shin · New York City</small><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><small>Independent teaching materials by Martin Shin · New York City<br><span class="privacyNote">Vercel counts visits and referring sites. Worksheet entries stay in your browser.</span></small><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>

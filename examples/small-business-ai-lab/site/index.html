@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fbf8ef">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://ai-with-martin.vercel.app/_vercel/insights/view; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>AI with Martin · Hands-on ChatGPT lessons for small businesses</title>
   <meta name="description" content="Build a bake schedule, reconcile a job invoice or turn a revised wedding order into a purchasing list. Free ChatGPT workshops and tools for small businesses.">
   <meta property="og:title" content="AI with Martin · Working tools for small businesses">
@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="workshops.css">
   <script defer src="lessons.js"></script>
   <script type="module" src="lab.mjs"></script>
+  <script defer src="traffic.js"></script>
 </head>
 <body id="top">
   <a href="#tools" class="skip">Skip to tools</a>
@@ -180,7 +181,7 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><small>Independent educational project by Martin Shin. No affiliation with OpenAI.</small><a href="#top">Back to top ↑</a></div></footer>
+  <footer><div class="wrap"><small>Independent educational project by Martin Shin. No affiliation with OpenAI.<br><span class="privacyNote">Vercel counts visits and referring sites. Worksheet entries stay in your browser.</span></small><a href="#top">Back to top ↑</a></div></footer>
   <dialog aria-labelledby="detailTitle" id="detail">
     <div class="dialogBar"><strong id="toolName"></strong><button aria-label="Close" id="close" autofocus>×</button></div>
     <div id="detailContent"></div>

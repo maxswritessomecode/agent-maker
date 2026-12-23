@@ -127,3 +127,36 @@ for(const id of ['bake','change','flowers']){
   for(const value of [brief.prompt,brief.use,brief.check,'REUSABLE PROMPT',...brief.sources.map(s=>s.url)])assert.ok(sheet.includes(value));
 }
 console.log('Three planning tools and exports, packing totals, tray rules and 300 capacity scenarios passed.');
+
+import {runInNewContext} from 'node:vm';
+const analytics=readFileSync(new URL('site/traffic.js',import.meta.url),'utf8');
+const origin='https://ai-with-martin.vercel.app';
+function pageTracker(path,referrer='',navigator={}){
+  const location=new URL(path,origin);
+  let src;
+  const document={referrer,createElement:()=>({}),head:{append:s=>src=s.src}};
+  const window={};
+  runInNewContext(analytics,{URL,location,document,navigator,window});
+  if(!src)return null;
+  assert.equal(src,'/_vercel/insights/script.js');
+  const [[command,filter]]=window.vaq;
+  assert.equal(command,'beforeSend');
+  return filter;
+}
+const tracker=pageTracker('/case.html?job=cake&example=private#answer','https://example.org/');
+assert.equal(tracker({type:'event',payload:'example'}),null);
+const sent=tracker({type:'pageview',payload:'example',url:origin+'/?item=private'});
+assert.equal(sent.url,origin+'/case.html');
+assert.deepEqual(Object.keys(sent).sort(),['type','url']);
+assert.equal(pageTracker('/','https://example.org/path?x=private'),null);
+assert.equal(pageTracker('file:///index.html'),null);
+assert.equal(pageTracker('http://localhost:8000/'),null);
+assert.equal(pageTracker('/','',{globalPrivacyControl:true}),null);
+assert.equal(pageTracker('/','',{doNotTrack:'1'}),null);
+for(const file of ['index','bake','change','flowers','case','coffee','groom','pottery']){
+  const page=readFileSync(new URL('site/'+file+'.html',import.meta.url),'utf8');
+  assert.equal(page.match(/src="traffic.js"/g)?.length,1);
+  assert.ok(page.includes('connect-src '+origin+'/_vercel/insights/view'));
+  assert.ok(pageTracker('/'+file+'.html'));
+}
+console.log('Production-only page views, URL minimization, privacy signals and all eight pages passed.');

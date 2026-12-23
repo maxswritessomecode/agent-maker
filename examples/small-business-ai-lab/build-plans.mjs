@@ -75,7 +75,7 @@ for(const [i,[id,sector,title,intro,task,output,art]] of list.entries()){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbf8ef">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ai-with-martin.vercel.app/_vercel/insights/view; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>${esc(output)} · AI with Martin</title>
 <meta name="description" content="${esc(intro)}">
 <link rel="canonical" href="${link}">
@@ -85,6 +85,7 @@ for(const [i,[id,sector,title,intro,task,output,art]] of list.entries()){
 <link rel="stylesheet" href="desks.css">
 <link rel="stylesheet" href="${id}.css">
 <script type="module" src="desk.mjs"></script>
+<script defer src="traffic.js"></script>
 </head>
 <body id="top" class="toolPage jobPage" data-plan="${id}">
 <a href="#play" class="skip">Skip to worksheet</a>
@@ -112,7 +113,7 @@ for(const [i,[id,sector,title,intro,task,output,art]] of list.entries()){
   <div class="sourceList"><strong>Industry references</strong><ul>${b.sources.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+' ↗</a></li>').join('')}</ul></div>
   <div class="afterClass"><a href="./#tools">← All tools</a><a href="${next[0]}.html">Next · ${next[1]} →</a></div>
 </main>
-<footer><div class="wrap"><small>Independent educational project by Martin Shin. No live AI or business connections.</small><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><small>Independent educational project by Martin Shin. No live AI or business connections.<br><span class="privacyNote">Vercel counts visits and referring sites. Worksheet entries stay in your browser.</span></small><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>
 `);

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fbf8ef">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://ai-with-martin.vercel.app/_vercel/insights/view; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Practice a decision · AI with Martin</title>
   <meta name="description" content="Compare four fictional records, make a call, then change one detail. Take a reusable ChatGPT prompt back to your own business.">
   <meta property="og:image" content="https://ai-with-martin.vercel.app/share.png">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="cases.css">
   <script type="module" src="practice.mjs"></script>
+  <script defer src="traffic.js"></script>
 </head>
 <body id="top" class="practicePage">
   <a class="skip" href="#question">Skip to the decision</a>
@@ -73,6 +74,6 @@
     </section>
     <aside class="more"><a href="practice.txt" download>Download all three cases ↓</a><a id="nextCase"></a></aside>
   </main>
-  <footer><div class="wrap"><small>Fictional records and written answer keys by Martin Shin. No live AI runs here.</small><a href="#top">Back to top ↑</a></div></footer>
+  <footer><div class="wrap"><small>Fictional records and written answer keys by Martin Shin. No live AI runs here.<br><span class="privacyNote">Vercel counts visits and referring sites. Worksheet entries stay in your browser.</span></small><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>

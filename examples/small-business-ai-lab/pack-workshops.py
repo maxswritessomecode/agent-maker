@@ -15,6 +15,9 @@ def read(name):
 
 def standalone(name):
     page = read(name + ".html")
+    page = page.replace('<script defer src="traffic.js"></script>', '')
+    page = page.replace("connect-src https://ai-with-martin.vercel.app/_vercel/insights/view", "connect-src 'none'")
+    page = re.sub(r'<br><span class="privacyNote">Vercel counts [^<]+</span>', '', page)
     # Keep all style, script and image assets in this file. Network calls stay off.
     page = page.replace("default-src 'self';", "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline';")
     page = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: "<style>" + read(m[1]) + "</style>", page)
@@ -40,6 +43,7 @@ def standalone(name):
     assert "</script" not in code.lower() and "import(" not in code
     page = page.replace('<script type="module" src="learn.mjs"></script>', '')
     page = page.replace('<script type="module" src="desk.mjs"></script>', '')
+    assert "connect-src 'none'" in page and not any(x in page+code for x in ("traffic.js", "_vercel/insights", "Vercel counts"))
     return page.replace("</body>", "<script>" + code + "</script>\n</body>")
 
 
