@@ -1,5 +1,25 @@
 # AI with Martin
 
+[Try the print shop](https://ai-with-martin.vercel.app/) · [ChatGPT basics](https://ai-with-martin.vercel.app/basics.html) · [Workshop library](https://ai-with-martin.vercel.app/library.html#learn)
+
+## From inbox to print floor
+
+Which file should the morning crew print? Start with Sunday Miles. Compare the approved file with the one on the press. Add a new approval. Count the sizes before you decide what can run.
+
+The five sample tickets come from two separate Codex sessions with the same 16 invented messages. The first instructions kept the last update. When the shop replied, that left the customer’s actual request out of the handoff. [Compare the two runs](https://ai-with-martin.vercel.app/#method). The second instructions preserve the customer’s request and its time separately. The [source and both results](site/jobs.mjs) are available to inspect. A new chat can return a different answer.
+
+- [Take the Excel workbook](site/print-queue.xlsx). Try four practice jobs or use the blank **Print queue** tab. Paste cells B through K into **My orders**. The workbook has its own practice set.
+- [Run the 30-minute workshop](site/shop-workshop.txt). Ask a coworker to explain the decision with the sheet and the original notes. Time the complete job, including corrections. Try a different order without hints.
+- Use **Get the instructions** to copy the full exercise into ChatGPT. Clear the sample checkbox for a different job. Use only approved, redacted notes. Paste the full reply into the queue and check the original records yourself.
+
+The browser uses the saved second draft and simple rules. It runs no live model. The site and workbook can miss meaning or flag a harmless phrase. Staff still check the actual file, stock and latest customer messages. The rack check is specific to the shirt example. No order is released and no message is sent. Edits clear staff checks. Save a copy before leaving the page. The worksheet entries stay in the tab until you copy, print or download them. The project has no measured owner outcomes yet.
+
+## ChatGPT basics
+
+[Start a chat](https://ai-with-martin.vercel.app/basics.html#first), [schedule a reminder](https://ai-with-martin.vercel.app/basics.html#schedule), [find an email](https://ai-with-martin.vercel.app/basics.html#email) or [check the calendar](https://ai-with-martin.vercel.app/basics.html#calendar). [Payments](https://ai-with-martin.vercel.app/basics.html#payments) and [marketing](https://ai-with-martin.vercel.app/basics.html#marketing) include separate examples for each provider. Use **Print tips** for the complete guide. The links open official instructions and plugin listings. Connecting an account is optional. Check access before using business records.
+
+## Workshop library
+
 [Follow one order](https://ai-with-martin.vercel.app/#story) from a forwarded email to a packing deadline. Compare three responses and open the worksheet with your chosen plan. The notes stay in reading order on smaller screens and with reduced motion enabled.
 
 ## Working tools
@@ -55,7 +75,8 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directo
 
 - After changing a workshop module, shared styles or templates, run `node build-workshops.mjs` (Node 22+ and Python 3). It rebuilds six HTML pages, lesson downloads, teaching plans and the offline ZIP.
 - Run `node check.mjs` to verify the fixtures, counts and teaching materials.
-- After editing the lessons, cases or orders, run `node exports.mjs` to regenerate both text downloads and the CSV.
+- After editing the lessons, cases or orders, run `node exports.mjs` to refresh the handouts and CSV. Run `node build-basics.mjs` after changing the guide data or home page header. Verify the official links and current menus before updating the guide’s review date.
+- The checked-in workbook can be used directly. To rebuild it in an environment with `@oai/artifact-tool`, run `node build-queue.mjs`. This separately checks a reopened copy. Pass an existing folder outside the release directory to render sheet previews.
 - Run `python3 build_guide.py` with ReportLab 4.4.10 to rebuild the worksheet, agenda and answer key.
 - Deploy only `site/` as static files. The separate GitHub Pages branch serves the original customer reply exercise. Keep both exercises available.
 
@@ -82,6 +103,8 @@ Open the gallery and compare the phone and desktop views. Repeat into a new dire
 
 | Failure to watch for | What to verify |
 | --- | --- |
+| A shop reply hides the customer’s request | Print the original queue. The 10:06 request, v2 approval and v3 proof must all appear. Check a fresh paste and a later stop too. |
+| One active tip hides five others in print | Share a direct link, try both copy permission paths and inspect all six topics in print preview. |
 | A tidy page still assumes prior knowledge | Read the first screen without tool names. Can you say what is at stake? Check the calculation by hand, including partial batches. |
 | A new tab or filter shifts the controls | Switch choices before and after revealing an answer. Compare their vertical positions. |
 | A phone hides a note or a button | Open the longest message and view the original grooming sheet. Check the full note and both guide buttons. |

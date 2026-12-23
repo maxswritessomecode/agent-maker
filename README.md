@@ -2,7 +2,9 @@
 
 Agent Maker helps you decide which parts of your work an AI assistant could handle. It reviews approved examples, suggests up to three recurring tasks and gives you a plan to review before anything runs.
 
-**[AI with Martin](https://ai-with-martin.vercel.app/#tools)** · [Source and teaching notes](examples/small-business-ai-lab/) · [Offline workshop kit](https://ai-with-martin.vercel.app/workshops.zip)
+**[AI with Martin](https://ai-with-martin.vercel.app/)** · [ChatGPT basics](https://ai-with-martin.vercel.app/basics.html) · [Source and teaching notes](examples/small-business-ai-lab/) · [Offline workshop kit](https://ai-with-martin.vercel.app/workshops.zip)
+
+A print shop gets a new logo after the customer approved the old one. [Check the five job tickets](https://ai-with-martin.vercel.app/#queue), compare two AI drafts and [take the spreadsheet](https://ai-with-martin.vercel.app/print-queue.xlsx) for your next shift.
 
 A bakery has room for another 36 pastries across the morning. Can they make the first van? [Try the production planner](https://ai-with-martin.vercel.app/bake.html). Change the start time and check the packing slips against the revised orders.
 

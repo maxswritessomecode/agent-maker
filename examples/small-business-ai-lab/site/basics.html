@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf9f2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://ai-with-martin.vercel.app/_vercel/insights/view; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>ChatGPT basics for small businesses · AI with Martin</title>
+  <meta name="description" content="Try a first chat, schedule a reminder and connect email, calendars, Stripe, Square, Mailchimp or Canva. Six quick guides and examples you can copy.">
+  <link rel="canonical" href="https://ai-with-martin.vercel.app/basics.html">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="press.css">
+  <link rel="stylesheet" href="basics.css">
+  <script defer src="tips.js"></script>
+  <script defer src="traffic.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#topics">Skip to topics</a>
+  <header><div class="wrap mast"><a class="brand" href="./" aria-label="AI with Martin home"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M1 18 20 2l19 16v20H1Z"/><path fill="#fff" d="M8 20h5l4 6 3-6 3 6 4-6h5v13h-5v-6l-4 6h-1l-2-4-2 4h-1l-4-6v6H8Z"/><circle fill="#fff" cx="20" cy="13" r="3.5"/></svg>AI with Martin</a>
+    <nav aria-label="Main"><a href="./#queue">Print queue</a><a href="library.html#learn">Workshops</a><a href="./#martin">About me</a></nav>
+    <button id="printGuide" class="outline" hidden>Print tips <span aria-hidden="true">↓</span></button>
+  </div></header>
+  <main class="wrap manual">
+    <section id="topics">
+      <div class="kicker"><i></i> The quick guide · Web</div>
+      <h1>ChatGPT <em>basics.</em></h1>
+      <p>Pick something you’d like to try. Keep this page open and follow along in <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT <span aria-hidden="true">↗</span></a>.</p>
+      <nav aria-label="Choose a topic"><a href="#first" data-topic="first"><span>01</span>First chat</a><a href="#schedule" data-topic="schedule"><span>02</span>Reminders</a><a href="#email" data-topic="email"><span>03</span>Email</a><a href="#calendar" data-topic="calendar"><span>04</span>Calendar</a><a href="#payments" data-topic="payments"><span>05</span>Payments</a><a href="#marketing" data-topic="marketing"><span>06</span>Marketing</a></nav>
+      <a class="helpLink" href="#access">Can’t find a setting? ↓</a>
+    </section>
+    <div class="pages"><article id="first" aria-labelledby="t-0" tabindex="-1">
+    <div class="cap"><span class="kicker">01 / First chat</span><a href="#topics">All topics ↑</a></div>
+    <h2 id="t-0">Write a customer reply</h2><p>Give ChatGPT the facts, say who’s reading and ask for the length you want.</p>
+    <ol><li>Open a new chat. Try this made-up order first.</li><li>Read the draft. If it sounds stiff, ask it to use the words you’d say at the counter.</li></ol>
+    <div class="example">
+    <div class="micro">Try this</div><p id="text-0-0">A customer wants 60 shirts by Friday. We can do 40 by Friday and the other 20 on Monday. Write a two-sentence text asking if that works. Don’t promise a discount.</p>
+    <button class="textBtn" data-copy="text-0-0" hidden>Copy example</button><span role="status"></span>
+  </div>
+    <p class="verify"><strong>Check it.</strong> You should see two pickup days and the right quantities. If it says all 60 will be ready on Friday, ask for a correction before you use it.</p>
+    <div class="end"><a href="https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI instructions <span aria-hidden="true">↗</span></a>
+      <a href="#schedule">Next · Reminders →</a>
+    </div>
+  </article>
+<article id="schedule" aria-labelledby="t-1" tabindex="-1">
+    <div class="cap"><span class="kicker">02 / Reminders</span><a href="#topics">All topics ↑</a></div>
+    <h2 id="t-1">Set a weekly reminder</h2><p>Try a Friday reminder to check next week’s orders. You can do this without connecting your inbox or calendar.</p>
+    <ol><li>In the ChatGPT sidebar, open <strong>Scheduled</strong> and choose <strong>New task</strong>.</li><li>Paste the reminder below. Pick Friday afternoon, check the time zone and save. Some plans let you choose an exact time.</li><li>In <strong>Settings → Notifications</strong>, choose email, push alerts or both.</li></ol>
+    <div class="example">
+    <div class="micro">Try this</div><p id="text-1-0">Every Friday afternoon, remind me to check next week’s orders for missing artwork, pickup times and customer approvals.</p>
+    <button class="textBtn" data-copy="text-1-0" hidden>Copy example</button><span role="status"></span>
+  </div>
+    <p class="verify"><strong>Check it.</strong> Open Scheduled again. Look for the next run. You can pause or delete the task there. Alerts can arrive late, so use a calendar alarm for a hard deadline.</p>
+    <div class="end"><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI instructions <span aria-hidden="true">↗</span></a>
+      <a href="#email">Next · Email →</a>
+    </div>
+  </article>
+<article id="email" aria-labelledby="t-2" tabindex="-1">
+    <div class="cap"><span class="kicker">03 / Email</span><a href="#topics">All topics ↑</a></div>
+    <h2 id="t-2">Find the last change</h2><p>A supplier moved a delivery. Find the exact line so the opener knows when to expect it.</p>
+    <ol><li>Open <a href="https://chatgpt.com/plugins/gmail" target="_blank" rel="noopener noreferrer">Gmail <span aria-hidden="true">↗</span></a> or <a href="https://chatgpt.com/plugins/outlook-email" target="_blank" rel="noopener noreferrer">Outlook Email <span aria-hidden="true">↗</span></a>. You can also find it in <strong>Settings → Plugins</strong>.</li><li>Choose <strong>Install plugin</strong> if shown, then <strong>Connect</strong> if asked. Sign in with your work account. Read what it can see and do before you agree.</li><li>In a new chat, type <strong>@</strong>, select the app and paste the example below.</li></ol>
+    <div class="example">
+    <div class="micro">Try this</div><p id="text-2-0">Find the latest supplier email this week about a delivery time change. Give me the subject, date and the line with the new time. If you can’t find it, say so. Don’t send or change anything.</p>
+    <button class="textBtn" data-copy="text-2-0" hidden>Copy example</button><span role="status"></span>
+  </div>
+    <p class="verify"><strong>Check it.</strong> Open the actual email. Check the sender and look for a later correction in the thread. If the search missed it, add the supplier’s name or the subject.</p>
+    <div class="end"><a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI instructions <span aria-hidden="true">↗</span></a>
+      <a href="#calendar">Next · Calendar →</a>
+    </div>
+  </article>
+<article id="calendar" aria-labelledby="t-3" tabindex="-1">
+    <div class="cap"><span class="kicker">04 / Calendar</span><a href="#topics">All topics ↑</a></div>
+    <h2 id="t-3">Find time for a call</h2><p>Look for a gap before you offer a customer a time. You can check your schedule without inviting anyone.</p>
+    <ol><li>Open <a href="https://chatgpt.com/plugins/google-calendar" target="_blank" rel="noopener noreferrer">Google Calendar <span aria-hidden="true">↗</span></a> or <a href="https://chatgpt.com/plugins/outlook-calendar" target="_blank" rel="noopener noreferrer">Outlook Calendar <span aria-hidden="true">↗</span></a>. You can also find it in <strong>Settings → Plugins</strong>.</li><li>Choose <strong>Install plugin</strong> if shown, then <strong>Connect</strong> if asked. Sign in with your work account. Read what it can see and do before you agree.</li><li>In a new chat, type <strong>@</strong>, select the app and paste the example below.</li></ol>
+    <div class="example">
+    <div class="micro">Try this</div><p id="text-3-0">Find two open 30-minute slots this week between 10 am and 4 pm. Leave 15 minutes between calls. Show the dates and time zone. Don’t book anything or invite anyone.</p>
+    <button class="textBtn" data-copy="text-3-0" hidden>Copy example</button><span role="status"></span>
+  </div>
+    <p class="verify"><strong>Check it.</strong> Open your work calendar and check both slots, including travel time. If the answer looks wrong, confirm which calendar and time zone ChatGPT used.</p>
+    <div class="end"><a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI instructions <span aria-hidden="true">↗</span></a>
+      <a href="#payments">Next · Payments →</a>
+    </div>
+  </article>
+<article id="payments" aria-labelledby="t-4" tabindex="-1">
+    <div class="cap"><span class="kicker">05 / Payments</span><a href="#topics">All topics ↑</a></div>
+    <h2 id="t-4">Look up sales or invoices</h2><p>Start with a report you already know how to check. Use the account you’re allowed to access. Keep card numbers, passwords and secret keys out of chat.</p>
+    <ol><li>Open <a href="https://chatgpt.com/plugins/stripe" target="_blank" rel="noopener noreferrer">Stripe <span aria-hidden="true">↗</span></a> or <a href="https://chatgpt.com/plugins/square" target="_blank" rel="noopener noreferrer">Square <span aria-hidden="true">↗</span></a>. You can also find it in <strong>Settings → Plugins</strong>.</li><li>Choose <strong>Install plugin</strong> if shown, then <strong>Connect</strong> if asked. Sign in with your work account. Read what it can see and do before you agree.</li><li>In a new chat, type <strong>@</strong>, select the app and paste the example below.</li></ol>
+    <div class="example">
+    <div class="micro">Stripe</div><p id="text-4-0">Which three products sold the most units last month? Show quantities and the dates you checked. Leave out customer details. If the data is missing, tell me. Don’t make any changes.</p>
+    <button class="textBtn" data-copy="text-4-0" hidden>Copy example</button><span role="status"></span>
+  </div><div class="example">
+    <div class="micro">Square</div><p id="text-4-1">How many unpaid invoices are there today? Group them by overdue and still within terms. Leave out customer names. Don’t send reminders or change anything.</p>
+    <button class="textBtn" data-copy="text-4-1" hidden>Copy example</button><span role="status"></span>
+  </div>
+    <p class="verify"><strong>Check it.</strong> Compare the result with your Stripe or Square dashboard. Match the dates, account and filters. For sales, check whether returns were counted.</p>
+    <div class="end"><a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI instructions <span aria-hidden="true">↗</span></a>
+      <a href="#marketing">Next · Marketing →</a>
+    </div>
+  </article>
+<article id="marketing" aria-labelledby="t-5" tabindex="-1">
+    <div class="cap"><span class="kicker">06 / Marketing</span><a href="#topics">All topics ↑</a></div>
+    <h2 id="t-5">Plan your next promotion</h2><p>See what people clicked in a recent email, or make a first draft of a social post.</p>
+    <ol><li>Open <a href="https://chatgpt.com/plugins/intuit-mailchimp" target="_blank" rel="noopener noreferrer">Intuit Mailchimp <span aria-hidden="true">↗</span></a> or <a href="https://chatgpt.com/plugins/canva" target="_blank" rel="noopener noreferrer">Canva <span aria-hidden="true">↗</span></a>. You can also find it in <strong>Settings → Plugins</strong>.</li><li>Choose <strong>Install plugin</strong> if shown, then <strong>Connect</strong> if asked. Sign in with your work account. Read what it can see and do before you agree.</li><li>In a new chat, type <strong>@</strong>, select the app and paste the example below.</li></ol>
+    <div class="example">
+    <div class="micro">Intuit Mailchimp</div><p id="text-5-0">Compare click rates for my last two sent email campaigns. Show the campaign names, dates and rates. Suggest one change to test in the next email. Don’t edit, schedule or send anything.</p>
+    <button class="textBtn" data-copy="text-5-0" hidden>Copy example</button><span role="status"></span>
+  </div><div class="example">
+    <div class="micro">Canva</div><p id="text-5-1">Draft one square social post for a Saturday repair clinic, 10 am to noon. Leave space for the address. Keep it under 15 words. Don’t publish or share it.</p>
+    <button class="textBtn" data-copy="text-5-1" hidden>Copy example</button><span role="status"></span>
+  </div>
+    <p class="verify"><strong>Check it.</strong> Check the rates in Mailchimp before drawing conclusions. For Canva, open the draft, add the address and verify the date and hours before posting.</p>
+    <div class="end"><a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI instructions <span aria-hidden="true">↗</span></a>
+      <a href="#topics">Back to topics ↑</a>
+    </div>
+  </article>
+      <section id="access"><h3>Can’t find a setting?</h3>
+        <p>Try ChatGPT on the web. What you see depends on your plan, region and work settings. If your team manages access, ask the person who set up your account. You can always practice with the made-up order in <a href="#first">First chat</a>.</p>
+        <p><strong>Before connecting an app</strong>, check what data it can access. A request like “don’t send” won’t change those permissions. To stop future access, open <strong>Settings → Plugins</strong>, choose the app and use the account menu to disconnect. Earlier chats may still contain the information.</p>
+        <a href="https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt" target="_blank" rel="noopener noreferrer">How to manage connected accounts <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><small>Martin Shin · Independent teaching project · Instructions checked December 2026.<br>These buttons copy text or open a guide. You decide what to connect inside ChatGPT.</small><a href="#topics">Back to topics ↑</a></div></footer>
+</body>
+</html>

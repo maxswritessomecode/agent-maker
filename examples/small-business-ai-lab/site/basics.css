@@ -1,0 +1,89 @@
+.manual{display:grid;grid-template-columns:34% 60%;justify-content:space-between;align-items:start;padding:52px 0 74px}
+#topics{position:sticky;top:calc(var(--mast) + 30px);scroll-margin-top:25px}
+#topics h1{font-size:clamp(58px,6.25vw,88px);line-height:.96;margin:25px 0}
+#topics em{display:block}
+#topics a,.pages a{font-weight:600;color:var(--blue)}
+.manual a:hover{color:#0c2d8d;text-decoration-thickness:2px}
+#topics nav{display:grid;grid-template-columns:1fr;margin:26px 0 16px;gap:5px}
+#topics nav a{gap:17px;padding:10px 14px;color:var(--ink);text-decoration:none;font-size:17px;letter-spacing:-.015em;border-radius:8px;line-height:1.4;min-height:44px;display:flex;align-items:center}
+#topics nav span{font:500 13px var(--mono);color:var(--blue)}
+#topics nav a:hover{background:#e4ebfe}
+#topics [aria-current=location],#topics [aria-current=location]:hover{background:var(--blue);color:white}
+#topics [aria-current=location] span{color:#eef2ff}
+#topics .helpLink{font-size:15px;padding:10px 0;display:inline-block}
+.pages{min-width:0}
+.pages article{border-radius:17px;background:#fffefa;border:1px solid var(--line);padding:clamp(22px,3.6vw,48px);scroll-margin-top:28px;outline:none;box-shadow:0 6px 20px #14264307}
+.pages article+article{margin-top:24px}
+.pages article:first-of-type:not([hidden]),.pages article[hidden]+article{margin-top:0}
+.cap,.end{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.cap a,.end a{font-size:15px}
+.cap a{display:none}
+.pages h2{font-size:clamp(39px,3.65vw,58px);line-height:1.05;text-wrap:pretty;margin:17px 0}
+.pages p,.pages li{font-size:clamp(17px,1.27vw,19px);line-height:1.5;color:var(--ink)}
+.pages ol{margin-block:23px;padding-left:24px}
+.pages li{padding-left:6px;margin-block:12px}
+.pages li::marker{color:var(--blue);font-weight:bold}
+.example{background:#eef2ff;padding:21px 24px 11px;border-radius:10px;margin-top:13px}
+.example .micro{color:var(--blue);margin:0 0 7px}
+.example .textBtn{margin-right:14px;margin-top:2px}
+.example [role=status]{font-size:14px;color:#1b4585}
+.verify{margin-top:23px}
+.end{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+#access{scroll-margin-top:34px;padding:45px 4% 15px}
+#access p{margin:15px 0}
+@media(max-height:810px){#topics{position:static}}
+@media(max-width:800px){
+  .manual{grid-template-columns:100%;max-width:610px;padding:34px 0 48px;gap:24px}
+  #topics{position:static}
+  #topics h1{font-size:clamp(42px,11.3vw,66px);margin:18px 0}
+  #topics em{display:inline}
+  #topics nav{grid-template-columns:1fr 1fr;gap:6px;margin:19px 0 2px}
+  #topics nav a{border:1px solid #cbccc7;font-size:15px;gap:8px;padding:9px 12px}
+  #topics nav span{font-size:12px}
+  #printGuide{font-size:14px;gap:8px}
+  .pages article{scroll-margin-top:15px;padding:23px 5%}
+  .cap a{display:inline-block}
+  .pages h2{font-size:clamp(35px,8.7vw,50px)}
+  .pages p,.pages li{font-size:16px}
+  .example{padding:16px 16px 6px}
+  .cap a,.end a{font-size:14px}
+  .end{gap:14px}
+  .pages ol{margin-block:17px}
+  #access{padding:36px 2% 8px}
+}
+@media(max-width:370px){
+  #topics nav a{padding-inline:8px;font-size:14px}
+  #printGuide{font-size:13px}
+}
+@media print{
+  @page{margin:14mm}
+  body>:not(.manual){display:none!important}
+  body>main.manual,.pages article[hidden],.pages article{display:block!important}
+  .manual{width:100%;padding:0}
+  #topics,.pages article,#access{position:static;padding:0;margin:0;border:0;box-shadow:none}
+  #topics .kicker,#topics nav,#topics p,#topics .helpLink,.pages .end,.pages .cap a,.example button,.example span,#access>a,.pages a span{display:none!important}
+  #topics h1{font-size:24pt;margin:0 0 4pt}
+  #topics em{display:inline}
+  #topics h1:after{content:'  /  ai-with-martin.vercel.app/basics.html';font:10pt Arial;letter-spacing:0}
+  .pages article,.pages article+article,.pages article[hidden]+article{padding:10pt 0;border-bottom:1px solid #aaa;border-radius:0;margin:0;break-inside:avoid}
+  .pages article:nth-child(4){break-before:page}
+  .pages h2,#access h3{font-size:17pt;margin:4pt 0}
+  .pages p,.pages li,.pages #access p{font:10pt/1.24 Arial;letter-spacing:0;margin:3pt 0}
+  .pages .kicker,.example .micro{font-size:8pt}
+  .pages ol{margin:4pt 0}
+  .example{padding:2pt 0 2pt 8pt;border-radius:0;background:white;border-left:2px solid var(--blue);margin:5pt 0}
+  .example .micro{margin:0}
+  #access{padding-top:8pt;break-inside:avoid}
+}
+@media print{
+  @page{margin:12mm}
+  .pages article,.pages article+article,.pages article[hidden]+article{padding:7pt 0}
+  .pages article:nth-child(n+5) ol li:nth-child(n+2){display:none}
+  .pages article:nth-child(n+5) ol{list-style:none;padding-left:0}
+  .pages article:nth-child(n+5) li{padding-left:0}
+  .pages article:nth-child(n+5) li:after{content:" Use steps 2 and 3 under Calendar."}
+  .pages .example p{margin-bottom:1pt}
+  #access p:first-of-type{display:none}
+  #access h3{font-size:0}
+  #access h3:after{content:"Check access";font-size:15pt;letter-spacing:-.03em}
+}

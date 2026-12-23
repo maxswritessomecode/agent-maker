@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf8ef">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://ai-with-martin.vercel.app/_vercel/insights/view; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>AI with Martin · Hands-on ChatGPT lessons for small businesses</title>
+  <meta name="description" content="New to ChatGPT? Try an order, a closing shift or a supplier bill. Learn what to ask, catch a mistake and try the next job yourself. No sign-in needed.">
+  <meta property="og:title" content="AI with Martin · Working tools for small businesses">
+  <meta property="og:description" content="Take a sample order from messy notes to a checked, downloadable plan. Try the same job in ChatGPT.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ai-with-martin.vercel.app/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ai-with-martin.vercel.app/library.html">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="cases.css">
+  <link rel="stylesheet" href="workshops.css">
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="school.css">
+  <script type="module" src="story.mjs"></script>
+  <script defer src="lessons.js"></script>
+  <script type="module" src="lab.mjs"></script>
+  <script defer src="traffic.js"></script>
+</head>
+<body id="top">
+  <a href="#tools" class="skip">Skip to tools</a>
+  <header><div class="wrap">
+    <a class="wordmark" href="./"><img src="mark.svg" alt="" width="40" height="40">AI with Martin</a>
+    <nav aria-label="Main"><a href="#learn">Learn</a><a href="#story">Story</a><a href="#tools">Tools</a><a href="#workshops">Classes</a><a href="#guides">Prompts</a><a href="#workshop">Teach</a></nav>
+    <a href="#about" class="aboutLink">About <span aria-hidden="true">↘</span></a>
+  </div></header>
+  <main>
+    <section class="hero wrap" aria-labelledby="headline">
+      <div>
+        <div class="kicker"><svg viewBox="0 0 36 26" width="34" height="26" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path fill="#ffcf45" d="M8 21a10 10 0 0 1 20 0Z"/><path d="M2 21h32M18 3v4M6 8l3 3m21-3-3 3M2 15l3 1m28-1-3 1M11 25h14"/></g></svg> ChatGPT for small businesses</div>
+        <h1 id="headline">Can we fit<br><em>36 more?<svg viewBox="0 0 360 22" aria-hidden="true" preserveAspectRatio="none"><path d="M5 17Q143 -2 351 9M88 19Q186 8 289 14" fill="none" stroke="#ffc437" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
+        <p>You run a bakery. Six orders are in for tomorrow. A gallery calls at lunch. “Can you get 36 more croissants on the 6:30 van?”</p>
+        <div class="actions"><a class="cta" href="lesson.html?shop=bakery">Try the first lesson <span aria-hidden="true">→</span></a><a class="browse" href="#story">Read the story ↓</a></div>
+      </div>
+      <img class="store" src="bakery.svg" width="620" height="490" alt="A blue-striped awning shades a bakery window. A bicycle carries fresh baguettes.">
+    </section>
+    <section id="story" class="orderStory" aria-label="The bakery order, in three steps">
+      <div class="wrap storyFlow">
+        <article class="chapter" id="orders">
+          <div class="chapterText">
+            <div class="chapterMark"><span>01</span> The inbox · Tuesday</div>
+            <h2>One customer. Three emails.</h2>
+            <p>You pull up tomorrow’s orders. Hudson usually gets 18 plain and 18 chocolate croissants. Now there are three emails about that one order.</p>
+            <p>The newest email is a copy of the oldest one. Ask ChatGPT to sort out what your staff agreed to.</p>
+            <blockquote>“How many of each kind should we bake for Hudson? Show me the message that settles it.”</blockquote>
+            <button type="button" id="tryMail" hidden>Get the sample emails and instructions <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="exhibit">
+            <figure class="receipt mailSlip">
+              <div class="paperHead">Hudson’s order <span>Tuesday</span></div>
+              <ol>
+                <li><time>9:12</time><div>“Can we get 36 plain instead of the 18?”<small>First request</small></div></li>
+                <li><time>9:47</time><div>“Make that <mark>30 plain total.</mark> Still 18 chocolate.”<small>Staff confirmed this at 10:02</small></div></li>
+                <li><time>10:16</time><div>Fwd: Can we get 36 plain…<small>Copy of the 9:12 email</small></div></li>
+              </ol>
+              <figcaption>Count Hudson once <strong>30 + 18 = 48</strong></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="chapter" id="oven">
+          <div class="chapterText">
+            <div class="chapterMark"><span>02</span> The oven · Wednesday</div>
+            <h2>Two trays won’t be ready in time.</h2>
+            <p>Hudson needs 48. Add the other two early stops and you’ve promised 132 croissants for the first van. With the gallery, that’s <strong>168 by 6:30.</strong></p>
+            <p>Your baker starts at 5. Everything has to be out of the oven by 6 to cool and pack. You can bake 48 at a time, and each batch takes 20 minutes.</p>
+            <p>Three batches give you 144. The last 24 would miss the van by 20 minutes.</p>
+          </div>
+          <div class="exhibit">
+            <figure class="receipt ovenSlip">
+              <div class="paperHead">Oven log <span>12 per tray</span></div>
+              <div class="trayRow"><span>5:00</span><i></i><i></i><i></i><i></i><b>48</b></div>
+              <div class="trayRow"><span>5:20</span><i></i><i></i><i></i><i></i><b>48</b></div>
+              <div class="trayRow"><span>5:40</span><i></i><i></i><i></i><i></i><b>48</b></div>
+              <div class="cutoff">6:00 · Time to cool and pack</div>
+              <div class="trayRow lateTrays"><span>Too late</span><i></i><i></i><b>24</b></div>
+              <figcaption>Ready for the first van <strong>144 of 168</strong></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="chapter" id="offer">
+          <div class="chapterText">
+            <div class="chapterMark"><span>03</span> The reply · Your turn</div>
+            <h2>What could you offer instead?</h2>
+            <p>The second van already carries 120. Could the gallery’s 36 go with them? Or could your baker start earlier? Pick a plan to see the reply.</p>
+            <div class="storyOptions" role="group" aria-label="Choose a plan for the gallery" hidden>
+              <button type="button" data-plan="later" aria-pressed="true">7:30 van</button>
+              <button type="button" data-plan="earlier" aria-pressed="false">4:40 start</button>
+              <button type="button" data-plan="original" aria-pressed="false">Original plan</button>
+            </div>
+            <p id="decisionNote" aria-live="polite">Bake 12 for the second van alongside the first 132. Three more batches finish the other 144 by 7. All 288 fit if the baker can keep that pace.</p>
+            <a class="cta" id="openPlan" href="bake.html?plan=later#play">Open this schedule <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="exhibit">
+            <figure class="receipt dispatchSlip">
+              <div class="paperHead">Delivery plan <span>Draft only</span></div>
+              <div class="vanTitle"><div><small>Gallery order</small><strong id="departure">7:30 van</strong></div><img src="delivery.svg" width="144" height="78" alt=""></div>
+              <div class="vanRow"><span>First load</span><b id="firstLoad">5:00 am</b></div>
+              <div class="vanRow"><span>6:30 van</span><b id="firstCount">132 pastries</b></div>
+              <div class="vanRow"><span>7:30 van</span><b id="secondCount">156 pastries</b></div>
+              <figcaption id="draftReply">“Would the 7:30 van work for all 36 pastries? I’ll confirm once I’ve checked with the baker.”</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="learn" class="wrap" aria-labelledby="learnTitle">
+      <div class="kicker"><i></i>Start here</div>
+      <h2 id="learnTitle">What would you ask ChatGPT?</h2>
+      <p>Pick a job you know. I’ll show you what I’d ask, then give you a reply with a mistake in it. Once you spot it, try a new job in your own words.</p>
+      <div class="pathList">
+        <a href="lesson.html?shop=bakery">
+          <small>01 · Ask a clear question</small>
+          <img src="bake.svg" width="260" height="154" alt="">
+          <h3>What goes on the bake sheet?</h3>
+          <p>A coworker forwards an old order. Which count should the baker use?</p>
+          <strong>Try the bakery →</strong>
+        </a>
+        <a href="lesson.html?shop=cafe">
+          <small>02 · Explain the exception</small>
+          <img src="coffee.svg" width="260" height="154" alt="">
+          <h3>Should we close at six?</h3>
+          <p>A class is running late. Help a new hire decide what to do, in English and Spanish.</p>
+          <strong>Try the café →</strong>
+        </a>
+        <a href="lesson.html?shop=restaurant">
+          <small>03 · Check a bill</small>
+          <img src="invoice.svg" width="260" height="154" alt="">
+          <h3>Are we still owed money?</h3>
+          <p>The supplier says you got a credit for the oil. Check which bill it’s on before you call.</p>
+          <strong>Try the restaurant →</strong>
+        </a>
+      </div>
+      <details id="moreLessons">
+        <summary>What can I try next?</summary>
+        <ol start="4">
+          <li><a href="change.html"><b>04 · Compare two records →</b>Did the crew move one wall or two? Match a photo with a work ticket before you bill.</a></li>
+          <li><a href="coffee.html"><b>05 · Train a coworker →</b>Turn a voice note into a shift guide. See if a new hire can follow it.</a></li>
+          <li><a href="#guide-2"><b>06 · Plan a weekly check →</b>Try a Monday bid review by hand. Then write instructions for a repeat check in ChatGPT.</a></li>
+          <li><a href="groom.html"><b>07 · Make a little app →</b>Two dogs share a name. Build a board that keeps their appointments straight.</a></li>
+        </ol>
+      </details>
+      <a class="pathPaper" href="first-lessons.txt" download>Download the first three lessons and answers ↓</a>
+    </section>
+    <section id="tools" class="blue" aria-labelledby="plans-title">
+      <div class="wrap catalog">
+        <div class="kicker"><i></i>Working tools</div>
+        <h2 id="plans-title">Try a job yourself.</h2>
+        <p>Pick a shop and change one detail. You’ll see how it affects the plan and what to check before you make a promise. You can try all three right here.</p>
+        <div class="caseGrid toolGrid">
+          <a href="bake.html">
+            <img src="bake.svg" width="260" height="154" alt="">
+            <span class="trade">Wholesale bakery</span>
+            <h3>Will it fit on the 6:30 van?</h3>
+            <span>What if the baker can’t start early? Try a different time and save a packing list for each van.</span>
+            <b>Build the schedule <span aria-hidden="true">→</span></b>
+          </a>
+          <a href="change.html">
+            <img src="paint.svg" width="260" height="154" alt="">
+            <span class="trade">Contractor</span>
+            <h3>Would you bill $2,904?</h3>
+            <span>The client already got a bill for part of the job. Find the missing credit and see which extras you can bill today.</span>
+            <b>Review the invoice <span aria-hidden="true">→</span></b>
+          </a>
+          <a href="flowers.html">
+            <img src="flowers.svg" width="260" height="154" alt="">
+            <span class="trade">Wedding florist</span>
+            <h3>Four more tables. Enough roses?</h3>
+            <span>The grower has a limit. Count the bunches you’ll need and price a backup before calling the couple.</span>
+            <b>Plan the purchase <span aria-hidden="true">→</span></b>
+          </a>
+        </div>
+        <div class="catalogFoot"><small>Made-up examples · No account needed</small><a href="workshops.zip" download>Download all tools and workshops ↓</a></div>
+      </div>
+    </section>
+    <section class="wrap ownerMenu" id="workshops" aria-labelledby="ownerHeading">
+      <div class="ownerIntro">
+        <div class="kicker"><i></i>Hands-on workshops</div>
+        <h2 id="ownerHeading">What would help this week?</h2>
+        <p>See how one owner handles a tricky day. Then try it in ChatGPT with the examples provided. You won’t need any customer details.</p>
+        <a class="ownerDownload" href="workshops.zip" download>Take the workshops offline <span aria-hidden="true">↓</span></a>
+        <small>ZIP · Practice tools and teaching notes</small>
+      </div>
+      <div class="ownerList">
+        <a href="coffee.html">
+          <img width="260" height="154" src="coffee.svg" alt="">
+          <div><small>Café · Train your team</small><h3>Teach the next shift</h3>
+          <p>It’s closing time, but class is still going. Can a new hire find the rule in English or Spanish?</p></div>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="groom.html">
+          <img width="260" height="154" src="groom.svg" alt="">
+          <div><small>Grooming salon · Build an app</small><h3>Which Pip gets the bow?</h3>
+          <p>Two dogs have the same name. Make a board that tells the next groomer who gets what.</p></div>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="pottery.html">
+          <img width="260" height="154" src="pottery.svg" alt="">
+          <div><small>Ceramics studio · Find customers</small><h3>Fill a quiet afternoon</h3>
+          <p>Twelve people have $1,200 to spend. Which class could you offer them on Tuesday?</p></div>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+    <section id="guides" class="wrap guides" aria-labelledby="guide-title">
+      <div class="kicker"><i></i>Prompt library</div>
+      <h2 id="guide-title">What’s on your desk?</h2>
+      <p>Pick a problem. Each example has a message you can copy into ChatGPT, called a prompt. It includes the sample records. Come back to check the answer.</p>
+      <div class="filters" role="group" aria-label="Filter by kind of work"></div>
+      <div class="lessonGrid" id="lessons"></div>
+      <p class="fine">Some exercises use extra ChatGPT features. You can read every example and check the answer here without signing in.</p>
+    </section>
+    <section id="workshop" aria-labelledby="workshop-title">
+      <div class="wrap workshop">
+        <div>
+          <div class="kicker"><i></i>Teach a 30-minute workshop</div>
+          <h2 id="workshop-title">Can someone else use your plan?</h2>
+          <p>Try this with a coworker. Give yourselves the same order. One of you works by hand and one uses ChatGPT. Swap plans. Who saved time once you include fixing mistakes?</p>
+          <a class="cta" href="workshops.zip" download>Get the offline kit <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="resources">
+          <a href="teach.txt" download><div><small>Teaching plans and answers</small>Bakery, contractor and florist</div><span aria-hidden="true">↓</span></a>
+          <a href="host.txt" download><div><small>Guided workshops</small>Café, grooming salon and studio</div><span aria-hidden="true">↓</span></a>
+          <a href="prompts.txt" download><div><small>Eight jobs with sample records</small>ChatGPT prompt library</div><span aria-hidden="true">↓</span></a>
+          <a href="#cases"><div><small>For first-time users</small>Short practice cases</div><span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <details class="archive" id="basics">
+      <summary class="wrap">Beginner exercises and printable worksheets</summary>
+    <section id="cases" class="blue" aria-labelledby="case-title">
+      <div class="wrap catalog">
+        <div class="kicker"><i></i>Practice cases</div>
+        <h2 id="case-title">What changed on the job?</h2>
+        <p>Pick a job and read four short notes. Decide what to tell the customer. Then see if one new detail changes your mind.</p>
+        <div class="caseGrid">
+          <a href="case.html?job=paint">
+            <img src="paint.svg" width="260" height="154" alt="">
+            <span class="trade">Contractor</span>
+            <h3>Is the lower bid really $350 cheaper?</h3>
+            <span>Compare two painters’ quotes against a late change to the job.</span>
+            <b>Check the bids <span aria-hidden="true">→</span></b>
+          </a>
+          <a href="case.html?job=cake">
+            <img src="cake.svg" width="260" height="154" alt="">
+            <span class="trade">Custom bakery</span>
+            <h3>Which name goes on the cake?</h3>
+            <span>Read a customer’s messages and spot the one change the shop approved.</span>
+            <b>Review the order <span aria-hidden="true">→</span></b>
+          </a>
+          <a href="case.html?job=shirts">
+            <img src="shirts.svg" width="260" height="154" alt="">
+            <span class="trade">Print shop</span>
+            <h3>The count is right. Are the shirts?</h3>
+            <span>Compare a proof with the buyer’s last email before 48 shirts go to print.</span>
+            <b>Inspect the proof <span aria-hidden="true">→</span></b>
+          </a>
+        </div>
+        <div class="catalogFoot"><small>Fictional jobs · Written answer keys · No live AI</small><a href="practice.txt" download>Get all three cases and templates ↓</a></div>
+      </div>
+    </section>
+    <section id="shift" class="blue" aria-labelledby="demo-title">
+      <div class="wrap demo">
+        <div class="intro">
+          <div class="kicker"><i></i>Workshop warm-up</div>
+          <h2 id="demo-title">It’s 8 AM at<br>Corner Bakery.</h2>
+          <p>The baker is waiting. You have 20 tickets and three questions about the count, the pickup time and a discount. Read each suggestion and decide what to tell the kitchen.</p>
+          <div class="demoTools"><button id="tickets">See all 20 tickets <span aria-hidden="true">↗</span></button><button id="dot">Try it in ChatGPT <span aria-hidden="true">↗</span></button></div>
+          <small>Fictional orders · Scripted practice · No live AI</small>
+        </div>
+        <div class="paper" id="practice" aria-label="Ticket review">
+          <div id="sheet"></div>
+          <noscript>Turn on JavaScript to review the orders. You can also <a href="guide.pdf">practice on paper</a>.</noscript>
+        </div>
+      </div>
+    </section>
+      <div class="wrap oldDownloads"><a href="guide.pdf" download>Bakery worksheet ↓</a><a href="orders.csv" download>20 tickets ↓</a><a href="counter.txt" download>Counter prompts ↓</a><a href="https://maxswritessomecode.github.io/agent-maker/">Practice a customer reply ↗</a></div>
+    </details>
+    <section id="about" class="wrap author">
+      <div class="kicker"><i></i>About the teacher</div>
+      <div><h2>I’m Martin Shin.</h2>
+        <p>I’m based in New York City. I built these exercises around a question I ask about my own work. <em>How would I know if the assistant got it wrong?</em></p>
+        <p>Pick one task you already know how to do. Keep your usual method handy. If you spend longer checking the result than doing the work yourself, change the task.</p>
+        <div class="links"><a href="https://www.linkedin.com/in/martinsprofile/">LinkedIn ↗</a><a href="https://github.com/maxswritessomecode/agent-maker/tree/main/examples/small-business-ai-lab">Source on GitHub ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><small>Independent educational project by Martin Shin. No affiliation with OpenAI.<br><span class="privacyNote">Vercel counts visits and referring sites. Worksheet entries stay in your browser.</span></small><a href="#top">Back to top ↑</a></div></footer>
+  <dialog aria-labelledby="detailTitle" id="detail">
+    <div class="dialogBar"><strong id="toolName"></strong><button aria-label="Close" id="close" autofocus>×</button></div>
+    <div id="detailContent"></div>
+    <div id="guideActions"></div>
+  </dialog>
+</body>
+</html>

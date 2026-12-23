@@ -43,6 +43,80 @@ async function review(width,height){
     }
   }
   await p.goto(lab);
+  await $('#reply').waitFor();
+  await capture('front');
+  assert.ok(await $('.mast nav').evaluate(n=>n.getBoundingClientRect().bottom<=n.closest('header').getBoundingClientRect().bottom+1));
+  await click('.mast a[href="basics.html"]');
+  await $('#printGuide').waitFor();
+  await capture('basics');
+  for(const id of ['first','schedule','email','calendar','payments','marketing']){
+    await click('[data-topic="'+id+'"]');
+    await $('#'+id).waitFor();
+    await capture('tip-'+id);
+    assert.equal(await $('.pages article:visible').count(),1);
+  }
+  await p.emulateMedia({media:'print'});
+  assert.equal(await $('.pages article:visible').count(),6);
+  await p.emulateMedia({media:'screen'});
+  await click('.brand');
+  await $('#reply').waitFor();
+  await checkPrint();
+  await click('.opener .primary');
+  await capture('queue');
+  assert.equal(await $('#counts').textContent(),'3 on hold · 2 to review');
+  await click('[data-line="1"]');
+  assert.match(await $('.pinned p').textContent(),/Go ahead/);
+  await click('#copy');
+  assert.match(await $('#copyText').inputValue(),/10:06 — Please swap in the new sponsor logo/);
+  await click('#close');
+  await click('#reply');
+  assert.equal(await $('.stamp').textContent(),'Hold');
+  await capture('stock','.verdict');
+  await click('#swap');
+  assert.equal(await $('.stamp').textContent(),'Review');
+  await click('#confirm');
+  assert.equal(await $('.stamp').textContent(),'Checked');
+  await click('#next');
+  assert.equal(await $('.stamp').textContent(),'Hold');
+  assert.match(await $('.thread').textContent(),/prices/);
+  await click('#reset');
+  await click('nav [href="#method"]');
+  await capture('method');
+  await click('#prompt');
+  assert.match(await $('#copyText').inputValue(),/Sunday Miles/);
+  await click('#includeNotes');
+  assert.doesNotMatch(await $('#copyText').inputValue(),/Sunday Miles/);
+  await click('#close');
+  await click('#sources');
+  assert.equal(JSON.parse(await $('#out').textContent()).length,5);
+  const second=await $('#second').textContent();
+  assert.equal(JSON.parse(second)[0].requestTime,'10:06');
+  await click('#close');
+  await click('.mast [href="#kit"]');
+  await capture('kit');
+  await click('a[href="#martin"]:visible');
+  await click('.personal summary');
+  await capture('martin','#martin');
+  await click('.mast .brand');
+  await click('.opener .startOwn');
+  await click('#importFirst');
+  await $('#paste').fill(second);
+  await click('#load');
+  await $('#ticket h3').waitFor();
+  await capture('pasted');
+  await click('#copy');
+  assert.match(await $('#copyText').inputValue(),/10:06 — Please swap in the new sponsor logo/);
+  await click('#close');
+  await click('#reset');
+  await click('#yes');
+  await $('#empty').waitFor();
+  await click('nav [href="library.html#learn"]');
+  await $('#learn').waitFor();
+  await click('header .wordmark');
+  await $('#reply').waitFor();
+  await p.goto(lab+'#learn');
+  await $('#learn').waitFor();
+  await p.goto(lab+'library.html');
   await $('.card').first().waitFor();
   await capture('welcome');
   await checkPrint();
@@ -83,7 +157,7 @@ async function review(width,height){
     await click('.allLessons');
     await $('#learn').waitFor();
   }
-  await click('header .wordmark');
+  await p.goto(lab+'library.html');
   await click('.hero .browse');
   for(const id of ['orders','oven','offer'])await capture(id,'#'+id+' .chapterMark');
   for(const plan of ['original','earlier','later']){
@@ -95,7 +169,7 @@ async function review(width,height){
     assert.equal(await $('.b-options [aria-pressed=true]').getAttribute('data-wave'),plan==='later'?'1':'0');
     await capture('worksheet-'+plan);
     await checkPrint();
-    await p.goto(lab);
+    await p.goto(lab+'library.html');
   }
   await click('nav a[href="#guides"]');
   const y=await $('.filters').evaluate(topOf);
@@ -121,7 +195,7 @@ async function review(width,height){
     await capture('key-'+i);
     await p.keyboard.press('Escape');
     await $('#detail').waitFor({state:'hidden'});
-    if(i)await p.waitForURL('**/#guides');
+    if(i)await p.waitForURL('**/library.html#guides');
   }
   for(const id of ['paint','cake','shirts']){
     await p.goto(lab+'case.html?job='+id);

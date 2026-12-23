@@ -41,7 +41,7 @@ console.log('Bakery examples, totals, answer boundaries and eight prompt exports
 
 import {cases,prompt,records} from './site/cases.mjs';
 const kit=readFileSync(new URL('site/practice.txt',import.meta.url),'utf8');
-const index=readFileSync(new URL('site/index.html',import.meta.url),'utf8');
+const index=readFileSync(new URL('site/library.html',import.meta.url),'utf8');
 const research=readFileSync(new URL('research.md',import.meta.url),'utf8');
 const key={paint:[1,2],cake:[1,2],shirts:[0,2]};
 assert.deepEqual(cases.map(c=>c.id),Object.keys(key));
@@ -158,13 +158,13 @@ assert.equal(pageTracker('file:///index.html'),null);
 assert.equal(pageTracker('http://localhost:8000/'),null);
 assert.equal(pageTracker('/','',{globalPrivacyControl:true}),null);
 assert.equal(pageTracker('/','',{doNotTrack:'1'}),null);
-for(const file of ['index','bake','change','flowers','case','coffee','groom','pottery','lesson']){
+for(const file of ['index','bake','change','flowers','case','coffee','groom','pottery','lesson','library','basics']){
   const page=readFileSync(new URL('site/'+file+'.html',import.meta.url),'utf8');
   assert.equal(page.match(/src="traffic.js"/g)?.length,1);
   assert.ok(page.includes('connect-src '+origin+'/_vercel/insights/view'));
   assert.ok(pageTracker('/'+file+'.html'));
 }
-console.log('Production-only page views, URL minimization, privacy signals and all nine pages passed.');
+console.log('Production-only page views, URL minimization, privacy signals and all eleven pages passed.');
 
 import {galleryScenario} from './site/bake.mjs';
 for(const [key,start,wave,firstVan,fits] of [
@@ -195,3 +195,66 @@ for(const item of course){
 }
 assert.equal(pageTracker('/lesson.html?shop=bakery')({type:'pageview',url:origin+'/lesson.html?shop=bakery'}).url,origin+'/lesson.html');
 console.log('Three first lessons, print answer separation and lesson URL privacy passed.');
+
+import {sample,parse as parseJobs,clean,review,ordered,newReply,fields,labels,
+  source,revisedInstruction as instruction,revised,extracted,csv as jobCSV,handoff} from './site/jobs.mjs';
+const tickets=sample();
+const states=list=>list.map(t=>review(t).state);
+const workshop=readFileSync(new URL('site/shop-workshop.txt',import.meta.url),'utf8');
+assert.ok(workshop.includes(source)&&workshop.includes(instruction));
+assert.equal(tickets.flatMap(r=>r.messages).length,16);
+assert.deepEqual(states(tickets),['Hold','Hold','Review','Hold','Review']);
+for(const job of tickets){
+  if(job.quote)assert.ok(job.messages.some(([,role,s])=>role==='Customer'&&s.includes(job.quote)));
+  assert.equal(job.latest,job.messages.at(-1)[2]);
+}
+const lead=tickets[0],newProof={...lead,request:'',requestTime:'',approved:'v3',quote:newReply,latest:newReply,change:'No'};
+assert.equal(ordered.reduce((a,b)=>a+b),lead.sizes.reduce((a,b)=>a+b));
+assert.equal(review({...newProof,checked:true}).state,'Hold');
+assert.equal(review({...lead,sizes:ordered}).state,'Hold');
+assert.equal(review({...newProof,sizes:ordered}).state,'Review');
+const valid=tickets[2];
+assert.equal(review({...valid,checked:true}).state,'Checked');
+for(const text of ["I haven't approved v2","I can’t approve v2","Have they approved v2?",
+  'v2 is not ready to print','v2 is approved except for the price','v2 approved when I get paid',
+  'v2 approved after the correction','v2 approved, but hold off','v3 approved instead of v2',
+  'v2 approved if you replace it','v2 approved?','Looks good','v1 approved. Sent v2.']){
+  assert.equal(review({...valid,quote:text,latest:text,checked:true}).state,'Hold',text);
+}
+for(const key of fields.slice(0,8)){
+  assert.equal(review(clean({...valid,[key]:key==='job'?'unknown':null})).state,'Hold',key);
+}
+assert.match(handoff(parseJobs(JSON.stringify(revised))),/10:06 — Please swap in the new sponsor logo/);
+assert.match(handoff(parseJobs(JSON.stringify(extracted))),/Find the customer’s exact request/);
+assert.equal(review({...valid,request:'Use different artwork'}).state,'Hold');
+assert.equal(review({...valid,requestTime:'10:32'}).state,'Hold');
+for(const r of tickets.filter(r=>r.request)){
+  assert.ok(r.messages.some(([t,role,s])=>t===r.requestTime&&role==='Customer'&&s===r.request));
+}
+assert.match(jobCSV([lead]),/10:06/);
+assert.equal(review({...valid,latest:'Here is v3.'}).state,'Hold');
+assert.equal(review({...valid,latest:'STOP.'}).state,'Hold');
+assert.equal(clean({...valid,checked:true}).checked,false);
+const tsv=[labels,...extracted.map(r=>fields.map(k=>r[k]))].map(a=>a.join('\t')).join('\r\n');
+assert.deepEqual(parseJobs(tsv),parseJobs(JSON.stringify(extracted)));
+assert.deepEqual(states(parseJobs(tsv)),states(tickets));
+assert.throws(()=>parseJobs(JSON.stringify([...extracted,valid])),/same job/);
+assert.throws(()=>parseJobs('[]'),/100/);
+assert.throws(()=>parseJobs('not a table'),/ten columns/);
+assert.throws(()=>clean({...valid,quantity:'2.5'}),/whole/);
+assert.match(jobCSV([{...valid,job:'=1+2'}]),/"'=1\+2"/);
+assert.match(handoff(tickets),/Hold off, the lunch prices/);
+assert.ok(readFileSync(new URL('site/print-queue.xlsx',import.meta.url)).subarray(0,2).equals(Buffer.from('PK')));
+console.log('Print shop messages, proof changes, stock, staff checks, imports and handoff exports passed.');
+
+import {topics,help} from './site/basics.mjs';
+const basics=readFileSync(new URL('site/basics.html',import.meta.url),'utf8');
+assert.equal(topics.length,6);
+assert.equal((basics.match(/data-copy=/g)||[]).length,8);
+for(const url of Object.values(help))assert.ok(basics.includes(url));
+for(const tip of topics){
+  assert.ok(basics.includes('href="#'+tip.id+'"')&&basics.includes('id="'+tip.id+'"'));
+  assert.ok(basics.includes(tip.prompt)&&basics.includes(tip.check));
+  for(const [,slug] of tip.apps||[])assert.ok(basics.includes('https://chatgpt.com/plugins/'+slug));
+}
+console.log('Six quick guides, eight examples and provider links passed.');

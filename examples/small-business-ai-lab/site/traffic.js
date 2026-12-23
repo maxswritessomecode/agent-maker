@@ -3,7 +3,7 @@
   const origin = 'https://ai-with-martin.vercel.app';
   if (location.origin !== origin || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
   const page = location.pathname;
-  if (!/^\/(?:index\.html|(?:bake|change|flowers|coffee|groom|pottery|case|lesson)\.html)?$/.test(page)) return;
+  if (!/^\/(?:index\.html|(?:bake|change|flowers|coffee|groom|pottery|case|lesson|library|basics)\.html)?$/.test(page)) return;
 
   // The provider reads document.referrer separately from beforeSend. Skip
   // external referrals carrying a path, credentials or query instead of forwarding them.
