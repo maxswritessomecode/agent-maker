@@ -90,3 +90,11 @@ Open the gallery and compare the phone and desktop views. Repeat into a new dire
 | A deployment differs from the draft | Check live links, final screenshots, print output and the extracted kit offline. Verify external link destinations without sending anything. |
 
 Keep a short record of what failed, the size and steps that reproduced it, and what passed after the fix. A browser pass still leaves a separate question for an owner trial. Can the owner do the next example without help?
+
+## First time using ChatGPT?
+
+[Start at the bakery](https://ai-with-martin.vercel.app/lesson.html?shop=bakery). Check a count, ask for the message that backs it up and see what happens when a coworker forwards an old email. Then try [the café](https://ai-with-martin.vercel.app/lesson.html?shop=cafe) and [the supplier bill](https://ai-with-martin.vercel.app/lesson.html?shop=restaurant).
+
+Each lesson asks for a decision before showing the example. Give the learner time to find a mistake. Ask them to say what they would type back. For the last exercise, stand back and let them write their own question. They can check their answer and save a practice sheet. The site uses sample replies and never sends the learner’s words to a model.
+
+[Print the three lessons](site/first-lessons.txt) or open them in a text editor. The answers are together at the end. For the next session, ask the owner to bring a familiar task with invented details. Can they start from a blank chat, check the reply against the original notes and show a teammate what they did?

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fbf8ef">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://ai-with-martin.vercel.app/_vercel/insights/view; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>AI with Martin · Hands-on ChatGPT lessons for small businesses</title>
-  <meta name="description" content="Build a bake schedule, reconcile a job invoice or turn a revised wedding order into a purchasing list. Free ChatGPT workshops and tools for small businesses.">
+  <meta name="description" content="New to ChatGPT? Try an order, a closing shift or a supplier bill. Learn what to ask, catch a mistake and try the next job yourself. No sign-in needed.">
   <meta property="og:title" content="AI with Martin · Working tools for small businesses">
   <meta property="og:description" content="Take a sample order from messy notes to a checked, downloadable plan. Try the same job in ChatGPT.">
   <meta property="og:type" content="website">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="cases.css">
   <link rel="stylesheet" href="workshops.css">
   <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="school.css">
   <script type="module" src="story.mjs"></script>
   <script defer src="lessons.js"></script>
   <script type="module" src="lab.mjs"></script>
@@ -27,7 +28,7 @@
   <a href="#tools" class="skip">Skip to tools</a>
   <header><div class="wrap">
     <a class="wordmark" href="#top"><img src="mark.svg" alt="" width="40" height="40">AI with Martin</a>
-    <nav aria-label="Main"><a href="#story">Story</a><a href="#tools">Tools</a><a href="#workshops">Workshops</a><a href="#guides">Prompts</a><a href="#workshop">Teach</a></nav>
+    <nav aria-label="Main"><a href="#learn">Learn</a><a href="#story">Story</a><a href="#tools">Tools</a><a href="#workshops">Classes</a><a href="#guides">Prompts</a><a href="#workshop">Teach</a></nav>
     <a href="#about" class="aboutLink">About <span aria-hidden="true">↘</span></a>
   </div></header>
   <main>
@@ -36,7 +37,7 @@
         <div class="kicker"><svg viewBox="0 0 36 26" width="34" height="26" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path fill="#ffcf45" d="M8 21a10 10 0 0 1 20 0Z"/><path d="M2 21h32M18 3v4M6 8l3 3m21-3-3 3M2 15l3 1m28-1-3 1M11 25h14"/></g></svg> ChatGPT for small businesses</div>
         <h1 id="headline">Can we fit<br><em>36 more?<svg viewBox="0 0 360 22" aria-hidden="true" preserveAspectRatio="none"><path d="M5 17Q143 -2 351 9M88 19Q186 8 289 14" fill="none" stroke="#ffc437" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
         <p>You run a bakery. Six orders are in for tomorrow. A gallery calls at lunch. “Can you get 36 more croissants on the 6:30 van?”</p>
-        <div class="actions"><a class="cta" href="#story">See how to check <span aria-hidden="true">↓</span></a><a class="browse" href="#tools">Skip to tools →</a></div>
+        <div class="actions"><a class="cta" href="lesson.html?shop=bakery">Try the first lesson <span aria-hidden="true">→</span></a><a class="browse" href="#story">Read the story ↓</a></div>
       </div>
       <img class="store" src="bakery.svg" width="620" height="490" alt="A blue-striped awning shades a bakery window. A bicycle carries fresh baguettes.">
     </section>
@@ -108,6 +109,44 @@
           </div>
         </article>
       </div>
+    </section>
+    <section id="learn" class="wrap" aria-labelledby="learnTitle">
+      <div class="kicker"><i></i>Start here</div>
+      <h2 id="learnTitle">What would you ask ChatGPT?</h2>
+      <p>Pick a job you know. I’ll show you what I’d ask, then give you a reply with a mistake in it. Once you spot it, try a new job in your own words.</p>
+      <div class="pathList">
+        <a href="lesson.html?shop=bakery">
+          <small>01 · Ask a clear question</small>
+          <img src="bake.svg" width="260" height="154" alt="">
+          <h3>What goes on the bake sheet?</h3>
+          <p>A coworker forwards an old order. Which count should the baker use?</p>
+          <strong>Try the bakery →</strong>
+        </a>
+        <a href="lesson.html?shop=cafe">
+          <small>02 · Explain the exception</small>
+          <img src="coffee.svg" width="260" height="154" alt="">
+          <h3>Should we close at six?</h3>
+          <p>A class is running late. Help a new hire decide what to do, in English and Spanish.</p>
+          <strong>Try the café →</strong>
+        </a>
+        <a href="lesson.html?shop=restaurant">
+          <small>03 · Check a bill</small>
+          <img src="invoice.svg" width="260" height="154" alt="">
+          <h3>Are we still owed money?</h3>
+          <p>The supplier says you got a credit for the oil. Check which bill it’s on before you call.</p>
+          <strong>Try the restaurant →</strong>
+        </a>
+      </div>
+      <details id="moreLessons">
+        <summary>What can I try next?</summary>
+        <ol start="4">
+          <li><a href="change.html"><b>04 · Compare two records →</b>Did the crew move one wall or two? Match a photo with a work ticket before you bill.</a></li>
+          <li><a href="coffee.html"><b>05 · Train a coworker →</b>Turn a voice note into a shift guide. See if a new hire can follow it.</a></li>
+          <li><a href="#guide-2"><b>06 · Plan a weekly check →</b>Try a Monday bid review by hand. Then write instructions for a repeat check in ChatGPT.</a></li>
+          <li><a href="groom.html"><b>07 · Make a little app →</b>Two dogs share a name. Build a board that keeps their appointments straight.</a></li>
+        </ol>
+      </details>
+      <a class="pathPaper" href="first-lessons.txt" download>Download the first three lessons and answers ↓</a>
     </section>
     <section id="tools" class="blue" aria-labelledby="plans-title">
       <div class="wrap catalog">

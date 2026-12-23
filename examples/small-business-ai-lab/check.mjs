@@ -158,13 +158,13 @@ assert.equal(pageTracker('file:///index.html'),null);
 assert.equal(pageTracker('http://localhost:8000/'),null);
 assert.equal(pageTracker('/','',{globalPrivacyControl:true}),null);
 assert.equal(pageTracker('/','',{doNotTrack:'1'}),null);
-for(const file of ['index','bake','change','flowers','case','coffee','groom','pottery']){
+for(const file of ['index','bake','change','flowers','case','coffee','groom','pottery','lesson']){
   const page=readFileSync(new URL('site/'+file+'.html',import.meta.url),'utf8');
   assert.equal(page.match(/src="traffic.js"/g)?.length,1);
   assert.ok(page.includes('connect-src '+origin+'/_vercel/insights/view'));
   assert.ok(pageTracker('/'+file+'.html'));
 }
-console.log('Production-only page views, URL minimization, privacy signals and all eight pages passed.');
+console.log('Production-only page views, URL minimization, privacy signals and all nine pages passed.');
 
 import {galleryScenario} from './site/bake.mjs';
 for(const [key,start,wave,firstVan,fits] of [
@@ -179,3 +179,19 @@ for(const [key,start,wave,firstVan,fits] of [
   assert.equal(sample.result.combined.reduce((n,x)=>n+x),288);
 }
 console.log('All three story choices match the worksheet and packing totals.');
+
+import {lessons as course} from './site/lesson-data.mjs';
+const printed=readFileSync(new URL('site/first-lessons.txt',import.meta.url),'utf8');
+const [questions,answers]=printed.split('CHECK YOUR WORK');
+assert.equal(course.length,3);
+for(const item of course){
+  assert.ok(index.includes('href="lesson.html?shop='+item.id+'"'));
+  assert.ok(readFileSync(new URL('site/'+item.art+'.svg',import.meta.url),'utf8').includes('<svg'));
+  assert.ok(item.picks[item.correct] && item.options[item.evidence]);
+  for(const t of [item.solo,item.request,item.draft,...item.fresh.map(row=>row[1])])assert.ok(questions.includes(t));
+  for(const answer of [item.repaired,item.key,item.keep,...item.checks]){
+    assert.ok(answers.includes(answer)&&!questions.includes(answer));
+  }
+}
+assert.equal(pageTracker('/lesson.html?shop=bakery')({type:'pageview',url:origin+'/lesson.html?shop=bakery'}).url,origin+'/lesson.html');
+console.log('Three first lessons, print answer separation and lesson URL privacy passed.');

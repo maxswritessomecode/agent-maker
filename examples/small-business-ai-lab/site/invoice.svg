@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 154" width="260" height="154" fill="#fffaf0" stroke="#142f5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>A tomato, a tin of oil and a checked delivery slip</title>
+<ellipse cx="131" cy="136" rx="102" ry="6" stroke="none" fill="#173468"/>
+<g transform="rotate(-8 85 97)">
+<path d="M76 34V22q0-5 5-5h25q6 0 6 5v12h-7V24H83v10Z" fill="#ffd456"/>
+<rect x="53" y="23" width="15" height="12"/>
+<rect x="49" y="16" width="23" height="10" rx="2" fill="#ffbf43"/>
+<path d="M40 42l16-8h66q3 0 3 4v83q0 4-4 5l-19 5H45q-5 0-5-5Z" fill="#244bd8"/>
+<path d="M102 42l22-7 1 88-23 8Z" fill="#163987"/>
+<path d="M40 42l16-8h66l-20 8Z" fill="#fffaf0"/>
+<rect x="37" y="40" width="68" height="7" rx="3"/>
+<rect x="37" y="125" width="68" height="7" rx="3" fill="#ffcf47"/>
+<path d="M46 53v61m7 5h33" stroke="#fffaf0" fill="none" stroke-width="2.5"/>
+<path d="M68 57C65 66 51 75 51 87a17 17 0 0 0 34 0C85 76 75 65 68 57Z" fill="#ffcf47"/>
+<path d="M58 88q0 7 7 10" fill="none" stroke="#fffaf0" stroke-width="4"/>
+</g>
+<g transform="translate(6 0) rotate(11 170 75)">
+<path d="M124 25q0-12 11-12h74q9 0 9 10v12h-94Z" fill="#244bd8"/>
+<path d="M135 13h72q-8 2-8 13v102l-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6V26q0-10 6-13Z"/>
+<path d="M141 31h45m-45 15h23m13 0h9m-45 12h23m13 0h9m-45 12h23m13 0h9m-45 11h45" fill="none" stroke="#244bd8" stroke-width="2.5"/>
+<path d="M161 97l9 8 15-17" fill="none" stroke-width="5" stroke="#244bd8"/>
+</g>
+<g transform="translate(-4 1)">
+<path d="M118 77c-28-17-52 17-33 45 8 12 21 15 34 12 15 5 36-2 42-22 6-24-11-45-36-35Z" fill="#ff8265"/>
+<path d="M120 78q-13-16-27-10l17 11q-11 0-16 12l23-7 7 10 2-11 20 1q-5-10-17-9l9-10q-13 0-18 13Z" fill="#87ca91" stroke-width="2.6"/>
+<path d="M117 76q-3-16 12-23l3 5q-11 4-10 19" fill="#87ca91" stroke-width="2.5"/>
+<path d="M90 99q-3 8 1 14m5 7 2 1" stroke="#fffaf0" stroke-width="5" fill="none"/>
+<path d="M140 123q11-8 11-19" fill="none" stroke="#bd453d" stroke-width="2.5"/>
+</g>
+<path d="M25 38l-8-9m7 22-13-2m211 23 13-6m-16 18 17 2" stroke="#244bd8" fill="none"/>
+<path d="M225 96l4 11 10 4-10 3-4 12-3-12-11-3 11-4Z" fill="#ffbf43" stroke-width="2.4"/>
+</svg>

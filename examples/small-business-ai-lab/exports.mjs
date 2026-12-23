@@ -32,3 +32,20 @@ kit.push('–––––––––––––––––––––––�
 for(const c of cases)kit.push(c.label.toUpperCase(),c.fit,c.skip,prompt(c,false,true));
 kit.push('Try the interactive versions at https://ai-with-martin.vercel.app/#cases');
 exportFile('practice.txt',kit.join('\n\n')+'\n');
+
+import {lessons} from './site/lesson-data.mjs';
+const slips=notes=>notes.map(([who,note])=>who+' — '+note).join('\n');
+const paper=['AI WITH MARTIN · YOUR FIRST THREE LESSONS',
+  'Try one story at a time. Cover the answers at the end. Work on paper or open a new chat in ChatGPT and paste the question with the notes. These examples are made up. Keep private details out of your chat.'];
+const answers=['CHECK YOUR WORK'];
+for(const [i,j] of lessons.entries()){
+  const title=(i+1)+' · '+j.shop+' · '+j.headline;
+  paper.push('––––––––––––––––––––––––––',title,j.scene,slips(j.notes),j.decision,
+    'How would you ask ChatGPT? Write it down before you read the next line.',
+    'Here’s one way to ask',j.request,j.context,slips(j.notes),
+    'A practice reply with a mistake',j.draft,j.catch,'Write a follow-up question to fix it.',
+    'Try a different job',j.soloTitle,j.solo,slips(j.fresh),'My question\n\n_______________________________________________________\n\nMy answer\n\n_______________________________________________________');
+  answers.push(title,j.picks[j.correct].join(' · '),j.pushback,j.repaired+(j.secondLanguage?'\n'+j.secondLanguage:''),j.lesson,
+    'On your own',j.key,...j.checks,'Keep this for next time',j.keep,j.field);
+}
+exportFile('first-lessons.txt',[...paper,'––––––––––––––––––––––––––',...answers,'https://ai-with-martin.vercel.app/#learn'].join('\n\n')+'\n');

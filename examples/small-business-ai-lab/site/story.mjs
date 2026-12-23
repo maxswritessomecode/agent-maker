@@ -62,3 +62,10 @@ window.addEventListener('resize',onScroll);
 window.addEventListener('scroll',onScroll,{passive:true});
 window.addEventListener('pageshow',layout);
 layout();
+
+// Arriving from the last lesson should show the follow-on jobs.
+function moreLessons(){
+  if(location.hash==='#moreLessons')byId('moreLessons').open=true;
+}
+window.addEventListener('hashchange',moreLessons);
+moreLessons();

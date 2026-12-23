@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {resolve} from 'node:path';
+import {lessons} from './site/lesson-data.mjs';
 
 const {chromium}=createRequire(import.meta.url)('playwright-core');
 const [lab,reply,out]=process.argv.slice(2);
@@ -36,6 +37,7 @@ async function review(width,height){
     if(width===390||width===1280){
       const file=label+'-'+width+'.png';
       await p.mouse.move(1,1);
+      await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
       await p.screenshot({path:resolve(out,file)});
       shots.push(file);
     }
@@ -44,7 +46,45 @@ async function review(width,height){
   await $('.card').first().waitFor();
   await capture('welcome');
   await checkPrint();
-  await click('.hero .cta');
+  await click('nav [href="#learn"]');
+  await capture('first-lessons');
+  for(const job of lessons){
+    await click('.pathList [href="lesson.html?shop='+job.id+'"]');
+    await $('#guess').waitFor();
+    await checkPrint();
+    for(const id of ['ask','fix','repair','solo','key','take','continue']){
+      assert.ok(await $('#'+id).isHidden(),job.id+' showed '+id+' before an attempt');
+    }
+    await capture(job.id+'-notes');
+    await $('#guess button').nth((job.correct+1)%3).click();
+    assert.ok(await $('#guessNext').isHidden());
+    await $('#guess button').nth(job.correct).click();
+    await click('[data-forward=ask]');
+    await capture(job.id+'-ask');
+    await click('[data-forward=fix]');
+    await $('#fixPick button').nth((job.evidence+1)%3).click();
+    assert.ok(await $('#repair').isHidden());
+    await $('#fixPick button').nth(job.evidence).click();
+    await shown('#fixPick .reason');
+    await capture(job.id+'-repair');
+    await click('[data-forward=solo]');
+    await capture(job.id+'-solo');
+    await click('[data-forward=key]');
+    await shown('#reminder');
+    assert.ok(await $('#key').isHidden());
+    await $('#mine').fill('Which note supports your answer?');
+    await click('[data-forward=key]');
+    assert.ok(await $('#key').isVisible());
+    await capture(job.id+'-check');
+    await click('#retry');
+    await $('#mine').fill('');
+    await click('#paper');
+    await click('[data-forward=key]');
+    await click('.allLessons');
+    await $('#learn').waitFor();
+  }
+  await click('header .wordmark');
+  await click('.hero .browse');
   for(const id of ['orders','oven','offer'])await capture(id,'#'+id+' .chapterMark');
   for(const plan of ['original','earlier','later']){
     await click('[data-plan="'+plan+'"]');
