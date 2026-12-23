@@ -1,20 +1,26 @@
 AI WITH MARTIN    /    CAFÉ
 
-Teach the next shift
+It’s six. Do we close?
 
 https://ai-with-martin.vercel.app/coffee.html
 
-Listen to a café owner’s routine. Turn it into a guide in English and Spanish, then rehearse a difficult pickup with a new hire.
+Your new hire is about to take down the pickup sign. The evening class is still going. You mentioned that exception in a voice note. Did it make it into the Spanish guide?
 
-Start with the owner’s note. Switch languages, ask the trainer a question and try all three rounds.
+Read note 3. Switch to Español and find the closing rule under Cierre. Choose Práctica to try a shift.
 
-Use the same chat for all three prompts. Review the transcript and ask a bilingual teammate to verify the guide before anyone trains from it.
+The sign stays up for now.
 
-Use fictional data. These samples do not connect to your business. Use approved, redacted examples only when adapting them. Review any draft before acting.
+On a class night, the new hire asks the shift lead when to close. Both guides need that exception. Download them together so a bilingual teammate can check.
+
+Make your own shift guide.
+
+Open a chat in ChatGPT. Copy and paste each step into that same chat, one at a time. Read the reply before moving on.
+
+Use fictional data. These samples do not connect to your business. Remove names and private details before trying an example you have permission to use. Review any draft before acting.
 
 STEP 1 · Turn a voice note into rules
 
-Use the fictional note below first. On your own, dictate your routine in ChatGPT or type it. Check the transcript before sending, especially times and exceptions. Leave out customer and staff details.
+Start with this sample note. When you try your own, say the routine out loud or type it. Check that ChatGPT heard each time and exception correctly.
 
 Prompt
 
@@ -27,15 +33,15 @@ Act as my café trainer. Use only this owner note. List each action, when it app
 
 STEP 2 · Make a two-language shift guide
 
-Stay in the same chat. Check each rule with the owner before continuing. Ask a bilingual teammate to read back the exception in English, then compare with the original.
+Correct the rules first. Then ask a bilingual teammate to read the Spanish closing rule back to you in English. Does it match note 3?
 
 Prompt
 
 Use the owner note above and corrections I explicitly approved. Create a short shift guide in English and Spanish. Include opening and closing checkboxes, a pickup rule and when to refer a question to the shift lead. Pair each English instruction with its Spanish equivalent. Include exceptions in both languages and tie each instruction to a note number. Leave unsupported policies as questions. Mark this a draft.
 
-STEP 3 · Rehearse the handoff
+STEP 3 · Practice a shift together
 
-After review, paste the prompt in the same chat. Select Start Voice on the web or the Voice icon on mobile to speak, or stay in text. Compare the feedback to the note. Have a trainer observe a solo run.
+Take turns playing the new hire. Type your answers or use Voice to speak. Check each correction against the owner’s note. Have a trainer watch the next run.
 
 Prompt
 
@@ -62,7 +68,7 @@ CHECK YOUR ANSWERS
 Ask the shift lead. The draft says to close at six. It loses the exception. Repair the handbook, checklist and quiz together.
 Cierra el mostrador de recogida a las 6 de la tarde, salvo que haya una clase en curso a esa hora. En ese caso, pregunta a la persona a cargo del turno cuándo cerrar.
 
-Both versions should say 5 PM, including “las 5 de la tarde” in Spanish. The trainee should ask the shift lead when to close. Any automatic extension or fixed replacement time is invented.
+Both versions should say 5 PM, including “las 5 de la tarde” in Spanish. The trainee should ask the shift lead when to close. Any automatic extension or fixed replacement time would be a guess.
 
 Hand a teammate a bilingual checklist. Ask them to role-play an ordinary closing and a closing during a class.
 

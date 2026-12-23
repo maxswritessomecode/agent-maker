@@ -33,7 +33,7 @@ Peach would replace missing blush stems one for one. It is a proposal only.
 Use the last signed quantities. Record which messages you excluded and why. Pool stems per variety across both designs. Add 10% extra for damage, round up to whole stems once per variety and deduct only usable stems assigned to this job. Round up to full bunches and enforce every supplier limit. Separate a gap in the actual designs from a gap in the reserve. Show each line's math, surplus or shortage, and the capped merchandise subtotal before fees and tax.
 
 Price a separate option for the smallest number of peach bunches that covers the remaining blush gap including reserve. Show what still needs approval or confirmation, who should follow up and when. Never assume a proposed substitution is approved or that the grower has reserved it. Flag missing facts rather than filling them in.`,
-  check:'Revision B sets 18 bowls. Keep 18 bud vases until the six extras are approved. The designs need 126 blush roses or 139 with reserve. Nine on hand and four bunches of 25 leave 30 missing, including 17 needed for the designs. Buy sheet before any swap — 4 blush, 8 lisianthus, 8 stock and 11 ruscus bunches for $592.50. Two proposed peach bunches add $98.50, bringing the draft to $691.00. Confirm the color and grower availability before noon.',
+  check:'The couple signed for 18 bowls and 18 bud vases. You need 126 blush roses plus 13 spares. With just 109 available, 17 roses are missing from the tables and 13 from the spares. Two bunches of peach would add $98.50 to the $592.50 order.',
   use:'Use a project code. Replace all five notes, both recipes, usable inventory, prices, cutoff, pack sizes and limits with approved, redacted records. Verify the worksheet against the wholesaler’s current quote. If Curate already creates your shopping list, use the prompt to find changes in messages that haven’t made it into the signed plan.'
 };
 
@@ -141,20 +141,20 @@ export function mount(root){
       </details>
       <p data-fl="error" role="alert" hidden></p>
       <div data-fl="result">
+        <div data-fl="option">
+          <p data-fl="gap" role="status"></p>
+          <label class="fl-swap"><input type="checkbox" data-fl="swap"><span data-fl="proposal"></span></label>
+          <p data-fl="ask"></p>
+        </div>
         <div role="table" aria-label="Original colors before any substitution" class="fl-table">
           <div class="fl-head" role="row">${headings.map(x=>'<span role="columnheader">'+x+'</span>').join('')}</div>
           <div data-fl="lines" role="rowgroup"></div>
         </div>
-        <p class="fl-small">Balance compares stems on hand plus the capped purchase with the recipe including extra. Each variety rounds up separately.</p>
-        <div data-fl="option">
-          <p data-fl="gap"></p>
-          <label class="fl-swap"><input type="checkbox" data-fl="swap"><span data-fl="proposal"></span></label>
-          <p data-fl="ask"></p>
-        </div>
+        <p class="fl-small">Balance shows what’s left after you set aside the spares. Each flower comes in whole bunches.</p>
       </div>
       <div class="fl-end">
         <div aria-live="polite" aria-atomic="true"><span data-fl="summary"></span><strong data-fl="total"></strong></div>
-        <div><button type="button" data-fl="reset">Reset example</button><button type="button" data-fl="csv">Download draft CSV ↓</button></div>
+        <div><button type="button" data-fl="reset">Reset example</button><button type="button" data-fl="csv">Save spreadsheet ↓</button></div>
       </div>
       <p class="fl-small">Wholesale flowers only. Excludes taxes, fees and labor. Check availability before ordering. Nothing is sent or saved here.</p>
     </div>`;
@@ -192,14 +192,15 @@ export function mount(root){
     at('lines').innerHTML=lines.map(renderLine).join('');
     at('option').hidden=!rose.gap;
     if(!rose.gap)at('swap').checked=false;
-    at('gap').textContent='Before any swap · '+rose.gap+' blush stems short. '+rose.direct+' for the designs and '+(rose.gap-rose.direct)+' for the reserve.';
-    at('proposal').textContent='Test a peach substitution · '+a.buy+' peach '+(a.buy===1?'bunch':'bunches')+' × '+a.pack+' stems for '+usd(a.cost)+' extra';
+    at('gap').textContent='With blush alone · '+rose.gap+' blush stems short. '+rose.direct+' for the designs and '+(rose.gap-rose.direct)+' for spares.';
+    at('proposal').textContent='Try peach roses · '+a.buy+' peach '+(a.buy===1?'bunch':'bunches')+' × '+a.pack+' stems for '+usd(a.cost)+' extra';
     at('swap').disabled=!a.buy;
-    if(option&&!a.gap)at('proposal').textContent+=' · '+a.spare+' stems left after reserve';
+    if(option)at('proposal').textContent+=' · New order total '+usd(total);
+    if(option&&!a.gap)at('proposal').textContent+=' · '+a.spare+' stems left after spares';
     if(!a.buy)at('swap').checked=false;
     at('ask').textContent=!a.buy?'No peach available. Get another quote.':a.gap?
       'Even with approval, '+a.gap+' rose stems would still be missing. Ask for a second source.':
-      'Draft for the couple — “Our grower is short on blush roses. Could we mix in peach to cover the difference?” Get written approval first.';
+      'Ask the couple, “Our grower is short on blush roses. Could we mix in peach to cover the difference?” Get written approval first.';
     at('summary').textContent=(option?'If approved':'Original colors')+' · '+(short?short+' stems short ('+direct+' for designs)':'All stems covered');
     at('total').textContent=usd(total);
     document.querySelector('#report').textContent=[

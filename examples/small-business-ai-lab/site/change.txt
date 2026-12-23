@@ -4,17 +4,21 @@ Would you send this $2,904 invoice?
 
 https://ai-with-martin.vercel.app/change.html
 
-It’s Friday. The bookshop renovation is done and the office has an invoice ready. The site lead signed a ticket for moving a wall. Did the owner agree to the price?
+It’s Friday. You’ve finished the bookshop renovation. The office wants to bill for the extras. Something looks familiar. Haven’t you already seen that ticket for moving the checkout wall?
 
-What did each person sign?
+One wall or two?
 
-Open the job file. Match draft D9 to the signed revision, previous invoice and credit. Do T17 and P9 describe the same work? Try a later response to see what becomes billable.
+Thursday · Crew text
 
-Try Labor signed, then Signed in full. What moves from pending to billable? The crew cost stays the same.
+Re-sending T17 as a photo. Same wall, same shift.
 
-What belongs on Friday’s invoice?
+Friday · Owner email
 
-Save the internal review. Show the owner which amount still needs a decision. Keep your crew costs out of the customer’s copy.
+I agree your crew moved the wall. I’m still checking the price.
+
+Check whether the office counted the photo as a second job. Then choose “Labor signed.” How much can you bill now, and what still needs a signature?
+
+Ask why the new total differs from the office draft. Check each deduction against the job file before sharing anything.
 
 ORIGINAL RECORDS AND CHATGPT PROMPT
 
@@ -39,7 +43,11 @@ STOP HERE UNTIL YOU HAVE A DRAFT
 
 CHECK THE ORIGINAL FIGURES
 
-Four displays total $1,040 under Q4b. Subtract $520 already billed on I08 and $450 on C5. That leaves $70 this week. T17 and P9 describe one job. Its $932 price still needs approval. The crew and materials cost $596 internally.
+Hold the wall charge.
+
+The four displays cost $1,040. You billed $520 already, and the owner gets a $450 credit. That leaves $70 to bill this week. The ticket and the photo cover the same wall. The owner has confirmed the work but is still checking the price.
+
+Ask the owner to confirm the $932 price in writing. Keep the crew’s cost on your own copy. Check the credit and the previous invoice before sending a revised bill.
 
 FOR YOUR SHOP
 

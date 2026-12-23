@@ -1,20 +1,26 @@
 AI WITH MARTIN    /    GROOMING SALON
 
-Build a handoff app
+Which Pip gets the bow?
 
 https://ai-with-martin.vercel.app/groom.html
 
-Two dogs named Pip are coming in today. Start with the salon’s spreadsheet and build a small app that keeps their instructions separate.
+Two dogs named Pip are booked this morning. One owner asked for a red bow. The other may want to skip it. Your groomer needs a clear answer before the front desk changes shifts.
 
-Open the original sheet. Return to the board, require pickup times and use a sample reply. Export the handoff to see what the next shift gets.
+Choose “Use reply” for the 9 AM Pip. Then open the 10:15 visit. Did the red bow stay with the right dog?
 
-Use a single ChatGPT conversation with Sites available. Aim for a 30-minute first build. Check the preview, keep access private and expect build time to vary.
+One red bow, for P31.
 
-Use fictional data. These samples do not connect to your business. Use approved, redacted examples only when adapting them. Review any draft before acting.
+After the desk replies, the 9 AM note says “No bow today.” The 10:15 note still says “Red bow.” Download the handoff to see exactly what the groomer gets.
+
+Build a board for your shop.
+
+Open ChatGPT and paste one step at a time in the same chat. Check each reply. You’ll need Sites for the app. If you don’t have it, try the rules on the board above.
+
+Use fictional data. These samples do not connect to your business. Remove names and private details before trying an example you have permission to use. Review any draft before acting.
 
 STEP 1 · Find what the next groomer needs
 
-Spend five minutes in a regular chat. Compare its list with the original sheet. Check that each Pip has a separate row.
+The message below includes the salon’s four appointments. Compare the reply with “Original sheet” above. Each Pip needs a separate row.
 
 Prompt
 
@@ -29,7 +35,7 @@ R05,Rue,11:00,No accessories,same as usual? no confirmation,12:30
 
 STEP 2 · Build a private handoff board
 
-Allow 15 minutes. Use the same conversation in ChatGPT on web or desktop with Sites available. Check the preview and keep it private. Building uses Codex allowance.
+Ask Sites to turn those rows into a small app. Keep the preview private. Only two visits should be ready at first. Building uses your Codex allowance.
 
 Prompt
 
@@ -37,7 +43,7 @@ Use @Sites to build a private, phone-friendly practice website from the four fic
 
 STEP 3 · Add your own shop rule
 
-Take ten minutes to change the app and test it. Check that a stricter handoff rule catches Miso without changing either Pip’s notes.
+Turn on “Require pickup time.” Miso has no pickup time, so the hold count should go from two to three. Turn it off and check again.
 
 Prompt
 
@@ -57,13 +63,13 @@ P31’s red bow only   /   Both bows   /   P12’s blue bow only
 
 ON YOUR OWN
 
-Use the reply for P12, then edit the finish. Which Pip needs a fresh confirmation? Now test your own build with a new household. Only A1 has a confirmed no-trim instruction. A2 shares the household. A text says “Blue bow, please” without naming a dog. Where does it go?
+Two dogs, A1 and A2, belong to the same family. The desk confirmed “no trim” for A1. A text comes in saying “Blue bow, please.” It doesn’t name a dog. What should you write down?
 
 CHECK YOUR ANSWERS
 
 P31’s red bow only. Editing P12 cancels its old confirmation. Keep it on hold and leave the confirmed red bow on P31. Verify both in the download.
 
-P12 goes back on hold. P31 keeps the red bow. The no-trim instruction belongs only to A1. Keep the bow request unassigned and ask which dog it concerns. If your app assigns it to either dog, revise the matching rule before using it.
+The no-trim instruction belongs only to A1. Keep the bow request unassigned and ask which dog it concerns. If your app assigns it to either dog, revise the matching rule before using it.
 
 Show a second person the handoff, then ask them to recover the missing pickup time without changing a different dog.
 

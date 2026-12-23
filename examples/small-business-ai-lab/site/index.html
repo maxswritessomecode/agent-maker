@@ -35,8 +35,8 @@
       <div>
         <div class="kicker"><svg viewBox="0 0 36 26" width="34" height="26" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path fill="#ffcf45" d="M8 21a10 10 0 0 1 20 0Z"/><path d="M2 21h32M18 3v4M6 8l3 3m21-3-3 3M2 15l3 1m28-1-3 1M11 25h14"/></g></svg> ChatGPT for small businesses</div>
         <h1 id="headline">Can we fit<br><em>36 more?<svg viewBox="0 0 360 22" aria-hidden="true" preserveAspectRatio="none"><path d="M5 17Q143 -2 351 9M88 19Q186 8 289 14" fill="none" stroke="#ffc437" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
-        <p>It’s 12:16 on Tuesday. A gallery wants three dozen pastries on tomorrow’s 6:30 van. Six other customers have already booked. Can you say yes?</p>
-        <div class="actions"><a class="cta" href="#story">Follow the order <span aria-hidden="true">↓</span></a><a class="browse" href="#tools">Skip to tools →</a></div>
+        <p>You run a bakery. Six orders are in for tomorrow. A gallery calls at lunch. “Can you get 36 more croissants on the 6:30 van?”</p>
+        <div class="actions"><a class="cta" href="#story">See how to check <span aria-hidden="true">↓</span></a><a class="browse" href="#tools">Skip to tools →</a></div>
       </div>
       <img class="store" src="bakery.svg" width="620" height="490" alt="A blue-striped awning shades a bakery window. A bicycle carries fresh baguettes.">
     </section>
@@ -46,17 +46,18 @@
           <div class="chapterText">
             <div class="chapterMark"><span>01</span> The inbox · Tuesday</div>
             <h2>One customer. Three emails.</h2>
-            <p>Before you reply to the gallery, check what’s already promised. Hudson asked for 36 plain croissants, corrected it to 30, then someone forwarded the first email.</p>
-            <p>Here’s where ChatGPT can help. Give it the order book and the messages, then ask it to show its evidence.</p>
-            <blockquote>“List each order once. Which message confirms the quantity? Keep requests we haven’t accepted on a separate list.”</blockquote>
+            <p>You pull up tomorrow’s orders. Hudson usually gets 18 plain and 18 chocolate croissants. Now there are three emails about that one order.</p>
+            <p>The newest email is a copy of the oldest one. Ask ChatGPT to sort out what your staff agreed to.</p>
+            <blockquote>“How many of each kind should we bake for Hudson? Show me the message that settles it.”</blockquote>
+            <button type="button" id="tryMail" hidden>Get the sample emails and instructions <span aria-hidden="true">↗</span></button>
           </div>
           <div class="exhibit">
             <figure class="receipt mailSlip">
-              <div class="paperHead">Hudson · Order B <span>Tuesday</span></div>
+              <div class="paperHead">Hudson’s order <span>Tuesday</span></div>
               <ol>
-                <li><time>9:12</time><div>“Can we get 36 plain instead of the 18?”<small>H17 · Original request</small></div></li>
-                <li><time>9:47</time><div>“Make that <mark>30 plain total.</mark> Still 18 chocolate.”<small>H18 · Confirmed by staff at 10:02</small></div></li>
-                <li><time>10:16</time><div>Fwd: Can we get 36 plain…<small>H17 again · Already replaced</small></div></li>
+                <li><time>9:12</time><div>“Can we get 36 plain instead of the 18?”<small>First request</small></div></li>
+                <li><time>9:47</time><div>“Make that <mark>30 plain total.</mark> Still 18 chocolate.”<small>Staff confirmed this at 10:02</small></div></li>
+                <li><time>10:16</time><div>Fwd: Can we get 36 plain…<small>Copy of the 9:12 email</small></div></li>
               </ol>
               <figcaption>Count Hudson once <strong>30 + 18 = 48</strong></figcaption>
             </figure>
@@ -66,9 +67,9 @@
           <div class="chapterText">
             <div class="chapterMark"><span>02</span> The oven · Wednesday</div>
             <h2>Two trays won’t be ready in time.</h2>
-            <p>With Hudson counted once, the six orders total 252 pastries. Only 132 need the early van. Add the gallery’s 36 and you need <strong>168 ready by 6:30.</strong></p>
-            <p>Work backward. Cooling and packing take 30 minutes. From 5 to 6, the oven can run three 20-minute loads. Four trays per load, 12 pastries per tray.</p>
-            <p>That’s 144 pastries. The last 24 wouldn’t be packed until 6:50.</p>
+            <p>Hudson needs 48. Add the other two early stops and you’ve promised 132 croissants for the first van. With the gallery, that’s <strong>168 by 6:30.</strong></p>
+            <p>Your baker starts at 5. Everything has to be out of the oven by 6 to cool and pack. You can bake 48 at a time, and each batch takes 20 minutes.</p>
+            <p>Three batches give you 144. The last 24 would miss the van by 20 minutes.</p>
           </div>
           <div class="exhibit">
             <figure class="receipt ovenSlip">
@@ -86,18 +87,18 @@
           <div class="chapterText">
             <div class="chapterMark"><span>03</span> The reply · Your turn</div>
             <h2>What could you offer instead?</h2>
-            <p>The gallery wants all three dozen together. Try a later van or give the baker an extra oven cycle. See what you’d have to confirm before saying yes.</p>
+            <p>The second van already carries 120. Could the gallery’s 36 go with them? Or could your baker start earlier? Pick a plan to see the reply.</p>
             <div class="storyOptions" role="group" aria-label="Choose a plan for the gallery" hidden>
               <button type="button" data-plan="later" aria-pressed="true">7:30 van</button>
               <button type="button" data-plan="earlier" aria-pressed="false">4:40 start</button>
               <button type="button" data-plan="original" aria-pressed="false">Original plan</button>
             </div>
-            <p id="decisionNote" aria-live="polite">The 7:30 van gives you one more hour in the kitchen. All 288 pastries fit, with no spare trays. Check with the baker before confirming.</p>
+            <p id="decisionNote" aria-live="polite">Bake 12 for the second van alongside the first 132. Three more batches finish the other 144 by 7. All 288 fit if the baker can keep that pace.</p>
             <a class="cta" id="openPlan" href="bake.html?plan=later#play">Open this schedule <span aria-hidden="true">→</span></a>
           </div>
           <div class="exhibit">
             <figure class="receipt dispatchSlip">
-              <div class="paperHead">Dispatch sheet <span>Draft only</span></div>
+              <div class="paperHead">Delivery plan <span>Draft only</span></div>
               <div class="vanTitle"><div><small>Gallery order</small><strong id="departure">7:30 van</strong></div><img src="delivery.svg" width="144" height="78" alt=""></div>
               <div class="vanRow"><span>First load</span><b id="firstLoad">5:00 am</b></div>
               <div class="vanRow"><span>6:30 van</span><b id="firstCount">132 pastries</b></div>
@@ -111,39 +112,39 @@
     <section id="tools" class="blue" aria-labelledby="plans-title">
       <div class="wrap catalog">
         <div class="kicker"><i></i>Working tools</div>
-        <h2 id="plans-title">Try it on another job.</h2>
-        <p>The same habit works beyond the bakery. Find the latest agreement, check what’s possible and leave the next person a plan they can use.</p>
+        <h2 id="plans-title">Try a job yourself.</h2>
+        <p>Pick a shop and change one detail. You’ll see how it affects the plan and what to check before you make a promise. You can try all three right here.</p>
         <div class="caseGrid toolGrid">
           <a href="bake.html">
             <img src="bake.svg" width="260" height="154" alt="">
             <span class="trade">Wholesale bakery</span>
             <h3>Will it fit on the 6:30 van?</h3>
-            <span>A forwarded order looks new. A correction changes the tray count. Plan oven loads and save a packing list for each van.</span>
+            <span>What if the baker can’t start early? Try a different time and save a packing list for each van.</span>
             <b>Build the schedule <span aria-hidden="true">→</span></b>
           </a>
           <a href="change.html">
             <img src="paint.svg" width="260" height="154" alt="">
             <span class="trade">Contractor</span>
             <h3>Would you bill $2,904?</h3>
-            <span>Reconcile ten job records. Catch a missed credit, check what was already billed and separate work awaiting price approval from signed changes.</span>
+            <span>The client already got a bill for part of the job. Find the missing credit and see which extras you can bill today.</span>
             <b>Review the invoice <span aria-hidden="true">→</span></b>
           </a>
           <a href="flowers.html">
             <img src="flowers.svg" width="260" height="154" alt="">
             <span class="trade">Wedding florist</span>
             <h3>Four more tables. Enough roses?</h3>
-            <span>The guest count changed. Recalculate stems and whole bunches, check the grower’s limit and price a substitute before asking the couple.</span>
+            <span>The grower has a limit. Count the bunches you’ll need and price a backup before calling the couple.</span>
             <b>Plan the purchase <span aria-hidden="true">→</span></b>
           </a>
         </div>
-        <div class="catalogFoot"><small>Fictional records · Calculated in your browser · No sign-in</small><a href="workshops.zip" download>Download all tools and workshops ↓</a></div>
+        <div class="catalogFoot"><small>Made-up examples · No account needed</small><a href="workshops.zip" download>Download all tools and workshops ↓</a></div>
       </div>
     </section>
     <section class="wrap ownerMenu" id="workshops" aria-labelledby="ownerHeading">
       <div class="ownerIntro">
         <div class="kicker"><i></i>Hands-on workshops</div>
         <h2 id="ownerHeading">What would help this week?</h2>
-        <p>Start with a working demo. Then follow three prompts in ChatGPT and see if you can handle a new situation on your own.</p>
+        <p>See how one owner handles a tricky day. Then try it in ChatGPT with the examples provided. You won’t need any customer details.</p>
         <a class="ownerDownload" href="workshops.zip" download>Take the workshops offline <span aria-hidden="true">↓</span></a>
         <small>ZIP · Practice tools and teaching notes</small>
       </div>
@@ -151,37 +152,37 @@
         <a href="coffee.html">
           <img width="260" height="154" src="coffee.svg" alt="">
           <div><small>Café · Train your team</small><h3>Teach the next shift</h3>
-          <p>Turn a voice note into an English and Spanish handbook. Test it with a new hire.</p></div>
+          <p>It’s closing time, but class is still going. Can a new hire find the rule in English or Spanish?</p></div>
           <span aria-hidden="true">→</span>
         </a>
         <a href="groom.html">
           <img width="260" height="154" src="groom.svg" alt="">
-          <div><small>Grooming salon · Build an app</small><h3>Retire the messy sheet</h3>
-          <p>Build a handoff board in ChatGPT. Make sure the right instructions follow the right dog.</p></div>
+          <div><small>Grooming salon · Build an app</small><h3>Which Pip gets the bow?</h3>
+          <p>Two dogs have the same name. Make a board that tells the next groomer who gets what.</p></div>
           <span aria-hidden="true">→</span>
         </a>
         <a href="pottery.html">
           <img width="260" height="154" src="pottery.svg" alt="">
           <div><small>Ceramics studio · Find customers</small><h3>Fill a quiet afternoon</h3>
-          <p>Test a group offer against ten possible bookings. Decide which ones are worth pursuing.</p></div>
+          <p>Twelve people have $1,200 to spend. Which class could you offer them on Tuesday?</p></div>
           <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
     <section id="guides" class="wrap guides" aria-labelledby="guide-title">
       <div class="kicker"><i></i>Prompt library</div>
-      <h2 id="guide-title">Which records need checking?</h2>
-      <p>Find a missing supplier credit, work out who gets the freight elevator or trace a repair across two visits. Each prompt includes records and a way to check the draft.</p>
-      <div class="filters" role="group" aria-label="Filter by ChatGPT tool"></div>
+      <h2 id="guide-title">What’s on your desk?</h2>
+      <p>Pick a problem. Each example has a message you can copy into ChatGPT, called a prompt. It includes the sample records. Come back to check the answer.</p>
+      <div class="filters" role="group" aria-label="Filter by kind of work"></div>
       <div class="lessonGrid" id="lessons"></div>
-      <p class="fine">Features vary by plan and workspace. The Space and Sites prompts create private practice materials in your account. Building a Site uses Codex allowance.</p>
+      <p class="fine">Some exercises use extra ChatGPT features. You can read every example and check the answer here without signing in.</p>
     </section>
     <section id="workshop" aria-labelledby="workshop-title">
       <div class="wrap workshop">
         <div>
           <div class="kicker"><i></i>Teach a 30-minute workshop</div>
           <h2 id="workshop-title">Can someone else use your plan?</h2>
-          <p>Give two people the same records. One works by hand, one uses ChatGPT. Swap drafts, check the numbers and count the time spent fixing mistakes.</p>
+          <p>Try this with a coworker. Give yourselves the same order. One of you works by hand and one uses ChatGPT. Swap plans. Who saved time once you include fixing mistakes?</p>
           <a class="cta" href="workshops.zip" download>Get the offline kit <span aria-hidden="true">↓</span></a>
         </div>
         <div class="resources">
@@ -198,7 +199,7 @@
       <div class="wrap catalog">
         <div class="kicker"><i></i>Practice cases</div>
         <h2 id="case-title">What changed on the job?</h2>
-        <p>Check four records, make a decision, then change one detail. See when a different answer makes sense.</p>
+        <p>Pick a job and read four short notes. Decide what to tell the customer. Then see if one new detail changes your mind.</p>
         <div class="caseGrid">
           <a href="case.html?job=paint">
             <img src="paint.svg" width="260" height="154" alt="">
@@ -230,8 +231,8 @@
         <div class="intro">
           <div class="kicker"><i></i>Workshop warm-up</div>
           <h2 id="demo-title">It’s 8 AM at<br>Corner Bakery.</h2>
-          <p>Keep orders in your sales system. Use these 20 made-up tickets to practice checking a Dot’s work. Which of the three drafts would you trust?</p>
-          <div class="demoTools"><button id="tickets">See all 20 tickets <span aria-hidden="true">↗</span></button><button id="dot">Try this with a Dot <span aria-hidden="true">↗</span></button></div>
+          <p>The baker is waiting. You have 20 tickets and three questions about the count, the pickup time and a discount. Read each suggestion and decide what to tell the kitchen.</p>
+          <div class="demoTools"><button id="tickets">See all 20 tickets <span aria-hidden="true">↗</span></button><button id="dot">Try it in ChatGPT <span aria-hidden="true">↗</span></button></div>
           <small>Fictional orders · Scripted practice · No live AI</small>
         </div>
         <div class="paper" id="practice" aria-label="Ticket review">
@@ -255,6 +256,7 @@
   <dialog aria-labelledby="detailTitle" id="detail">
     <div class="dialogBar"><strong id="toolName"></strong><button aria-label="Close" id="close" autofocus>×</button></div>
     <div id="detailContent"></div>
+    <div id="guideActions"></div>
   </dialog>
 </body>
 </html>

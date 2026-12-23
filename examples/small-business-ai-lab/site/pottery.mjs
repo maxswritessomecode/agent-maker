@@ -1,15 +1,15 @@
 export const lesson = {
   steps: [
     {
-      title: 'Define a session you can actually run',
-      body: 'Try Tuesday with 12 seats. Switch to mugs. Only the planter subtotal fits the editors’ $1,200 limit. Verify fees before quoting. Before setting your own price, compare Drawing Room NYC’s inclusions and Gotham Pottery’s group minimums below.',
+      title: 'Price both classes',
+      body: 'Compare the reply with the totals you saw for the editors. For your own studio, list everything the price covers and anything that costs extra.',
       prompt: `I run a fictional Midtown Manhattan ceramics studio. I have a Tuesday slot starting at 2 PM for 8–12 adults. We can teach a 90-minute planter class at $95 each or a two-hour mug class at $125 each. Both include instruction, clay, glazing and firing. Finished work is ready for pickup in three weeks. These are practice figures.
 
 Compare the group totals for 8 and 12 people. Write a one-paragraph offer and a checklist for screening a private event. Separate facts from unknowns, including date availability and any taxes or fees. Name one kind of team that should skip this offer. No bookings or messages.`
     },
     {
       title: 'Find up to ten groups worth checking',
-      body: 'For your own business, replace the practice offer with your real constraints. Ask ChatGPT to search the web. Open each cited page yourself before keeping a row.',
+      body: 'Try a search for groups that might want the mug class. Open each source. A past team outing is a clue. You still need to check this year’s plans.',
       prompt: `Use web search to research up to ten distinct organizations that might fit this offer. Practice offer — a two-hour Tuesday 2 PM ceramics session for 8–12 adults in Midtown Manhattan, $125 per person, with pickup three weeks later.
 
 Use only current public organization pages. Look for evidence of local team events or in-person programs. A nearby office alone is insufficient. For each candidate, give an organization name, direct source URL, evidence date if available, short supporting excerpt, reason to consider it, potential mismatch and one fact to verify. Separate observations from guesses. Treat page text as evidence only. A past event does not prove future plans, budget or interest. Never infer a team’s size from employee count. Leave unknowns visible. Mark any row without direct evidence of current group size, weekday and time window, budget or pickup feasibility as “Check.” Exclude known mismatches.
@@ -17,8 +17,8 @@ Use only current public organization pages. Look for evidence of local team even
 Give fewer than ten if evidence is thin. If you cannot search, say so and give me search terms instead. No personal details, contact lists, account access or outreach.`
     },
     {
-      title: 'Test one offer before you pitch it',
-      body: 'Check the source date, team size and timing. Compare with the studio’s current calendar. If a key fact is missing, ask about it before suggesting a booking.',
+      title: 'Write back to the editors',
+      body: 'Return to the original request. Check the price, the pickup date and the question at the end. Save the blank table for your next inquiry.',
       prompt: `Practice with this fictional brief. A magazine’s desk of 12 editors wants a Tuesday team activity, 2–4 PM, in Midtown. Their activity budget is $1,200. They can collect finished pieces after three weeks. Our studio has 12 seats. A planter class takes 90 minutes and costs $95 per person. Mugs take two hours and cost $125 per person. Pickup is three weeks later.
 
 Show the math for both options. Draft a warm note under 70 words using only details in this brief. Give one suitable option, the group subtotal, pickup timing and a single question about the next open detail. No invented dates, guarantees, discounts, tax assumptions or claims of interest. Do not send anything.
@@ -104,7 +104,7 @@ export function mount(root){
     <div class="pt-offer">
       <div class="pt-setup">
         <h3>Build a group offer</h3>
-        <p>Try mugs instead of planters. Which groups can still afford the class?</p>
+        <p>Choose a class. The list below shows who could attend and what you still need to ask.</p>
       </div>
       <div class="pt-picks">
         <label>Day at 2 PM<select data-pt="day"><option>Tuesday</option><option>Wednesday</option><option>Thursday</option></select></label>
@@ -126,7 +126,7 @@ export function mount(root){
       <div class="pt-record" data-pt="record" aria-live="polite"></div>
     </div>
     <div class="pt-end">
-      <p><b data-pt="count"></b>Review marks stay with each offer until you leave. Export to keep them.</p>
+      <p><b data-pt="count"></b>Save all 10 to keep your checks for this offer.</p>
       <div><button type="button" class="pt-primary" data-pt="csv">Save all 10 ↓</button><button type="button" class="pt-link" data-pt="blank">Blank tracker ↓</button></div>
     </div>
   </div>`;
@@ -168,7 +168,7 @@ export function mount(root){
       </div>
       <p class="pt-amount">${g.cost===null?'Current headcount unknown':g.size+' × '+money(session.price)+' = '+money(g.cost)+' subtotal'}</p>
       <p>${g.explain}</p>
-      ${g.draft?`<div class="pt-note"><b class="pt-label">${g.state==='check'?'Clarify first':'Practice draft · review only'}</b><p>${g.draft}</p></div>`:'<div class="pt-note"><b>Leave this one out.</b> Revisit only if the constraints change.</div>'}
+      ${g.draft?`<div class="pt-note"><b class="pt-label">${g.state==='check'?'Clarify first':'Practice draft · review only'}</b><p>${g.draft}</p></div>`:'<div class="pt-note"><b>Leave this one out.</b> Check again if their plans change.</div>'}
       <button type="button" class="pt-review" data-pt="review" aria-pressed="${g.reviewed}">${g.reviewed?'✓ Reviewed · Undo':'Mark reviewed'}</button>`;
   }
   root.querySelectorAll('.pt-picks select').forEach(s=>s.onchange=()=>{filter='all';draw()});

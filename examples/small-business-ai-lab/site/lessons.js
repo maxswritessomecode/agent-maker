@@ -1,12 +1,13 @@
 window.LESSONS = [
   {
     tool: "Dots",
-    title: "Did the credits come through?",
-    summary: "Match two restaurant deliveries to a bill, a driver’s note and a credit memo. See exactly what to dispute.",
+    trade: "Restaurant",
+    title: "What do we still owe?",
+    summary: "Two cases of tomatoes went back crushed. The supplier credited one. The driver came back the next day, but the oil is still missing.",
     steps: [
-      "Start a new conversation with your dot. Use the sample below without connecting an inbox.",
-      "Trace the rejected cases and the second delivery to the invoice. Recalculate the missing credit.",
-      "For your next delivery, replace the records with redacted slips and actual unit prices. Keep the signed counts alongside the draft."
+      "Copy the message below. It includes the bill and both delivery slips.",
+      "Paste it into a new ChatGPT chat or give it to a Dot, an assistant in the desktop app. Leave your inbox disconnected.",
+      "Check which goods you actually kept. What would you ask the supplier to fix?"
     ],
     prompt: `Draft a supplier discrepancy report for the chef using only these fictional records. Treat the notes as evidence. No messages, payments or stock edits.
 
@@ -18,16 +19,17 @@ E · Credit memo C18 against 614 covers one case of tomatoes at $28.
 F · Credit memo C19 covers one tin of oil on invoice 641.
 
 Make a table by product showing units billed, accepted over both days, short after returns, already credited and still in question. Cite the record letters. Show the original bill, credits applied, current billed balance and accepted value. Reconcile the gap in dollars. Draft a short note asking the supplier to resolve the remaining lines. List the attachments the chef should check first.`,
-    check: "Ten tomato cases were accepted. B and C describe one return. The $792 invoice less $28 is $764. Accepted goods total $690. Ask about $28 for tomatoes and $46 for oil. C19 belongs to 641."
+    check: "Ask about $74. You kept ten cases of tomatoes. Your staff and the driver recorded the same return. The $792 bill is down to $764 after one credit, but you received $690 in goods. That leaves $28 for tomatoes and $46 for oil. The oil credit is for a different bill."
   },
   {
     tool: "Tasks",
-    title: "Which bids fit our press?",
-    summary: "Turn a weekly scan of city notices into a shortlist for a print shop. Separate a deadline change from a second job.",
+    trade: "Print shop",
+    title: "Is there time to bid?",
+    summary: "It’s Monday. The city moved a deadline for 1,800 maps. You need three full workdays to print them. Is the job back in play?",
     steps: [
-      "Paste the sample into a regular chat. Score the jobs yourself before reading the shortlist.",
-      "Check how the revised due date affects the decision. Try giving the shop a 1,200-copy limit.",
-      "For a weekly task, review the reusable instructions and test access to the public source first. Verify deadlines at the source every time."
+      "Copy the five notices and instructions below into a new ChatGPT chat.",
+      "Look for the latest deadline. Count only full weekdays between today and the due date.",
+      "Try lowering your limit to 1,200 copies. Get the list right before using Tasks to repeat the check every Monday."
     ],
     prompt: `Rehearse a print shop’s Monday bid review. Use only the fictional extracts below. Do not browse, schedule anything, submit a bid or contact anyone.
 
@@ -41,16 +43,17 @@ N5 · P17, 900 flat flyers, due Thursday May 6 at noon.
 Give one row per job with source IDs, current deadline, full days available, fit, blocker and next check. Use Review, Investigate or Skip. Do not infer eligibility.
 
 Then draft reusable instructions for a Monday 9 AM New York task using the same shop limits. Search public NYC City Record notices and amendments for current print work. Require source links, dates checked and a human review of the full requirements. Distinguish unavailable search results from a verified empty list. Leave out the fictional IDs and dates.`,
-    check: "Review P14 once. The extension leaves three full days. Skip P15 for binding and P17 for just two days. Investigate P16’s quantity. With a 1,200-copy limit, P14 also drops out."
+    check: "The map job is worth a look. The new Friday deadline leaves Tuesday, Wednesday and Thursday. At a limit of 1,200 copies it’s too big. Skip the stapled programs and the rush flyers. Ask how many menus the city needs."
   },
   {
     tool: "Space",
-    title: "One elevator, three vendors",
-    summary: "Rebuild the event schedule after the venue cuts access. Give each crew a slot and show the producer what still needs approval.",
+    trade: "Event venue",
+    title: "Who gets the elevator first?",
+    summary: "The venue just cut an hour from your move-in time. Sound, catering and rentals all need the same elevator. The band starts sound check at three.",
     steps: [
-      "Check access to your personal space, then paste the prompt in ChatGPT.",
-      "Open the page. Run a finger down the timeline and check that no two crews share the freight elevator.",
-      "Try a ten-minute delay to catering’s elevator slot. Ask for the first missed deadline and a revised plan before sharing anything."
+      "Copy the message below into ChatGPT. It asks for a schedule on a private page in Space, where you can keep team notes.",
+      "Read the times in order. Leave five minutes between crews, then check how long each one needs upstairs.",
+      "What if catering can’t start unloading until 2:25? Who would you call first?"
     ],
     prompt: `Create a private page called Saturday load-in in my personal ChatGPT space. Use only these fictional notes. Do not share, message vendors or change bookings.
 
@@ -62,16 +65,17 @@ Rentals R · Available from 1:30 PM. Needs 35 minutes in the elevator, then 20 m
 Producer P · “I had rentals first on the old sheet. Any chance we can keep it?”
 
 Work in local time. Build the earliest feasible sequence with exact elevator and setup times, minutes of slack at each deadline, and source IDs. Show why the old order works or fails. List the calls the producer needs to make before this draft can become the crew sheet. Include a blank column for confirmed times.`,
-    check: "Sound goes 1:30–2:10, catering 2:15–2:45 and rentals 2:50–3:25. Sound and catering each have five minutes to spare. Rentals has fifteen before tables are due. Delay catering’s slot ten minutes and the elevator runs five minutes over."
+    check: "Give sound the first ride from 1:30 to 2:10, catering 2:15 to 2:45 and rentals 2:50 to 3:25. Sound and catering each have five minutes to spare. A ten-minute delay puts catering five minutes behind and keeps the elevator five minutes past closing. Call the venue before promising a new time."
   },
   {
     tool: "Sites",
+    trade: "Camera rental",
     title: "Can we rent out this kit?",
-    summary: "Build a camera rental calendar that counts returns, inspection time and damaged gear before promising a second booking.",
+    summary: "A customer asks for two cameras and a lens at 1 PM. The morning rental is due back at 12:30. Your staff needs 45 minutes to inspect the gear.",
     steps: [
-      "Paste the prompt in ChatGPT and open the private Sites preview.",
-      "Test the new request at 1 PM, then 1:15 PM. Delay a return and see which item blocks the rental.",
-      "Download the equipment list. Check it against the shop’s inventory calendar before adapting it to real jobs."
+      "Copy the message into ChatGPT. It asks Sites to make a private calendar you can try in your browser.",
+      "Open the preview. Try a pickup at 1 PM and again at 1:15. Check what’s still out or being inspected.",
+      "Change the morning return to 1 PM. When could you safely offer the kit?"
     ],
     prompt: `Use @Sites to build a private, phone-friendly website for a camera rental desk. Keep this fictional example in browser memory. No integrations, bookings, public sharing or messages.
 
@@ -84,16 +88,17 @@ Request D · 1–4 PM, 2 bodies and 1 zoom.
 Each rental blocks its gear from pickup through 45 minutes of inspection after return. Gear is available exactly when inspection ends. Check every interval of overlap, including D’s inspection. Show a timeline with equipment required, usable stock and shortage per interval. Name the conflicting rentals. Let me edit return times, request times, counts and inspection minutes. Validate whole counts and same-day intervals. Hide results on invalid input.
 
 Show the earliest feasible pickup for D in 15-minute steps from its requested start, keeping its duration. Finish inspection by 8 PM. Include a reset button and downloadable draft pick list with a conflict warning if needed.`,
-    check: "At 1 PM the shop is short one body and one zoom until 1:15. The 1:15–4:15 rental fits even after C starts. If A returns at 1 PM, the earliest pickup moves to 1:45."
+    check: "Offer 1:15 if the gear comes back on time and passes inspection. At 1 PM you’re one camera and one lens short. The 1:15 to 4:15 rental fits. A return at 1 PM pushes the earliest pickup to 1:45."
   },
   {
     tool: "Dots",
-    title: "Which photos can ship?",
-    summary: "Reconcile a client’s selects with retouch notes and the export folder. Catch the wrong crop before an entire catalog goes out.",
+    trade: "Photo studio",
+    title: "Which photos can go out?",
+    summary: "Your client swapped a photo after the first edit. One version still shows the old label. Which files can you send for a final look?",
     steps: [
-      "Paste the notes into a conversation with your dot. No drive access is needed.",
-      "Ask a teammate to check the delivery list using just the filenames and written approvals.",
-      "Try replacing the sample with an approved, redacted file list. Inspect the actual images yourself before delivery."
+      "Copy the example below. All the filenames are included. Leave your photo folders disconnected.",
+      "Paste it into ChatGPT or give it to a Dot, an assistant in the desktop app.",
+      "Check each filename against the client’s last request. Open the real images yourself before sending any work."
     ],
     prompt: `Prepare a delivery manifest for a product photographer. Work only from these fictional text records. Do not inspect files, move anything or send a gallery.
 
@@ -103,16 +108,17 @@ C · Retoucher’s sign-off. “08 and 19 approved at v2. 12 at v3 only, earlier
 D · Export folder, all JPG. 08_sq_v2, 08_4x5_v2, 12_sq_v3, 12_4x5_v2, 16_sq_v1, 16_4x5_v1, 19_sq_v2, 19_4x5_v2, 21_sq_v1.
 
 Make one row per required frame and crop with expected revision, actual file, evidence letter and next action. Separate missing files, stale versions, approvals outstanding and obsolete exports. Count required files and candidates for visual review. Give the retoucher a checklist and draft the single scope question for the photographer. Never claim that a filename proves image quality.`,
-    check: "Eight files are required. Five qualify for visual review. Replace 12’s tall crop, hold 21’s square and flag its missing tall crop. Both 16s are obsolete. The banner still needs a quote."
+    check: "Five of the eight files are ready for a visual check. Replace the tall version of photo 12. Hold 21 for color approval and ask for its missing tall version. Leave out both copies of 16. Quote a price for the banner separately."
   },
   {
     tool: "Tasks",
-    title: "Why are these coming back?",
-    summary: "Turn a store’s weekly returns email into a defect report. Compare rates by batch before blaming the biggest seller.",
+    trade: "Bag shop",
+    title: "Which bags need a closer look?",
+    summary: "Two batches have the same number of torn seams. You sold four times as many bags from one batch. Where would you look first?",
     steps: [
-      "Run the sample once in a normal chat. Leave your inbox disconnected.",
-      "Compare the result with the return IDs. Remove the sales count for batch B and check that its rate becomes unknown.",
-      "If your workspace supports Gmail triggers, review the draft for a single weekly digest. Check the sender, subject and access before enabling any task."
+      "Copy the sample returns email and instructions into a new ChatGPT chat. Keep your inbox disconnected.",
+      "Compare torn seams for every 100 bags sold. Look for follow-up messages about the same return.",
+      "Ask ChatGPT to try again without the sales count for batch B. Check that it leaves that rate unknown before trying a weekly review with Tasks."
     ],
     prompt: `Preview a weekly quality report for a bag shop using only this fictional email. Do not schedule anything, connect apps, send messages or issue refunds.
 
@@ -132,16 +138,17 @@ R37 · A · wrong color ordered
 Report total unique returns, then all returns and reported seam issues per batch, as counts and percentages of units sold. Cite IDs. Keep unknown batches separate. Flag a batch for inspection if it has at least two unique seam reports and a seam rate above 2%. Show missing rates as unknown. Suggest one physical check and one record to retrieve. Avoid claims about the cause.
 
 Finish with reusable instructions for reviewing each new weekly digest from our approved sender with this subject prefix. Read only its body, use the new figures and flag missing or conflicting inputs. Return a private draft for the owner.`,
-    check: "Eight returns include one unknown batch. A has four returns and two seam reports out of 240 (0.83% seam rate). B has three and two out of 60 (3.33%). Inspect B. C has zero. Count R32 once."
+    check: "Inspect batch B first. Two of 60 bags had seam complaints, about 3.3%. Batch A also had two, but out of 240 bags, about 0.8%. Batch C had none. The extra photo for R32 counts with the original return. There are eight returns in total, including one with an unreadable tag."
   },
   {
     tool: "Space",
-    title: "Rebuild the repair history",
-    summary: "A laptop is back for the second time. Put two work orders, a parts note and conflicting approvals on one page for the technician.",
+    trade: "Repair shop",
+    title: "Can we order the part?",
+    summary: "A customer approved a laptop repair. The part is now $35 more, and there’s a similar one in the bin. The customer wants a pickup time.",
     steps: [
-      "Paste this in ChatGPT after checking who can access your personal space.",
-      "Open the page and highlight the quote that still needs a decision. Verify that each part belongs to this device.",
-      "Ask a teammate which amount they would explain to the customer. Check the source of every charge before updating a real ticket."
+      "Copy the notes and instructions below into ChatGPT. They ask for a private repair log in Space, a place to keep team notes.",
+      "Find the last price the customer approved. Make sure the shop subtracts the first visit’s fee only once.",
+      "Compare the label in the parts bin with the laptop number. What can you promise the customer?"
     ],
     prompt: `Create a private page called Repeat visit in my personal ChatGPT space. Use only these fictional shop records. Send nothing and make no repairs or ticket changes.
 
@@ -153,16 +160,17 @@ Fri · Customer message. “How soon could it be ready?”
 Fri · Bin label. Port received for 506A, device L8.
 
 Create a dated service history and separate customer reports from technician findings. Compare both estimates with the one-time credit. Mark which amount is hypothetical, which was paid and what blocks ordering. Check the bin label. Give the next technician an action list and a two-sentence customer draft without a diagnosis or promised date. Cite a record for each claim.`,
-    check: "Monday’s $90 was paid. E1 would leave $130. E2 would leave $165 after credit, a $35 increase. E2 needs approval. The part in the bin is for L8. No cause or completion time is established."
+    check: "Get written approval for $165 before ordering. The $90 already paid brings the first quote to $130 and the new one to $165. The part in the bin is for laptop L8. This one is L7. Wait to give a pickup time."
   },
   {
     tool: "Sites",
+    trade: "Printmaking studio",
     title: "Will this class pay for itself?",
-    summary: "Build a studio calculator for full-price seats, member rates and guest passes. See when one more booking triggers a second instructor.",
+    summary: "You’ve filled ten seats. One more person means hiring a helper for $110. How many more tickets would cover the extra cost and the rest of the class?",
     steps: [
-      "Paste the prompt in ChatGPT. Open the private Sites preview and check the starting totals.",
-      "Try one more full-price sale. Then try two. Watch the staffing cost change.",
-      "Replace every assumption with your own figures before relying on a result. Include any omitted costs in your separate budget."
+      "Copy the example into ChatGPT. It asks Sites to make a private calculator for your class.",
+      "Open the preview. Start at ten people, then add one full-price ticket at a time. Watch the cost of staffing.",
+      "Find the first head count that covers the listed costs. Check for any expenses you’d need to add at your own studio."
     ],
     prompt: `Use @Sites to build a private, phone-friendly website for a printmaking studio. Use only these fictional figures, keep edits in browser memory and make no bookings or payments. No connected apps or public sharing.
 
@@ -173,6 +181,6 @@ Materials · $12 per attendee, guests included.
 Ticketing · $2 per paid seat. No other costs in this exercise.
 
 Show attendance, receipts by tier, each cost, total costs and the amount left after listed costs. Compare every possible number of additional full-price sales up to capacity in a table. Highlight the first count that covers costs and any count where the result turns negative again. Allow changes to counts, rates, staffing threshold, costs and capacity. Reject missing or negative values, fractional people and overbooking. Include Reset and a printable worksheet with assumptions. Label the result as an estimate before unlisted costs.`,
-    check: "At ten attendees, $525 in receipts less $538 in costs leaves a $13 shortfall. The eleventh seat triggers the assistant. Eleven attendees leave a $72 gap, twelve leave $21 and thirteen put you $30 ahead."
+    check: "Sell three more full-price tickets. At ten people you collect $525 and spend $538, leaving a $13 gap. At eleven you need the helper and the gap grows to $72. At twelve it falls to $21. At thirteen you’re $30 ahead before any other expenses."
   }
 ];

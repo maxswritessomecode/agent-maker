@@ -4,7 +4,7 @@ const pages={
   groom:()=>import('./groom.mjs')
 };
 const session = document.body.dataset.session;
-const play=document.getElementById('play');
+const play=document.getElementById('workbench');
 const $=selector=>document.querySelector(selector);
 
 for (const step of document.querySelectorAll('.studentStep')){
@@ -26,7 +26,9 @@ for(const button of answers){
     for(const choice of answers)choice.setAttribute('aria-pressed',String(choice===button));
     const right=button.dataset.answer==='true';
     $('#fresh .answer').textContent=right?'That’s right.':'Take another look at the rule.';
-    $('#fresh .feedback').hidden=false;
+    const feedback=$('#fresh .feedback');
+    feedback.hidden=false;
+    if(feedback.getBoundingClientRect().bottom>innerHeight)feedback.scrollIntoView({block:'nearest'});
   };
 }
 let expanded=[];

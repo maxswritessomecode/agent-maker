@@ -1,0 +1,140 @@
+// Visual regression checks for the two public examples. See README for a local run.
+import assert from 'node:assert/strict';
+import {mkdirSync, writeFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {resolve} from 'node:path';
+
+const {chromium}=createRequire(import.meta.url)('playwright-core');
+const [lab,reply,out]=process.argv.slice(2);
+assert.ok(lab?.endsWith('/')&&reply?.endsWith('/')&&out,'Pass both base URLs ending in / and a fresh output directory');
+mkdirSync(out); // Never overwrite a prior comparison.
+const browser=await chromium.launch({channel:'chrome'});
+const shots=[],errors=[];
+const sizes=[[320,568],[390,844],[820,620],[1280,900]];
+const topOf=el=>el.getBoundingClientRect().top+scrollY;
+
+async function review(width,height){
+  const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+  p.setDefaultTimeout(6000);
+  p.on('pageerror',e=>errors.push(e.message));
+  const $=s=>p.locator(s);
+  const click=s=>$(s).click();
+  const shown=async s=>assert.ok(await $(s).evaluate(el=>{
+    const box=el.getBoundingClientRect();
+    return box.height>0 && box.top>=0 && box.bottom<=innerHeight+1 &&
+      el.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2));
+  }),width+' hidden or covered '+s);
+  async function capture(label,anchor){
+    if(anchor)await $(anchor).evaluate(e=>e.scrollIntoView({block:'start'}));
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+' overflow '+label);
+    if(width===390||width===1280){
+      const file=label+'-'+width+'.png';
+      await p.mouse.move(1,1);
+      await p.screenshot({path:resolve(out,file)});
+      shots.push(file);
+    }
+  }
+  await p.goto(lab);
+  await $('.card').first().waitFor();
+  await capture('welcome');
+  await click('.hero .cta');
+  for(const id of ['orders','oven','offer'])await capture(id,'#'+id+' .chapterMark');
+  for(const plan of ['original','earlier','later']){
+    await click('[data-plan="'+plan+'"]');
+    await capture('reply-'+plan,'.storyOptions');
+    await click('#openPlan');
+    await $('.b-summary').filter({hasText:plan==='original'?'misses by 2 trays':'Both deadlines fit'}).waitFor();
+    assert.equal(await $('[aria-label="First load"]').inputValue(),plan==='earlier'?'04:40':'05:00');
+    assert.equal(await $('.b-options [aria-pressed=true]').getAttribute('data-wave'),plan==='later'?'1':'0');
+    await capture('worksheet-'+plan);
+    await p.goto(lab);
+  }
+  await click('nav a[href="#guides"]');
+  const y=await $('.filters').evaluate(topOf);
+  for(const filter of ['Tasks','Space','Sites','Dots','All']){
+    await click('[data-tool="'+filter+'"]');
+    assert.equal(await $('.card').count(),filter==='All'?8:2);
+    assert.ok(Math.abs(await $('.filters').evaluate(topOf)-y)<1,'Filter moved');
+  }
+  await capture('guides','#guides');
+  for(const [i,button] of [$('#tryMail'),...await $('.card').all()].entries()){
+    await button.click();
+    await $('#detail[open]').waitFor();
+    await shown('#copy');
+    await shown('#checkAnswer');
+    assert.equal(await $('#answerKey').isVisible(),false);
+    assert.equal(await $('#detailContent').evaluate(e=>e.scrollHeight>0&&e.scrollWidth<=e.clientWidth),true);
+    await capture('guide-'+i);
+    await click('.message summary');
+    await click('#checkAnswer');
+    await shown('#checkAnswer');
+    await shown('#copy');
+    await $('#answerKey').waitFor();
+    await capture('key-'+i);
+    await p.keyboard.press('Escape');
+    await $('#detail').waitFor({state:'hidden'});
+    if(i)await p.waitForURL('**/#guides');
+  }
+  for(const id of ['paint','cake','shirts']){
+    await p.goto(lab+'case.html?job='+id);
+    await $('#toggle').waitFor();
+    for(const key of ['Tab','Enter','Tab','Enter'])await p.keyboard.press(key);
+    await shown('#result h3');
+    assert.ok(await $('#result h3').evaluate(e=>e===document.activeElement));
+    await capture(id+'-decision');
+    await p.keyboard.press('Tab');
+    await p.keyboard.press('Enter');
+    await shown('#toggle');
+    await shown('.altered');
+    await capture(id+'-change');
+  }
+  for(const name of ['change','flowers','coffee','pottery','groom']){
+    await p.goto(lab+name+'.html');
+    await $('#play button').first().waitFor({state:'attached'});
+    await capture(name);
+    if(name==='change')await $('[data-ch=approval]').selectOption('labor');
+    if(name==='flowers')await click('[data-fl=swap]');
+    if(name==='coffee')await click('[data-action=es]');
+    if(name==='pottery')await $('[data-pt=class]').selectOption('mugs');
+    if(name==='groom'){
+      await click('[data-view=sheet]');
+      const region=$('.gr-sheet [role=region]');
+      assert.ok(await region.evaluate(e=>e.scrollWidth<=e.clientWidth),'Clipped appointment notes at '+width);
+      await capture('groom-sheet','.gr-sheet');
+      await click('[data-view=board]');
+      await click('.gr-reply button');
+      await click('[data-index="2"]');
+      assert.equal(await $('.gr-finish').inputValue(),'Red bow');
+    }
+    await capture(name+'-changed');
+    if(await $('#fresh').count()){
+      await $('#fresh button').first().click();
+      await shown('#fresh .feedback');
+      await capture(name+'-answer');
+    }
+  }
+  await p.goto(reply);
+  const row=await $('.cases').evaluate(topOf);
+  for(const i of [1,2,0]){
+    await click('[data-case="'+i+'"]');
+    await click('#reveal');
+    assert.ok(Math.abs(await $('.cases').evaluate(topOf)-row)<1,'Shop tabs moved at '+width);
+    await capture('customer-'+i,'.cases');
+  }
+  await p.close();
+  console.log('Passed',width,height);
+}
+
+try{
+  for(const size of sizes)await review(...size);
+  assert.deepEqual(errors,[]);
+  const rows=shots.filter(f=>f.endsWith('-390.png')).map(phone=>{
+    const desktop=phone.replace('-390.png','-1280.png');
+    return '<section><h2>'+phone.slice(0,-8)+'</h2>'+[phone,desktop].map(f=>
+      '<a href="'+f+'"><img loading="lazy" alt="'+f+'" src="'+f+'"></a>').join('')+'</section>';
+  });
+  writeFileSync(resolve(out,'index.html'),'<!doctype html><meta name="viewport" content="width=device-width"><title>Workshop review</title>'+
+    '<style>body{margin:3%;background:#edeee9;font:16px system-ui;color:#18342b}section{display:grid;grid-template-columns:25% 73%;gap:1em;margin-bottom:2em}h2{grid-column:1/-1}img{width:100%}@media(max-width:660px){section{display:block}}</style>'+
+    '<h1>Workshop review</h1><p>Open a picture for full size. Check the wording, controls and visible result of each decision.</p>'+rows.join(''));
+  console.log(shots.length+' screenshots ready to inspect in '+out+'/index.html');
+}finally{await browser.close()}

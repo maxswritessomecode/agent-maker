@@ -87,3 +87,17 @@
   .groom .gr-head,.groom .gr-bottom,.groom .gr-jobs,.groom .gr-ticket {padding:12px}
   .groom .gr-tabs button {padding:9px 10px; font-size:13px}
 }
+
+/* Keep each dog's ID and desk notes together on narrow screens. */
+.groom .gr-sheet td span{display:none}
+@container handoff (max-width:760px){
+  .groom .gr-sheet{padding:16px}
+  .groom .gr-sheet thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .groom .gr-sheet :is(table,tbody){display:block;white-space:normal}
+  .groom .gr-sheet tr[role=row]:has(td){display:grid;grid-template-columns:repeat(3,1fr);padding:12px;background:white;border:1px solid var(--gr-line);gap:9px;border-radius:10px}
+  .groom .gr-sheet tr+tr{margin-top:12px}
+  .groom .gr-sheet td{display:block;padding:0;border:none;font-size:15px;font-weight:600}
+  .groom .gr-sheet td span{display:block;color:#45534b;font-size:12px;font-weight:500}
+  .groom .gr-sheet td:nth-child(n+4){display:grid;grid-column:1/-1;grid-template-columns:80px auto;align-items:baseline;font-weight:400}
+  .groom .gr-sheet td:nth-child(5){font-weight:600}
+}

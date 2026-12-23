@@ -52,6 +52,23 @@
 #result blockquote{margin:8px 0 18px;padding:11px 16px;border-left:4px solid var(--gold);background:#fff9e6}
 .practicePage .buttons{margin:20px 0;justify-content:start;gap:23px;flex-wrap:wrap}
 .practicePage .cta{font-size:15px;padding:14px 21px}
+.practicePage #guide{font-size:18px;line-height:1.45;margin-top:12px;color:var(--ink)}
+.practicePage #round{float:right;color:var(--muted);letter-spacing:.03em;text-transform:none;font-size:14px}
+.practicePage #hint{font-size:15px;margin:-8px 0 16px;color:var(--muted)}
+.practicePage .answerNote{display:block;font-size:13px;font-weight:700}
+.practicePage .factTitle{display:block;font-size:15px;margin:18px 0 6px}
+.practicePage #result dl{margin-top:0}
+.practicePage #result{scroll-margin-top:0}
+.practicePage #result .pick{font-size:14px;margin-right:4px;color:var(--muted)}
+.practicePage #records li{scroll-margin-top:10px}
+.practicePage #records .altered{background:#fff5d9;border-radius:9px}
+@media screen and (min-width:1150px) and (min-height:870px){
+  .practicePage .records{position:sticky;top:calc(var(--header-height) + 12px)}
+}
+.practicePage #compare{font-weight:600}
+.practicePage .version button,.practicePage .retry{min-height:44px}
+.practicePage .scene p,.practicePage #guide,.practicePage .call p{text-wrap:pretty}
+@media(max-width:530px){.practicePage .scene .kicker{max-width:70%}}
 .retry{font-weight:600;text-decoration:underline;color:var(--blue)}
 .assist{border-top:1px solid var(--line);margin-top:26px;padding-top:21px}
 .call .assist p,.keep p{font-size:15px;margin:6px 0 15px}

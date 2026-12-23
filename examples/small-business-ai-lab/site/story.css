@@ -78,3 +78,6 @@
 }
 @media(max-width:350px){.receipt{padding:20px 14px}.paperHead{font-size:10px}.storyOptions button{font-size:12px}.mailSlip li{font-size:18px}.chapterMark{font-size:10px}}
 @media print{.chapter{display:block}.receipt{margin:28px auto;break-inside:avoid}.storyOptions:not([hidden]){display:none}}
+#tryMail{align-self:flex-start;min-height:44px;margin-top:10px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+#tryMail span{display:inline-block;margin-left:4px}
+#tryMail:hover{color:var(--navy)}

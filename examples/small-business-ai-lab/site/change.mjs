@@ -24,7 +24,7 @@ ${records.map(([id,kind,note])=>id+' · '+kind+' · '+note).join('\n')}
 Build a change log. For each item give the source IDs, calculation, amount previously billed, amount to include this week, amount awaiting approval and reason. Show which records were replaced or repeated. Reconcile D9 to your corrected subtotal line by line.
 
 For the wall alone, calculate our direct cost separately from the price we requested. Flag any price approval still needed. Write one short question for the owner, leaving internal costs out. Keep all work in this chat. Do not issue invoices or contact anyone.`,
-  check:'Four displays total $1,040 under Q4b. Subtract $520 already billed on I08 and $450 on C5. That leaves $70 this week. T17 and P9 describe one job. Its $932 price still needs approval. The crew and materials cost $596 internally.',
+  check:'The four displays cost $1,040. You billed $520 already, and the owner gets a $450 credit. That leaves $70 to bill this week. The ticket and the photo cover the same wall. The owner has confirmed the work but is still checking the price.',
   use:'Take one completed job and replace the sample records with dated, redacted excerpts you have permission to use. Include the previous invoice and your actual review rules. Compare every line to the job file. If your billing software already reconciles these items, use its log and check only the messages outside it.'
 };
 
@@ -86,11 +86,11 @@ export function mount(root){
   box.className='change';
   root.replaceChildren(box);
   box.innerHTML=`
-    <div class="ch-top"><div><span class="ch-label">Friday billing · Fit-out 07</span><h3>Northline Books</h3></div>
+    <div class="ch-top"><div><span class="ch-label">Friday billing · Shop renovation</span><h3>Northline Books</h3></div>
       <button type="button" data-ch="reset">Reset example ↺</button></div>
     <div class="ch-totals" role="status" aria-atomic="true">
       <div><span>Office draft</span><strong>$2,904</strong></div>
-      <div><span>Revised changes</span><strong data-ch="total"></strong></div>
+      <div><span>Bill this week</span><strong data-ch="total"></strong></div>
       <div><span>Awaiting approval</span><strong data-ch="pending"></strong></div>
     </div>
     <div class="ch-pad">
@@ -101,9 +101,9 @@ export function mount(root){
       <div class="ch-grid">
         <div class="ch-entry">
           <span class="ch-label">T17 · Checkout wall</span>
-          <h4>The site lead signed. Did the owner agree to the price?</h4>
-          <p>“I agree your crew moved the wall. I’m still checking the price.”</p>
-          <label class="ch-select">Try a later response
+          <h4>The site lead signed for the hours. What about the price?</h4>
+          <p data-ch="reply"></p>
+          <label class="ch-select">What if the owner signs?
             <select data-ch="approval">
               <option value="pending">E6 · No price agreed</option>
               <option value="labor">C6 · Labor signed</option>
@@ -120,7 +120,7 @@ export function mount(root){
         <div class="ch-bill">
           <div class="ch-split"><h4>This week’s changes</h4><span class="ch-label">USD</span></div>
           <div data-ch="lines"></div>
-          <details class="ch-math"><summary>Trace the difference</summary><p data-ch="bridge"></p></details>
+          <details class="ch-math"><summary>How did the total change?</summary><p data-ch="bridge"></p></details>
         </div>
       </div>
       <div class="ch-next"><b class="ch-label" data-ch="label"></b><p data-ch="action"></p></div>
@@ -139,7 +139,7 @@ export function mount(root){
     const invalid=!el('hours').validity.valid||!el('materials').validity.valid;
     el('save').disabled=el('approval').disabled=invalid;
     if(invalid){
-      for(const k of ['total','pending','lines','bridge'])el(k).textContent='—';
+      for(const k of ['total','pending','lines','bridge','reply'])el(k).textContent='—';
       el('cost').textContent='Check the entry in red. Use 1–99 whole hours and $0–$99,999 in whole dollars.';
       el('label').textContent='Check the ticket';
       document.querySelector('#report').textContent=el('cost').textContent;
@@ -150,6 +150,9 @@ export function mount(root){
     document.querySelector('#report').textContent=report(s,b);
     el('total').textContent=money(b.total);
     el('pending').textContent=money(b.pending);
+    el('reply').textContent=s.approval==='full'?'The owner signed for both labor and materials. Include the wall just once.':
+      s.approval==='labor'?'Labor is approved. Check for any materials still awaiting approval.':
+      'The owner confirmed the work but hasn’t agreed to the price.';
     el('cost').innerHTML=row('Labor at $90/hr',b.labor)+row('Price requested',b.ask)+
       row('Our direct cost',b.cost)+'<p class="ch-note">Crew at $48/hr plus materials. Keep this cost internal.</p>';
     el('lines').innerHTML=b.lines.map(([item,reason,math,n])=>`

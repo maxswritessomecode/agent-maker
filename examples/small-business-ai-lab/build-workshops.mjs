@@ -10,10 +10,13 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const link='https://ai-with-martin.vercel.app/';
 const courses=[
   {
-    slug:'coffee', sector:'Café', title:'Teach the next shift',
-    intro:'Listen to a café owner’s routine. Turn it into a guide in English and Spanish, then rehearse a difficult pickup with a new hire.',
-    try:'Start with the owner’s note. Switch languages, ask the trainer a question and try all three rounds.',
-    use:'Use the same chat for all three prompts. Review the transcript and ask a bilingual teammate to verify the guide before anyone trains from it.',
+    slug:'coffee', sector:'Café', title:'It’s six. Do we close?',
+    intro:'Your new hire is about to take down the pickup sign. The evening class is still going. You mentioned that exception in a voice note. Did it make it into the Spanish guide?',
+    try:'Read note 3. Switch to Español and find the closing rule under Cierre. Choose Práctica to try a shift.',
+    returnTo:'Back at the café', outcome:'The sign stays up for now.',
+    result:'On a class night, the new hire asks the shift lead when to close. Both guides need that exception. Download them together so a bilingual teammate can check.',
+    repeat:'Make your own shift guide.',
+    use:'Open a chat in ChatGPT. Copy and paste each step into that same chat, one at a time. Read the reply before moving on.',
     goal:'Give a teammate the owner’s note and ask them to teach the rule back in their own words. Listen for the evening class exception.',
     test:'Spot a translation mistake',
     facts:[['Owner','Close the pickup counter at 6 PM unless an evening class is running. In that case, ask the shift lead when to close.'],['Flawed draft','Cierra el mostrador de recogida a las 6 de la tarde.']],
@@ -24,10 +27,13 @@ const courses=[
     deliverable:'Hand a teammate a bilingual checklist. Ask them to role-play an ordinary closing and a closing during a class.'
   },
   {
-    slug:'groom', sector:'Grooming salon', title:'Build a handoff app',
-    intro:'Two dogs named Pip are coming in today. Start with the salon’s spreadsheet and build a small app that keeps their instructions separate.',
-    try:'Open the original sheet. Return to the board, require pickup times and use a sample reply. Export the handoff to see what the next shift gets.',
-    use:'Use a single ChatGPT conversation with Sites available. Aim for a 30-minute first build. Check the preview, keep access private and expect build time to vary.',
+    slug:'groom', sector:'Grooming salon', title:'Which Pip gets the bow?',
+    intro:'Two dogs named Pip are booked this morning. One owner asked for a red bow. The other may want to skip it. Your groomer needs a clear answer before the front desk changes shifts.',
+    try:'Choose “Use reply” for the 9 AM Pip. Then open the 10:15 visit. Did the red bow stay with the right dog?',
+    returnTo:'The two Pips', outcome:'One red bow, for P31.',
+    result:'After the desk replies, the 9 AM note says “No bow today.” The 10:15 note still says “Red bow.” Download the handoff to see exactly what the groomer gets.',
+    repeat:'Build a board for your shop.',
+    use:'Open ChatGPT and paste one step at a time in the same chat. Check each reply. You’ll need Sites for the app. If you don’t have it, try the rules on the board above.',
     goal:'Add a rule that fits your shop. Test on a missing detail, then fix it and check that the right visit comes off hold.',
     test:'Two Pips, one change',
     facts:[['P12 · First appointment','Use the reply confirming no bow. Then change the finish to “Blue bow” without confirming it.'],['P31 · Later appointment','This Pip has a confirmed red bow.']],
@@ -37,10 +43,13 @@ const courses=[
     deliverable:'Show a second person the handoff, then ask them to recover the missing pickup time without changing a different dog.'
   },
   {
-    slug:'pottery',sector:'Ceramics studio',title:'Fill a quiet afternoon',
-    intro:'Could a weekday pottery class bring in new groups? Try an offer against ten fictional inquiries, then learn to research real organizations without guessing who wants to book.',
-    try:'Adjust the day, size or project. Open a group, review the evidence and compare the draft with what you actually know.',
-    use:'Try the sample offer first. Use ChatGPT Search for public research when you are ready. A promising lead still needs an owner’s review. This demo sends nothing.',
+    slug:'pottery',sector:'Ceramics studio',title:'Can 12 editors afford mugs?',
+    intro:'Tuesday at two is wide open at your studio. A magazine wants a team outing for 12 and has $1,200 to spend. Before you quote a price, see what everyone can make.',
+    try:'Keep Tuesday and 12 seats. Choose Mugs under Class. Check the total for Magazine editors.',
+    returnTo:'For the 12 editors', outcome:'Planters leave $60 to spare.',
+    result:'Twelve mugs cost $1,500. Twelve planters cost $1,140. Before quoting, check the date and whether taxes or fees would put the group over $1,200.',
+    repeat:'Find groups that fit.',
+    use:'Start a chat in ChatGPT. Paste one step at a time and check the reply. You’ll price a class, look for groups and draft an answer to the editors. Nothing here sends a message.',
     goal:'Find one credible match and one tempting mismatch. Show the evidence for each and identify what a public page cannot establish.',
     test:'The tenth group',
     facts:[['Your offer','Tuesday at 2 PM. You have space for 12.'],['A group’s website','“Our team of ten gets together every month.” No day is listed.']],
@@ -60,8 +69,8 @@ for (const [index,c] of courses.entries()){
   ].join('\n\n')).join('\n\n');
   const facts=c.facts.map(([label,words])=>label+'\n'+words).join('\n\n');
   const key=c.options[c.correct]+'. '+c.fix+(c.spanish?'\n'+c.spanish:'');
-  const takeaway=['AI WITH MARTIN    /    '+c.sector.toUpperCase(),c.title,link+s+'.html',c.intro,c.try,c.use,
-    'Use fictional data. These samples do not connect to your business. Use approved, redacted examples only when adapting them. Review any draft before acting.',instructions,
+  const takeaway=['AI WITH MARTIN    /    '+c.sector.toUpperCase(),c.title,link+s+'.html',c.intro,c.try,c.outcome,c.result,c.repeat,c.use,
+    'Use fictional data. These samples do not connect to your business. Remove names and private details before trying an example you have permission to use. Review any draft before acting.',instructions,
     'PAIR EXERCISE · '+c.test, facts,c.question,c.options.join('   /   '),'ON YOUR OWN',l.challenge,'CHECK YOUR ANSWERS',key,l.answer,c.deliverable,
     'WHEN TO SKIP IT',l.skip,'FURTHER READING',l.sources.map(({label,url})=>label+'\n'+url).join('\n\n')].join('\n\n')+'\n';
   save(s+'.txt',takeaway);
@@ -100,15 +109,21 @@ for (const [index,c] of courses.entries()){
     <div><div class="kicker">${c.sector} · Workshop 0${index+1}</div><h1>${esc(c.title)}</h1><p>${esc(c.intro)}</p></div>
     <img src="${s}.svg" width="260" height="154" alt="">
   </div>
-  <div class="toolMenu"><a href="#play"><span>01</span> Try it</a><a href="#recipe"><span>02</span> In ChatGPT</a><a href="#challenge"><span>03</span> Test yourself</a><small>Fictional data · No live AI · Refresh to reset</small></div>
-  <div id="play" tabindex="-1"></div>
+  <div class="toolMenu"><a href="#play"><span>01</span> Try it</a><a href="#recipe"><span>02</span> In ChatGPT</a><a href="#challenge"><span>03</span> Test yourself</a><small>Sample only · No live AI · Refresh to reset</small></div>
+  <section id="play" tabindex="-1" aria-label="Try the example">
+    <p class="workshopCue"><b>Your turn</b> ${esc(c.try)}</p>
+    <div id="workbench"></div>
+  </section>
   <noscript>Enable JavaScript for the demo or follow the steps below on paper.</noscript>
-  <div class="demoHint"><p>${esc(c.try)}</p><a href="#recipe">How to do this in ChatGPT ↓</a></div>
+  <div class="workshopResult">
+    <div><div class="kicker">${esc(c.returnTo)}</div><h2>${esc(c.outcome)}</h2></div>
+    <p>${esc(c.result)}</p>
+  </div>
   <section class="worksheet" id="recipe">
-    <div class="lede"><div class="kicker"><i></i>Guided practice</div>
-      <h2 class="subhead">Your turn in ChatGPT.</h2>
+    <div class="lede"><div class="kicker"><i></i>02 · In ChatGPT</div>
+      <h2 class="subhead">${esc(c.repeat)}</h2>
       <p>${esc(c.use)}</p>
-      <p class="privacyNote">Use the fictional examples first. Keep private customer and employee details out of practice chats.</p>
+      <p class="privacyNote">Practice with the sample first. Leave customer and staff details out of the chat.</p>
       <div class="carry"><a href="${s}.txt" download>Download lesson ↓</a><button id="printClass">Print lesson</button></div>
     </div>
     <div class="stepList">${prompts}
@@ -116,8 +131,8 @@ for (const [index,c] of courses.entries()){
   </section>
   <section class="toolsCheck" id="challenge">
     <div class="checkCopy">
-      <div class="kicker">Independent practice</div>
-      <h2 class="subhead">Try a new situation.</h2>
+      <div class="kicker">03 · Test yourself</div>
+      <h2 class="subhead">What if things change?</h2>
       <p class="question">${esc(l.challenge)}</p>
       <details class="answerKey"><summary>Check your answer</summary><p>${esc(l.answer)}</p></details>
     </div>
@@ -131,7 +146,7 @@ for (const [index,c] of courses.entries()){
     </div>
   </section>
   <section class="sourceList">
-    <div><b>Is this worth doing at your shop?</b><p>${esc(l.skip)}</p></div>
+    <div><b>When can you skip this?</b><p>${esc(l.skip)}</p></div>
     <ul>${l.sources.map(({label,url})=>'<li><a href="'+esc(url)+'">'+esc(label)+' ↗</a></li>').join('')}</ul>
   </section>
   <div class="afterClass"><a href="./#workshops">← All workshops</a><a href="${next.slug}.html">Next · ${next.title} →</a></div>

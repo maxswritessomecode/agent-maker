@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbf8ef">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ai-with-martin.vercel.app/_vercel/insights/view; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Teach the next shift · AI with Martin</title>
-<meta name="description" content="Listen to a café owner’s routine. Turn it into a guide in English and Spanish, then rehearse a difficult pickup with a new hire.">
+<title>It’s six. Do we close? · AI with Martin</title>
+<meta name="description" content="Your new hire is about to take down the pickup sign. The evening class is still going. You mentioned that exception in a voice note. Did it make it into the Spanish guide?">
 <meta property="og:image" content="https://ai-with-martin.vercel.app/share.png">
 <link rel="canonical" href="https://ai-with-martin.vercel.app/coffee.html">
 <link rel="icon" href="mark.svg">
@@ -22,24 +22,30 @@
 <div class="toolNav"><a class="takeHome" href="coffee.txt" download>Get the lesson ↓</a><a href="./#workshops">← Workshops</a></div></div></header>
 <main class="wrap">
   <div class="toolIntro">
-    <div><div class="kicker">Café · Workshop 01</div><h1>Teach the next shift</h1><p>Listen to a café owner’s routine. Turn it into a guide in English and Spanish, then rehearse a difficult pickup with a new hire.</p></div>
+    <div><div class="kicker">Café · Workshop 01</div><h1>It’s six. Do we close?</h1><p>Your new hire is about to take down the pickup sign. The evening class is still going. You mentioned that exception in a voice note. Did it make it into the Spanish guide?</p></div>
     <img src="coffee.svg" width="260" height="154" alt="">
   </div>
-  <div class="toolMenu"><a href="#play"><span>01</span> Try it</a><a href="#recipe"><span>02</span> In ChatGPT</a><a href="#challenge"><span>03</span> Test yourself</a><small>Fictional data · No live AI · Refresh to reset</small></div>
-  <div id="play" tabindex="-1"></div>
+  <div class="toolMenu"><a href="#play"><span>01</span> Try it</a><a href="#recipe"><span>02</span> In ChatGPT</a><a href="#challenge"><span>03</span> Test yourself</a><small>Sample only · No live AI · Refresh to reset</small></div>
+  <section id="play" tabindex="-1" aria-label="Try the example">
+    <p class="workshopCue"><b>Your turn</b> Read note 3. Switch to Español and find the closing rule under Cierre. Choose Práctica to try a shift.</p>
+    <div id="workbench"></div>
+  </section>
   <noscript>Enable JavaScript for the demo or follow the steps below on paper.</noscript>
-  <div class="demoHint"><p>Start with the owner’s note. Switch languages, ask the trainer a question and try all three rounds.</p><a href="#recipe">How to do this in ChatGPT ↓</a></div>
+  <div class="workshopResult">
+    <div><div class="kicker">Back at the café</div><h2>The sign stays up for now.</h2></div>
+    <p>On a class night, the new hire asks the shift lead when to close. Both guides need that exception. Download them together so a bilingual teammate can check.</p>
+  </div>
   <section class="worksheet" id="recipe">
-    <div class="lede"><div class="kicker"><i></i>Guided practice</div>
-      <h2 class="subhead">Your turn in ChatGPT.</h2>
-      <p>Use the same chat for all three prompts. Review the transcript and ask a bilingual teammate to verify the guide before anyone trains from it.</p>
-      <p class="privacyNote">Use the fictional examples first. Keep private customer and employee details out of practice chats.</p>
+    <div class="lede"><div class="kicker"><i></i>02 · In ChatGPT</div>
+      <h2 class="subhead">Make your own shift guide.</h2>
+      <p>Open a chat in ChatGPT. Copy and paste each step into that same chat, one at a time. Read the reply before moving on.</p>
+      <p class="privacyNote">Practice with the sample first. Leave customer and staff details out of the chat.</p>
       <div class="carry"><a href="coffee.txt" download>Download lesson ↓</a><button id="printClass">Print lesson</button></div>
     </div>
     <div class="stepList">
       <details class="studentStep" open>
         <summary><span><small>Step 01</small>Turn a voice note into rules</span></summary>
-        <p>Use the fictional note below first. On your own, dictate your routine in ChatGPT or type it. Check the transcript before sending, especially times and exceptions. Leave out customer and staff details.</p>
+        <p>Start with this sample note. When you try your own, say the routine out loud or type it. Check that ChatGPT heard each time and exception correctly.</p>
         <textarea readonly spellcheck="false" aria-label="Prompt 1">Act as my café trainer. Use only this owner note. List each action, when it applies and any exceptions. Cite the note number for every rule. Identify one missing policy and ask a question instead of guessing. Stop for owner review.
 
 1. When you open, read the handoff book and put the blue pickup sign by the window.
@@ -56,14 +62,14 @@
       </details>
       <details class="studentStep">
         <summary><span><small>Step 02</small>Make a two-language shift guide</span></summary>
-        <p>Stay in the same chat. Check each rule with the owner before continuing. Ask a bilingual teammate to read back the exception in English, then compare with the original.</p>
+        <p>Correct the rules first. Then ask a bilingual teammate to read the Spanish closing rule back to you in English. Does it match note 3?</p>
         <textarea readonly spellcheck="false" aria-label="Prompt 2">Use the owner note above and corrections I explicitly approved. Create a short shift guide in English and Spanish. Include opening and closing checkboxes, a pickup rule and when to refer a question to the shift lead. Pair each English instruction with its Spanish equivalent. Include exceptions in both languages and tie each instruction to a note number. Leave unsupported policies as questions. Mark this a draft.</textarea>
         <pre class="printPrompt">Use the owner note above and corrections I explicitly approved. Create a short shift guide in English and Spanish. Include opening and closing checkboxes, a pickup rule and when to refer a question to the shift lead. Pair each English instruction with its Spanish equivalent. Include exceptions in both languages and tie each instruction to a note number. Leave unsupported policies as questions. Mark this a draft.</pre>
         <div class="copyStep"><button class="cta">Copy prompt 2</button><span role="status"></span></div>
       </details>
       <details class="studentStep">
-        <summary><span><small>Step 03</small>Rehearse the handoff</span></summary>
-        <p>After review, paste the prompt in the same chat. Select Start Voice on the web or the Voice icon on mobile to speak, or stay in text. Compare the feedback to the note. Have a trainer observe a solo run.</p>
+        <summary><span><small>Step 03</small>Practice a shift together</span></summary>
+        <p>Take turns playing the new hire. Type your answers or use Voice to speak. Check each correction against the owner’s note. Have a trainer watch the next run.</p>
         <textarea readonly spellcheck="false" aria-label="Prompt 3">Use the owner note as the answer key. Play a customer or coworker. Ask me to choose English or Spanish. Give three short scenarios, one at a time. Test a number mismatch, a closing exception and a request outside the guide. Wait for my answer before giving feedback. Award one point for each correct action, explain corrections with a note number and finish with my score out of three. Never invent a policy. This is rehearsal only.</textarea>
         <pre class="printPrompt">Use the owner note as the answer key. Play a customer or coworker. Ask me to choose English or Spanish. Give three short scenarios, one at a time. Test a number mismatch, a closing exception and a request outside the guide. Wait for my answer before giving feedback. Award one point for each correct action, explain corrections with a note number and finish with my score out of three. Never invent a policy. This is rehearsal only.</pre>
         <div class="copyStep"><button class="cta">Copy prompt 3</button><span role="status"></span></div>
@@ -72,10 +78,10 @@
   </section>
   <section class="toolsCheck" id="challenge">
     <div class="checkCopy">
-      <div class="kicker">Independent practice</div>
-      <h2 class="subhead">Try a new situation.</h2>
+      <div class="kicker">03 · Test yourself</div>
+      <h2 class="subhead">What if things change?</h2>
       <p class="question">The owner moves the regular pickup cutoff to 5 PM. Keep the class exception. Update both guides, then ask a trainee what to do at 5 PM when an evening class is running.</p>
-      <details class="answerKey"><summary>Check your answer</summary><p>Both versions should say 5 PM, including “las 5 de la tarde” in Spanish. The trainee should ask the shift lead when to close. Any automatic extension or fixed replacement time is invented.</p></details>
+      <details class="answerKey"><summary>Check your answer</summary><p>Both versions should say 5 PM, including “las 5 de la tarde” in Spanish. The trainee should ask the shift lead when to close. Any automatic extension or fixed replacement time would be a guess.</p></details>
     </div>
     <div id="fresh">
       <h3>Spot a translation mistake</h3>
@@ -87,10 +93,10 @@
     </div>
   </section>
   <section class="sourceList">
-    <div><b>Is this worth doing at your shop?</b><p>Use the existing handbook if it is current and easy to practice from. For questions the owner has not settled, ask first. Have a trainer observe real work even after a perfect practice score.</p></div>
+    <div><b>When can you skip this?</b><p>Use the existing handbook if it is current and easy to practice from. For questions the owner has not settled, ask first. Have a trainer observe real work even after a perfect practice score.</p></div>
     <ul><li><a href="https://nyc-business.nyc.gov/nycbusiness/business-services/recruitment-and-training/restaurant-onboarding-and-training-playbook/restaurant-onboarding-and-training-playbook--training">NYC restaurant training playbook ↗</a></li><li><a href="https://help.openai.com/en/articles/12168547-voice-dictation-faq">OpenAI · Voice dictation ↗</a></li><li><a href="https://help.openai.com/en/articles/20001274-chatgpt-voice">OpenAI · ChatGPT Voice ↗</a></li></ul>
   </section>
-  <div class="afterClass"><a href="./#workshops">← All workshops</a><a href="groom.html">Next · Build a handoff app →</a></div>
+  <div class="afterClass"><a href="./#workshops">← All workshops</a><a href="groom.html">Next · Which Pip gets the bow? →</a></div>
 </main>
 <footer><div class="wrap"><small>Independent teaching materials by Martin Shin · New York City<br><span class="privacyNote">Vercel counts visits and referring sites. Worksheet entries stay in your browser.</span></small><a href="#top">Back to top ↑</a></div></footer>
 </body>

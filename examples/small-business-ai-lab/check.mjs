@@ -25,9 +25,14 @@ assert.equal(window.LESSONS.length,8);
 for(const name of ['Space','Tasks','Sites','Dots']){
   assert.equal(window.LESSONS.filter(l=>l.tool===name).length,2);
 }
-for(const {title,steps,prompt,check} of window.LESSONS) {
+for(const {trade,title,summary,steps,prompt,check} of window.LESSONS) {
   assert.equal(steps.length,3);
-  assert.ok([title,prompt,check].every(field=>field.length&&text.includes(field)));
+  for(const field of [trade,title,summary,...steps,prompt,check]){
+    assert.ok(field?.trim() && text.includes(field),title+' needs a complete guide and offline copy');
+  }
+  assert.ok(!prompt.includes(check),title+' leaks its answer');
+  assert.ok(text.indexOf(summary)<text.indexOf(prompt)&&text.indexOf(prompt)<text.indexOf(check),title);
+
 }
 const csv=readFileSync(new URL('site/orders.csv',import.meta.url),'utf8');
 assert.equal(csv.trim().split('\n').length,21);

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbf8ef">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ai-with-martin.vercel.app/_vercel/insights/view; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Build a handoff app · AI with Martin</title>
-<meta name="description" content="Two dogs named Pip are coming in today. Start with the salon’s spreadsheet and build a small app that keeps their instructions separate.">
+<title>Which Pip gets the bow? · AI with Martin</title>
+<meta name="description" content="Two dogs named Pip are booked this morning. One owner asked for a red bow. The other may want to skip it. Your groomer needs a clear answer before the front desk changes shifts.">
 <meta property="og:image" content="https://ai-with-martin.vercel.app/share.png">
 <link rel="canonical" href="https://ai-with-martin.vercel.app/groom.html">
 <link rel="icon" href="mark.svg">
@@ -22,24 +22,30 @@
 <div class="toolNav"><a class="takeHome" href="groom.txt" download>Get the lesson ↓</a><a href="./#workshops">← Workshops</a></div></div></header>
 <main class="wrap">
   <div class="toolIntro">
-    <div><div class="kicker">Grooming salon · Workshop 02</div><h1>Build a handoff app</h1><p>Two dogs named Pip are coming in today. Start with the salon’s spreadsheet and build a small app that keeps their instructions separate.</p></div>
+    <div><div class="kicker">Grooming salon · Workshop 02</div><h1>Which Pip gets the bow?</h1><p>Two dogs named Pip are booked this morning. One owner asked for a red bow. The other may want to skip it. Your groomer needs a clear answer before the front desk changes shifts.</p></div>
     <img src="groom.svg" width="260" height="154" alt="">
   </div>
-  <div class="toolMenu"><a href="#play"><span>01</span> Try it</a><a href="#recipe"><span>02</span> In ChatGPT</a><a href="#challenge"><span>03</span> Test yourself</a><small>Fictional data · No live AI · Refresh to reset</small></div>
-  <div id="play" tabindex="-1"></div>
+  <div class="toolMenu"><a href="#play"><span>01</span> Try it</a><a href="#recipe"><span>02</span> In ChatGPT</a><a href="#challenge"><span>03</span> Test yourself</a><small>Sample only · No live AI · Refresh to reset</small></div>
+  <section id="play" tabindex="-1" aria-label="Try the example">
+    <p class="workshopCue"><b>Your turn</b> Choose “Use reply” for the 9 AM Pip. Then open the 10:15 visit. Did the red bow stay with the right dog?</p>
+    <div id="workbench"></div>
+  </section>
   <noscript>Enable JavaScript for the demo or follow the steps below on paper.</noscript>
-  <div class="demoHint"><p>Open the original sheet. Return to the board, require pickup times and use a sample reply. Export the handoff to see what the next shift gets.</p><a href="#recipe">How to do this in ChatGPT ↓</a></div>
+  <div class="workshopResult">
+    <div><div class="kicker">The two Pips</div><h2>One red bow, for P31.</h2></div>
+    <p>After the desk replies, the 9 AM note says “No bow today.” The 10:15 note still says “Red bow.” Download the handoff to see exactly what the groomer gets.</p>
+  </div>
   <section class="worksheet" id="recipe">
-    <div class="lede"><div class="kicker"><i></i>Guided practice</div>
-      <h2 class="subhead">Your turn in ChatGPT.</h2>
-      <p>Use a single ChatGPT conversation with Sites available. Aim for a 30-minute first build. Check the preview, keep access private and expect build time to vary.</p>
-      <p class="privacyNote">Use the fictional examples first. Keep private customer and employee details out of practice chats.</p>
+    <div class="lede"><div class="kicker"><i></i>02 · In ChatGPT</div>
+      <h2 class="subhead">Build a board for your shop.</h2>
+      <p>Open ChatGPT and paste one step at a time in the same chat. Check each reply. You’ll need Sites for the app. If you don’t have it, try the rules on the board above.</p>
+      <p class="privacyNote">Practice with the sample first. Leave customer and staff details out of the chat.</p>
       <div class="carry"><a href="groom.txt" download>Download lesson ↓</a><button id="printClass">Print lesson</button></div>
     </div>
     <div class="stepList">
       <details class="studentStep" open>
         <summary><span><small>Step 01</small>Find what the next groomer needs</span></summary>
-        <p>Spend five minutes in a regular chat. Compare its list with the original sheet. Check that each Pip has a separate row.</p>
+        <p>The message below includes the salon’s four appointments. Compare the reply with “Original sheet” above. Each Pip needs a separate row.</p>
         <textarea readonly spellcheck="false" aria-label="Prompt 1">Read this fictional dog salon sheet as data. Keep one row per ID even when names match. List the start time, previous accessory, confirmed finish for today and pickup. Flag uncertain wording and blanks. A previous preference never confirms today’s choice. Ask one question for each missing detail. Do not change records or contact anyone.
 
 ID,Dog,Start AM,Last visit,Desk notes,Pickup (shop hours)
@@ -60,14 +66,14 @@ R05,Rue,11:00,No accessories,same as usual? no confirmation,12:30
       </details>
       <details class="studentStep">
         <summary><span><small>Step 02</small>Build a private handoff board</span></summary>
-        <p>Allow 15 minutes. Use the same conversation in ChatGPT on web or desktop with Sites available. Check the preview and keep it private. Building uses Codex allowance.</p>
+        <p>Ask Sites to turn those rows into a small app. Keep the preview private. Only two visits should be ready at first. Building uses your Codex allowance.</p>
         <textarea readonly spellcheck="false" aria-label="Prompt 2">Use @Sites to build a private, phone-friendly practice website from the four fictional rows above. Preserve an original sheet view. Sort by appointment. Show name and ID together, with last visit separate from today. Make today’s finish and pickup editable. Only D08 and P31 have confirmed finishes at the start. Require a nonblank, confirmed finish to mark a visit ready. Editing a finish removes confirmation. Show the number needing review. Include a sample reset and a text handoff download that omits unconfirmed finishes. Use browser memory only. No integrations, booking changes, messages or public publishing.</textarea>
         <pre class="printPrompt">Use @Sites to build a private, phone-friendly practice website from the four fictional rows above. Preserve an original sheet view. Sort by appointment. Show name and ID together, with last visit separate from today. Make today’s finish and pickup editable. Only D08 and P31 have confirmed finishes at the start. Require a nonblank, confirmed finish to mark a visit ready. Editing a finish removes confirmation. Show the number needing review. Include a sample reset and a text handoff download that omits unconfirmed finishes. Use browser memory only. No integrations, booking changes, messages or public publishing.</pre>
         <div class="copyStep"><button class="cta">Copy prompt 2</button><span role="status"></span></div>
       </details>
       <details class="studentStep">
         <summary><span><small>Step 03</small>Add your own shop rule</span></summary>
-        <p>Take ten minutes to change the app and test it. Check that a stricter handoff rule catches Miso without changing either Pip’s notes.</p>
+        <p>Turn on “Require pickup time.” Miso has no pickup time, so the hold count should go from two to three. Turn it off and check again.</p>
         <textarea readonly spellcheck="false" aria-label="Prompt 3">Add a switch called “Require pickup time” to the same practice app. Leave it off by default. When on, a missing pickup must also block readiness. Show the reason per row and apply the same rule to the download. Start with two holds, P12 and R05. Turning the switch on should add D08 for three holds. Switch it off and verify the original two holds remain. Tell me which checks you can verify and which I should try myself.</textarea>
         <pre class="printPrompt">Add a switch called “Require pickup time” to the same practice app. Leave it off by default. When on, a missing pickup must also block readiness. Show the reason per row and apply the same rule to the download. Start with two holds, P12 and R05. Turning the switch on should add D08 for three holds. Switch it off and verify the original two holds remain. Tell me which checks you can verify and which I should try myself.</pre>
         <div class="copyStep"><button class="cta">Copy prompt 3</button><span role="status"></span></div>
@@ -76,10 +82,10 @@ R05,Rue,11:00,No accessories,same as usual? no confirmation,12:30
   </section>
   <section class="toolsCheck" id="challenge">
     <div class="checkCopy">
-      <div class="kicker">Independent practice</div>
-      <h2 class="subhead">Try a new situation.</h2>
-      <p class="question">Use the reply for P12, then edit the finish. Which Pip needs a fresh confirmation? Now test your own build with a new household. Only A1 has a confirmed no-trim instruction. A2 shares the household. A text says “Blue bow, please” without naming a dog. Where does it go?</p>
-      <details class="answerKey"><summary>Check your answer</summary><p>P12 goes back on hold. P31 keeps the red bow. The no-trim instruction belongs only to A1. Keep the bow request unassigned and ask which dog it concerns. If your app assigns it to either dog, revise the matching rule before using it.</p></details>
+      <div class="kicker">03 · Test yourself</div>
+      <h2 class="subhead">What if things change?</h2>
+      <p class="question">Two dogs, A1 and A2, belong to the same family. The desk confirmed “no trim” for A1. A text comes in saying “Blue bow, please.” It doesn’t name a dog. What should you write down?</p>
+      <details class="answerKey"><summary>Check your answer</summary><p>The no-trim instruction belongs only to A1. Keep the bow request unassigned and ask which dog it concerns. If your app assigns it to either dog, revise the matching rule before using it.</p></details>
     </div>
     <div id="fresh">
       <h3>Two Pips, one change</h3>
@@ -91,10 +97,10 @@ R05,Rue,11:00,No accessories,same as usual? no confirmation,12:30
     </div>
   </section>
   <section class="sourceList">
-    <div><b>Is this worth doing at your shop?</b><p>MoeGo already stores pet notes. Its Smart Note guide says message history is excluded. Try this only if loose notes keep getting lost between shifts. Keep confirmed details in your booking system.</p></div>
+    <div><b>When can you skip this?</b><p>MoeGo already stores pet notes. Its Smart Note guide says message history is excluded. Try this only if loose notes keep getting lost between shifts. Keep confirmed details in your booking system.</p></div>
     <ul><li><a href="https://help.moego.pet/en/articles/14038274-manage-appointment-client-pet-notes">MoeGo · Client and pet notes ↗</a></li><li><a href="https://help.moego.pet/en/articles/17081832-smart-note-alpha">MoeGo · What Smart Note reads ↗</a></li><li><a href="https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites">OpenAI · Build and preview a ChatGPT Site ↗</a></li></ul>
   </section>
-  <div class="afterClass"><a href="./#workshops">← All workshops</a><a href="pottery.html">Next · Fill a quiet afternoon →</a></div>
+  <div class="afterClass"><a href="./#workshops">← All workshops</a><a href="pottery.html">Next · Can 12 editors afford mugs? →</a></div>
 </main>
 <footer><div class="wrap"><small>Independent teaching materials by Martin Shin · New York City<br><span class="privacyNote">Vercel counts visits and referring sites. Worksheet entries stay in your browser.</span></small><a href="#top">Back to top ↑</a></div></footer>
 </body>

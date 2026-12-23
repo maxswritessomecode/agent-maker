@@ -6,15 +6,15 @@ const options=flow.querySelector('.storyOptions');
 const byId=id=>document.getElementById(id);
 const choices={
   later:[
-    'The 7:30 van gives you one more hour in the kitchen. All 288 pastries fit, with no spare trays. Check with the baker before confirming.',
+    'Bake 12 for the second van alongside the first 132. Three more batches finish the other 144 by 7. All 288 fit if the baker can keep that pace.',
     '“Would the 7:30 van work for all 36 pastries? I’ll confirm once I’ve checked with the baker.”'
   ],
   earlier:[
-    'The extra cycle fits all 168 pastries on the first van. Before you offer it, check whether the baker, the dough and the oven can all be ready at 4:40.',
+    'One extra batch gets all 168 onto the first van. Before you promise it, check that the baker, the dough and the oven can all be ready at 4:40.',
     '“We’d need an earlier start for the 6:30 van. Let me check with the baker before I promise that.”'
   ],
   original:[
-    'Only 144 of the 168 pastries would be ready. Keep the request on hold. The gallery needs the whole order together.',
+    'At the usual start time you have room for only 12 more on the first van. Keep the gallery’s order on hold until you agree on another plan.',
     '“We can’t fit all 36 on our usual 6:30 run. Would a later departure work for you?”'
   ]
 };

@@ -69,22 +69,22 @@ export const lesson = {
   steps: [
     {
       title:'Turn a voice note into rules',
-      body:'Use the fictional note below first. On your own, dictate your routine in ChatGPT or type it. Check the transcript before sending, especially times and exceptions. Leave out customer and staff details.',
+      body:'Start with this sample note. When you try your own, say the routine out loud or type it. Check that ChatGPT heard each time and exception correctly.',
       prompt:'Act as my café trainer. Use only this owner note. List each action, when it applies and any exceptions. Cite the note number for every rule. Identify one missing policy and ask a question instead of guessing. Stop for owner review.\n\n'+sample
     },
     {
       title:'Make a two-language shift guide',
-      body:'Stay in the same chat. Check each rule with the owner before continuing. Ask a bilingual teammate to read back the exception in English, then compare with the original.',
+      body:'Correct the rules first. Then ask a bilingual teammate to read the Spanish closing rule back to you in English. Does it match note 3?',
       prompt:'Use the owner note above and corrections I explicitly approved. Create a short shift guide in English and Spanish. Include opening and closing checkboxes, a pickup rule and when to refer a question to the shift lead. Pair each English instruction with its Spanish equivalent. Include exceptions in both languages and tie each instruction to a note number. Leave unsupported policies as questions. Mark this a draft.'
     },
     {
-      title:'Rehearse the handoff',
-      body:'After review, paste the prompt in the same chat. Select Start Voice on the web or the Voice icon on mobile to speak, or stay in text. Compare the feedback to the note. Have a trainer observe a solo run.',
+      title:'Practice a shift together',
+      body:'Take turns playing the new hire. Type your answers or use Voice to speak. Check each correction against the owner’s note. Have a trainer watch the next run.',
       prompt:'Use the owner note as the answer key. Play a customer or coworker. Ask me to choose English or Spanish. Give three short scenarios, one at a time. Test a number mismatch, a closing exception and a request outside the guide. Wait for my answer before giving feedback. Award one point for each correct action, explain corrections with a note number and finish with my score out of three. Never invent a policy. This is rehearsal only.'
     }
   ],
   challenge:'The owner moves the regular pickup cutoff to 5 PM. Keep the class exception. Update both guides, then ask a trainee what to do at 5 PM when an evening class is running.',
-  answer:'Both versions should say 5 PM, including “las 5 de la tarde” in Spanish. The trainee should ask the shift lead when to close. Any automatic extension or fixed replacement time is invented.',
+  answer:'Both versions should say 5 PM, including “las 5 de la tarde” in Spanish. The trainee should ask the shift lead when to close. Any automatic extension or fixed replacement time would be a guess.',
   skip:'Use the existing handbook if it is current and easy to practice from. For questions the owner has not settled, ask first. Have a trainer observe real work even after a perfect practice score.',
   sources:[
     {label:'NYC restaurant training playbook',url:'https://nyc-business.nyc.gov/nycbusiness/business-services/recruitment-and-training/restaurant-onboarding-and-training-playbook/restaurant-onboarding-and-training-playbook--training'},
@@ -209,6 +209,10 @@ export function mount(root){
       selected=-1;focus='a0';
     }
     draw(focus);
+    if(a.startsWith('q')){
+      const reply=el('.cf-feedback');
+      if(reply.getBoundingClientRect().bottom>innerHeight)reply.scrollIntoView({block:'nearest'});
+    }
     if(focus!==a){
       const region=el(focus==='a0'?'.cf-panel':'.cf-next');
       const bounds=region.getBoundingClientRect();

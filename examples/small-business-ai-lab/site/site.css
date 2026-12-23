@@ -16,8 +16,8 @@ h2{font-size:clamp(50px,5.1vw,77px);line-height:1.02}
 p{font-size:clamp(18px,1.4vw,21px);line-height:1.5;letter-spacing:-.012em;color:var(--muted)}
 small,.fine{font-size:14px;letter-spacing:0}
 .wrap{width:min(87%,1216px);margin:0 auto}
-header .wrap,nav,.wordmark,.kicker,.cta,.actions,.aboutLink,.demoTools,.slipHead,.choices,.end,.cardTop,.filters,.resources a,.links,footer .wrap,.dialogBar,.copyRow{display:flex;align-items:center}
-header .wrap,footer .wrap,.slipHead,.resources a,.dialogBar,.copyRow{justify-content:space-between}
+header .wrap,nav,.wordmark,.kicker,.cta,.actions,.aboutLink,.demoTools,.slipHead,.choices,.end,.cardTop,.filters,.resources a,.links,footer .wrap,.dialogBar{display:flex;align-items:center}
+header .wrap,footer .wrap,.slipHead,.resources a,.dialogBar{justify-content:space-between}
 header .wrap{min-height:var(--header-height)}
 @media screen{
   html{scroll-padding-top:var(--header-height)}
@@ -155,7 +155,6 @@ th{color:var(--blue)}.Hold{font-weight:700;color:#a13f03}.ticketNote{background:
   .hero .kicker{font-size:9px} .hero p{font-size:17px}
   .actions{flex-direction:column}.filters button{padding:9px 8px;font-size:12px}
   .wordmark{font-size:20px;gap:5px}.paper{padding:16px}.demoTools{gap:12px;font-size:14px}
-  .copyRow{gap:8px}.copyRow strong{font-size:14px}#copy{font-size:13px}
 }
 @media screen and (max-height:450px){
   html{--header-height:54px}
@@ -170,3 +169,33 @@ th{color:var(--blue)}.Hold{font-weight:700;color:#a13f03}.ticketNote{background:
 .browse{font-size:15px}
 .archive summary{padding:24px 0;color:var(--blue);cursor:pointer;font-weight:650}
 .oldDownloads{display:flex;flex-wrap:wrap;gap:14px 26px;padding:24px 0}
+
+/* Lead with the owner's decision. Let readers open the example and answer separately. */
+#detail .guideScene{font-size:18px;color:var(--muted);text-wrap:pretty}
+#detail h3{font-size:27px;margin:22px 0 12px}
+#detail ol{margin:0 0 10px}
+#detail .fine{font-size:14px;color:var(--muted)}
+#detail summary{min-height:46px;cursor:pointer;font-weight:600;color:var(--blue);padding:11px 0}
+#detail summary:hover{text-decoration:underline}
+#detail .verify{margin:12px 0 16px;padding:13px 16px 2px}
+#detail .verify p{font-size:16px;margin:0 0 13px}
+#detail textarea{font:16px/1.5 'Helvetica Neue',Arial,sans-serif;height:235px;margin-top:3px}
+#detail .dialogBar button{width:42px;height:42px;flex-shrink:0}
+@media(max-width:540px){
+  #detailContent{padding-block:20px 24px}
+  #detail .guideScene{font-size:17px}
+  #copy{min-height:44px;font-size:14px}
+  .filters button{font-size:14px;min-height:42px;padding-inline:12px}
+}
+#detail[open]{display:flex;flex-direction:column;overflow:hidden}
+#detail .dialogBar{flex:none}
+#detailContent{overflow-y:auto;overscroll-behavior:contain}
+#guideActions:not(:empty){border-top:1px solid var(--line);padding:12px 6%;display:flex;gap:10px;flex:none}
+#guideActions button{flex:1;min-height:44px;border-radius:32px;padding:10px 7px;font-size:15px;font-weight:600;line-height:1.2}
+#checkAnswer{background:#ffeaab}
+#checkAnswer:hover,#checkAnswer[aria-expanded=true]{background:var(--gold)}
+@media(max-width:380px){#guideActions button{font-size:13px}}
+@media(max-height:480px){
+  #detail{max-height:96dvh}
+  #detail .dialogBar,#guideActions:not(:empty){padding-block:4px}
+}

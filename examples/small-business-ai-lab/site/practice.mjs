@@ -17,6 +17,8 @@ $('industry').textContent=current.label+'  /  Fictional case';
 $('illustration').src=current.id+'.svg';
 $('title').textContent=current.title;
 $('intro').textContent=current.intro;
+$('guide').textContent=current.guide;
+$('compare').textContent=current.compare;
 $('question').textContent=current.decision;
 $('switchLabel').textContent=current.change;
 $('fit').textContent=current.fit;
@@ -34,7 +36,8 @@ $('nextCase').textContent='Next case · '+next.label+' →';
 function version(focus=false){
   copyAttempt++;
   $('toggle').setAttribute('aria-checked',String(changed));
-  $('changeNote').textContent=changed ? current.changed+' Check the highlighted record.' : 'After your first try, change one fact and check again.';
+  $('round').textContent=changed?'Round 2 of 2':'Round 1 of 2';
+  $('changeNote').textContent=changed ? current.changed+' Read the highlighted line and choose again.' : 'After you answer, flip this switch to try a second version.';
   $('records').replaceChildren(...records(current,changed).map(r=>{
     const li=node('li','',r.changed?'altered':'');
     const detail=node('div','');
@@ -53,7 +56,10 @@ function version(focus=false){
   $('example').value=prompt(current,changed);
   $('sampleStatus').textContent='';
   $('promptPreview').open=false;
-  if(focus)$('choices').firstElementChild.focus();
+  if(focus){
+    $('choices').firstElementChild.focus({preventScroll:true});
+    document.querySelector('.call').scrollIntoView({block:'start'});
+  }
 }
 
 function alternate(){
@@ -62,6 +68,16 @@ function alternate(){
   else url.searchParams.delete('v');
   history.replaceState(null,'',url);
   version();
+  const edited=$('records').children[current.records.findIndex(r=>r.length>2)];
+  // Keep the edited record and the keyboard focus together on short screens.
+  const panel=document.querySelector('.experiment');
+  const available=innerHeight-document.querySelector('header').offsetHeight-30;
+  const bottom=$('toggle').getBoundingClientRect().bottom;
+  const fitsFrom=element=>bottom-element.getBoundingClientRect().top<=available;
+  if(!fitsFrom(edited))edited.tabIndex=-1;
+  (fitsFrom(edited)?$('toggle'):edited).focus({preventScroll:true});
+  const target=matchMedia('(min-width:781px)').matches&&fitsFrom(panel)?panel:edited;
+  target.scrollIntoView({block:'start'});
 }
 $('toggle').onclick=alternate;
 function answer(i){
@@ -72,26 +88,27 @@ function answer(i){
     b.disabled=true;
     if(j===v.correct)b.classList.add('right');
     else if(i===j)b.classList.add('miss');
+    if(j===v.correct || i===j){
+      const note=i===j?(correct?'Your choice · Correct':'Your choice'):'Correct answer';
+      b.lastElementChild.prepend(node('small',note,'answerNote'));
+    }
   });
   const heading=node('h3',v.verdict);
   heading.tabIndex=-1;
   const label=correct?'You got it.':'Review option '+(v.correct+1)+'.';
-  heading.setAttribute('aria-label',label+' '+v.verdict);
+  const pick='You chose '+(i+1)+'.';
+  heading.setAttribute('aria-label',pick+' '+label+' '+v.verdict);
   const facts=node('dl','');
   for(const [item,ref] of v.checks)facts.append(node('dt',item),node('dd',ref));
   const redo=node('button','Retry','retry');
   redo.onclick=()=>version(true);
   const variation=node('button',changed?'Try the original case':'Change one fact →','cta');
-  variation.onclick=()=>{
-    alternate();
-    $('toggle').focus({preventScroll:true});
-    const idx=current.records.findIndex(r=>r.length>2);
-    $('records').children[idx].scrollIntoView({block:'center'});
-  };
+  variation.onclick=alternate;
   const row=node('div','','buttons');
   row.append(variation,redo);
-  result.replaceChildren(node('b',label,'label'),heading,node('p',v.reasoning),facts,
-    node('b','Example draft'),node('blockquote',v.draft),node('p',v.trap),row);
+  result.replaceChildren(node('span',pick+' ','pick'),node('b',label,'label'),heading,node('p',v.reasoning),
+    node('b','Check against the records','factTitle'),facts,
+    node('b',current.note),node('blockquote',v.draft),node('p',v.trap),row);
   result.hidden=false;
   heading.focus({preventScroll:true});
   if(result.getBoundingClientRect().bottom>innerHeight)result.scrollIntoView({block:'start'});
@@ -101,7 +118,7 @@ async function copy(field,status){
   const attempt=++copyAttempt;
   try {
     await navigator.clipboard.writeText($(field).value);
-    if(copyAttempt===attempt)$(status).textContent='Copied. Paste into a fresh ChatGPT conversation.';
+    if(copyAttempt===attempt)$(status).textContent=field==='blank'?'Copied. Fill in the brackets in your notes first.':'Copied. Paste into a new ChatGPT chat.';
   } catch {
     if(copyAttempt!==attempt)return;
     if(field==='example')$('promptPreview').open=true;

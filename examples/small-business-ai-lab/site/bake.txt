@@ -4,17 +4,21 @@ Can 36 more pastries make the first van?
 
 https://ai-with-martin.vercel.app/bake.html
 
-A gallery wants all 36 pastries on the same van. Before you call back, you need a schedule the baker can actually follow.
+A gallery wants 36 croissants for breakfast tomorrow. Your baker starts at 5 a.m. The first van leaves at 6:30. There’s a catch. One regular customer has changed their order twice.
 
-Which orders count?
+How many for Hudson?
 
-Match Hudson’s correction to stop B. Choose Leave off to see the booked orders alone. Try First van, then Second van. Watch the oven cutoff for each.
+9:12 · Hudson
 
-Choose Leave off to see only confirmed orders. Try each van. Switch back to the first van, then set First load to 04:40 under Oven and packing assumptions. Which counts stay the same?
+Can we get 36 plain instead of the 18, same chocolates?
 
-Could you promise the 6:30 van?
+9:47 · Hudson
 
-Give the baker the load times and the packer a list for each van. Confirm staffing and dough readiness before you reply to the gallery.
+Correction, I counted the partners twice. Make that 30 plain total. Still 18 chocolate.
+
+Choose “Leave off” to see the orders you’ve promised. Then put the gallery on each van in turn. Which one gives the baker time to pack?
+
+Ask which van can take all 36. Check the answer against the packing list. Did it count Hudson’s correction just once?
 
 ORIGINAL RECORDS AND CHATGPT PROMPT
 
@@ -48,7 +52,11 @@ STOP HERE UNTIL YOU HAVE A DRAFT
 
 CHECK THE ORIGINAL FIGURES
 
-Choose Leave off for the 252 confirmed pieces. Use H18 once. B gets 30 plain, not 36 or 48. The first van needs 84 plain and 48 chocolate, or 11 trays. The second adds 72 and 48. That makes 252 pieces on 21 trays. Trying Gallery on the first van brings that run to 14 trays against 12 available by 06:00. An earlier 04:40 start would work on paper. On the second van, Gallery brings the morning to exactly 24 trays by 07:00. Confirm the later slot with G and the packer before booking.
+Offer the 7:30 van.
+
+The six regular stops need 252 pastries. Put the gallery on the first van and you need 14 trays by 6 a.m. Your oven can turn out only 12. On the second van, all 288 pastries fit in 24 trays, with half an hour to pack.
+
+Ask the gallery if 7:30 works. If they need 6:30, check whether the baker can start at 4:40 and the dough will be ready. Confirm with the packer before booking.
 
 FOR YOUR SHOP
 

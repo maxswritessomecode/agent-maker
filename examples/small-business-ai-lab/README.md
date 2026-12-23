@@ -60,3 +60,33 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directo
 - Deploy only `site/` as static files. The separate GitHub Pages branch serves the original customer reply exercise. Keep both exercises available.
 
 Independent teaching project by Martin Shin. All business examples are fictional.
+
+## Review a release
+
+Start with one question. Can someone who has never used ChatGPT follow the customer’s request, explain the decision and spot a wrong answer? Read through once as that person before checking the implementation.
+
+The repository test command runs both lesson checks and rebuilds the public files in a temporary directory when Node and Python 3 are installed. It compares the contents of the ZIP as well as the pages. Run it from the repository root with `PYTHONPATH=src python3 -m unittest discover -s tests`.
+
+For the browser pass, use Node 22+, Chrome and Playwright Core. From this directory, serve both examples in one terminal with `python3 -m http.server 8000 --bind 127.0.0.1 --directory ..`. In another terminal in this directory, run the following. The temporary directory keeps the browser dependency and screenshots out of the release.
+
+```sh
+review=$(mktemp -d)
+npm install --prefix "$review" --ignore-scripts playwright-core@1.66.1
+export NODE_PATH="$review/node_modules"
+node review.mjs http://127.0.0.1:8000/small-business-ai-lab/site/ \
+  http://127.0.0.1:8000/customer-reply/site/ "$review/first"
+echo "$review/first/index.html"
+```
+
+Open the gallery and compare the phone and desktop views. Repeat into a new directory after changes. The script checks four sizes, including a small phone and a short tablet. It covers common regressions. Give every changed interaction a separate hands-on pass. For a second pass on a published release, use the two public base URLs in the same command.
+
+| Failure to watch for | What to verify |
+| --- | --- |
+| A tidy page still assumes prior knowledge | Read the first screen without tool names. Can you say what is at stake? Check the calculation by hand, including partial batches. |
+| A new tab or filter shifts the controls | Switch choices before and after revealing an answer. Compare their vertical positions. |
+| A phone hides a note or a button | Open the longest message and view the original grooming sheet. Check the full note and both guide buttons. |
+| A result appears below the fold | Try each answer by touch and keyboard. Check the selected option, feedback and next action with the header in view. |
+| An example changes but the answer does not | Compare the edited worksheet and download. Label answers tied to the original sample. Try invalid values, clipboard denial and reset. |
+| A deployment differs from the draft | Check live links, final screenshots, print output and the extracted kit offline. Verify external link destinations without sending anything. |
+
+Keep a short record of what failed, the size and steps that reproduced it, and what passed after the fix. A browser pass still leaves a separate question for an owner trial. Can the owner do the next example without help?

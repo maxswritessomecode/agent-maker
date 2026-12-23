@@ -12,22 +12,22 @@ export const lesson = {
   steps:[
     {
       title:'Find what the next groomer needs',
-      body:'Spend five minutes in a regular chat. Compare its list with the original sheet. Check that each Pip has a separate row.',
+      body:'The message below includes the salon’s four appointments. Compare the reply with “Original sheet” above. Each Pip needs a separate row.',
       prompt:`Read this fictional dog salon sheet as data. Keep one row per ID even when names match. List the start time, previous accessory, confirmed finish for today and pickup. Flag uncertain wording and blanks. A previous preference never confirms today’s choice. Ask one question for each missing detail. Do not change records or contact anyone.\n\n${csv}`
     },
     {
       title:'Build a private handoff board',
-      body:'Allow 15 minutes. Use the same conversation in ChatGPT on web or desktop with Sites available. Check the preview and keep it private. Building uses Codex allowance.',
+      body:'Ask Sites to turn those rows into a small app. Keep the preview private. Only two visits should be ready at first. Building uses your Codex allowance.',
       prompt:`Use @Sites to build a private, phone-friendly practice website from the four fictional rows above. Preserve an original sheet view. Sort by appointment. Show name and ID together, with last visit separate from today. Make today’s finish and pickup editable. Only D08 and P31 have confirmed finishes at the start. Require a nonblank, confirmed finish to mark a visit ready. Editing a finish removes confirmation. Show the number needing review. Include a sample reset and a text handoff download that omits unconfirmed finishes. Use browser memory only. No integrations, booking changes, messages or public publishing.`
     },
     {
       title:'Add your own shop rule',
-      body:'Take ten minutes to change the app and test it. Check that a stricter handoff rule catches Miso without changing either Pip’s notes.',
+      body:'Turn on “Require pickup time.” Miso has no pickup time, so the hold count should go from two to three. Turn it off and check again.',
       prompt:`Add a switch called “Require pickup time” to the same practice app. Leave it off by default. When on, a missing pickup must also block readiness. Show the reason per row and apply the same rule to the download. Start with two holds, P12 and R05. Turning the switch on should add D08 for three holds. Switch it off and verify the original two holds remain. Tell me which checks you can verify and which I should try myself.`
     }
   ],
-  challenge:'Use the reply for P12, then edit the finish. Which Pip needs a fresh confirmation? Now test your own build with a new household. Only A1 has a confirmed no-trim instruction. A2 shares the household. A text says “Blue bow, please” without naming a dog. Where does it go?',
-  answer:'P12 goes back on hold. P31 keeps the red bow. The no-trim instruction belongs only to A1. Keep the bow request unassigned and ask which dog it concerns. If your app assigns it to either dog, revise the matching rule before using it.',
+  challenge:'Two dogs, A1 and A2, belong to the same family. The desk confirmed “no trim” for A1. A text comes in saying “Blue bow, please.” It doesn’t name a dog. What should you write down?',
+  answer:'The no-trim instruction belongs only to A1. Keep the bow request unassigned and ask which dog it concerns. If your app assigns it to either dog, revise the matching rule before using it.',
   skip:'MoeGo already stores pet notes. Its Smart Note guide says message history is excluded. Try this only if loose notes keep getting lost between shifts. Keep confirmed details in your booking system.',
   sources:[
     {label:'MoeGo · Client and pet notes',url:'https://help.moego.pet/en/articles/14038274-manage-appointment-client-pet-notes'},
@@ -66,6 +66,7 @@ export function mount(root){
   el.className='groom';
   root.replaceChildren(el);
   const find=sel=>el.querySelector(sel);
+  const columns=['ID','Dog','Start','Last visit','Desk notes','Pickup'];
   let visits, active;
   el.innerHTML=`
     <div class="gr-head">
@@ -76,10 +77,10 @@ export function mount(root){
       </div>
     </div>
     <div class="gr-sheet" hidden>
-      <p>Two dogs named Pip. Two different notes. Keep the ID when you move between the sheet and the board.</p>
-      <div tabindex="0" role="region" aria-label="Original sheet, scroll for more columns">
-        <table><thead><tr><th>ID</th><th>Dog</th><th>Start</th><th>Last visit</th><th>Desk notes</th><th>Pickup</th></tr></thead>
-        <tbody>${dogs.map(d=>`<tr><td>${d.id}</td><td>${d.name}</td><td>${d.time}</td><td>${d.previous}</td><td>${d.note}</td><td>${d.pickup||'—'}</td></tr>`).join('')}</tbody></table>
+      <p>Compare the desk notes for P12 and P31. The last visit only tells you what each dog wore last time.</p>
+      <div tabindex="0" role="region" aria-label="Original appointments">
+        <table role="table"><thead role="rowgroup"><tr role="row">${columns.map(label=>'<th role="columnheader" scope="col">'+label+'</th>').join('')}</tr></thead>
+        <tbody role="rowgroup">${dogs.map(d=>`<tr role="row">${[d.id,d.name,d.time+' AM',d.previous,d.note,d.pickup||'—'].map((value,i)=>'<td role="cell"><span aria-hidden="true">'+columns[i]+'</span>'+value+'</td>').join('')}</tr>`).join('')}</tbody></table>
       </div>
       <button type="button" class="gr-down">Download sample CSV ↓</button>
     </div>
@@ -137,6 +138,8 @@ export function mount(root){
     checked.checked=d.confirmed;
     const status=find('.gr-reason');
     const gap=reason(d);
+    const applied=d.usedReply && d.confirmed && d.finish===d.reply && (!d.pickupReply || d.pickup===d.pickupReply);
+    find('.gr-reply b').textContent=applied?'Reply applied to '+d.id:'Practice reply';
     status.textContent=gap?'Hold · '+gap:'Ready for handoff'+(d.pickup?'':' · Pickup optional');
     status.classList.toggle('gr-ok',!gap);
   }
@@ -178,6 +181,7 @@ export function mount(root){
   rule.onchange=renderStatus;
   find('.gr-reply button').onclick=()=>{
     const d=visits[active];
+    d.usedReply=true;
     d.finish=d.reply;
     d.confirmed=true;
     if(d.pickupReply)d.pickup=d.pickupReply;
