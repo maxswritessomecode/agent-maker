@@ -19,6 +19,12 @@ async function review(width,height){
   p.on('pageerror',e=>errors.push(e.message));
   const $=s=>p.locator(s);
   const click=s=>$(s).click();
+  const checkPrint=async()=>{
+    if(width!==1280)return;
+    await p.emulateMedia({media:'print'});
+    assert.ok(await $('.skip').isHidden(),p.url()+' shows a skip link when printing');
+    await p.emulateMedia({media:'screen'});
+  };
   const shown=async s=>assert.ok(await $(s).evaluate(el=>{
     const box=el.getBoundingClientRect();
     return box.height>0 && box.top>=0 && box.bottom<=innerHeight+1 &&
@@ -37,6 +43,7 @@ async function review(width,height){
   await p.goto(lab);
   await $('.card').first().waitFor();
   await capture('welcome');
+  await checkPrint();
   await click('.hero .cta');
   for(const id of ['orders','oven','offer'])await capture(id,'#'+id+' .chapterMark');
   for(const plan of ['original','earlier','later']){
@@ -47,6 +54,7 @@ async function review(width,height){
     assert.equal(await $('[aria-label="First load"]').inputValue(),plan==='earlier'?'04:40':'05:00');
     assert.equal(await $('.b-options [aria-pressed=true]').getAttribute('data-wave'),plan==='later'?'1':'0');
     await capture('worksheet-'+plan);
+    await checkPrint();
     await p.goto(lab);
   }
   await click('nav a[href="#guides"]');
@@ -78,6 +86,7 @@ async function review(width,height){
   for(const id of ['paint','cake','shirts']){
     await p.goto(lab+'case.html?job='+id);
     await $('#toggle').waitFor();
+    await checkPrint();
     for(const key of ['Tab','Enter','Tab','Enter'])await p.keyboard.press(key);
     await shown('#result h3');
     assert.ok(await $('#result h3').evaluate(e=>e===document.activeElement));
@@ -92,6 +101,7 @@ async function review(width,height){
     await p.goto(lab+name+'.html');
     await $('#play button').first().waitFor({state:'attached'});
     await capture(name);
+    await checkPrint();
     if(name==='change')await $('[data-ch=approval]').selectOption('labor');
     if(name==='flowers')await click('[data-fl=swap]');
     if(name==='coffee')await click('[data-action=es]');

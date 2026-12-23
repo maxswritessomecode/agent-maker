@@ -199,3 +199,5 @@ th{color:var(--blue)}.Hold{font-weight:700;color:#a13f03}.ticketNote{background:
   #detail{max-height:96dvh}
   #detail .dialogBar,#guideActions:not(:empty){padding-block:4px}
 }
+
+@media print{.skip,#tryMail{display:none!important}}
