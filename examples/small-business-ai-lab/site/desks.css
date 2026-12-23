@@ -25,3 +25,12 @@
 .packetBox .pickPacket{margin-bottom:16px;gap:6px}
 .packetBox .pickPacket button{color:var(--blue);border:1px solid;border-radius:32px;padding:10px 14px;font-size:14px}
 .packetBox .pickPacket [aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+
+.firstLook{display:grid;grid-template-columns:34fr 61fr;align-items:center;gap:5%;padding:20px 0 26px}
+.firstLook h2{font-size:clamp(31px,2.8vw,45px);letter-spacing:-.04em}
+.firstLook p{font-size:17px}
+.jobSteps p+p{margin-top:15px}
+.jobCheck summary{color:#163ba0;font-size:16px;font-weight:600;cursor:pointer;padding-top:16px}
+.jobCheck details p{margin-top:8px}
+@media(max-width:780px){.firstLook{grid-template-columns:1fr;gap:10px;padding:10px 0 18px}.firstLook p{font-size:16px}}
+@media print{.firstLook{display:none}}

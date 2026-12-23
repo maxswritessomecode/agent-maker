@@ -1,0 +1,80 @@
+/* In the wide layout the order pad stays at reading height. The narrow
+   layout places each document directly under its part of the story. */
+.orderStory{background:#f5edda;border-top:1px solid #e3dac8;--navy:#18356b;--rule:#d6d5c8}
+.storyFlow{padding-block:clamp(36px,5vw,78px);display:grid;gap:clamp(48px,8vw,112px)}
+.chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8%}
+.chapterText{max-width:520px}
+.chapterMark,.paperHead,.mailSlip small,.cutoff,.vanTitle small{font:700 12px/1.35 'Helvetica Neue',Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.chapterMark{display:flex;align-items:center;gap:12px;color:var(--blue)}
+.chapterMark span{display:grid;place-items:center;letter-spacing:0;background:var(--blue);color:white;font-size:14px;width:36px;height:36px;border-radius:50%}
+.chapter h2{margin:22px 0 20px;font-size:clamp(45px,4.55vw,72px);line-height:1.01;text-wrap:pretty}
+.chapter p{font-size:clamp(17px,1.38vw,20px);color:#354b41;line-height:1.53;text-wrap:pretty}
+.chapter p+p{margin-top:15px}
+.chapter blockquote{font:italic clamp(20px,1.73vw,25px)/1.32 var(--serif);letter-spacing:-.02em;margin:23px 0 0;padding-left:18px;border-left:3px solid var(--blue);color:var(--navy)}
+.exhibit{width:100%;min-width:0;display:grid;place-items:center}
+.receipt{width:100%;max-width:495px;padding:clamp(22px,2.4vw,36px);margin:0;background:#fffef8;color:var(--navy);border:1px solid #dcdaca;box-shadow:4px 6px 0 -1px #fffdf5,4px 6px 0 #dad6be,0 16px 35px #6f532419;position:relative;isolation:isolate;font-variant-numeric:tabular-nums}
+.receipt:before{content:"";position:absolute;top:-13px;left:calc(50% - 48px);width:96px;height:26px;transform:rotate(-4deg);background:repeating-linear-gradient(-45deg,#fbd458bf 0 5px,#ffe086bf 5px 10px)}
+.paperHead,.receipt figcaption,.vanTitle,.vanRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.paperHead{border-bottom:2px solid var(--navy);padding-bottom:15px;color:var(--blue)}
+.paperHead span{color:#5b645f}
+.receipt figcaption{color:var(--navy);font-size:16px;font-weight:600;border-top:1px dashed #939d9d;padding-top:18px}
+.receipt figcaption strong{font:600 clamp(21px,1.94vw,29px)/1.2 var(--serif);letter-spacing:-.03em;white-space:nowrap}
+.mailSlip ol{list-style:none;padding:0;margin:0}
+.mailSlip li{display:grid;grid-template-columns:53px 1fr;gap:10px;padding:17px 0;font:normal clamp(20px,1.75vw,26px)/1.2 var(--serif);letter-spacing:-.025em}
+.mailSlip time{font:600 14px/1.6 ui-monospace,monospace}
+.mailSlip li+li{border-top:1px solid var(--rule)}
+.mailSlip small{display:block;font-size:11px;text-transform:none;letter-spacing:.015em;margin-top:6px;color:#535f58}
+.mailSlip mark{background:linear-gradient(transparent 45%,#ffe073 45%);color:inherit}
+.trayRow{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr)) 34px;gap:9px;align-items:center;margin:13px 0;font-size:16px;line-height:1.2}
+.trayRow i{display:block;aspect-ratio:1.48;background:radial-gradient(ellipse at center,#ffe29a 33%,transparent 37%) 0 0 / 25% 33.33% #254ed8;box-shadow:0 3px 0 var(--navy);border:2px solid var(--navy);border-radius:6px}
+.trayRow b{grid-column:6;text-align:right}
+.cutoff{margin-top:20px;padding:8px 0;border-block:1px dashed #bc826c;color:#93380d;text-align:center;font-size:11px}
+.lateTrays{color:#963914;font-size:15px}
+.lateTrays i{background:repeating-linear-gradient(45deg,#ffe6d4 0 5px,#fff9f5 5px 10px);border:1px dashed #ba4a25;box-shadow:none}
+.ovenSlip figcaption{margin-top:17px}
+.vanTitle{padding:24px 0 17px}
+.vanTitle img{display:block;width:35%;height:auto}
+.vanTitle small,.vanTitle strong{display:block}
+.vanTitle strong{font:normal clamp(34px,3.3vw,50px)/1.1 var(--serif);letter-spacing:-.055em;margin-top:5px}
+.vanRow{border-top:1px solid var(--rule);padding:11px 0;font-size:17px}
+.dispatchSlip figcaption{display:block;font:italic 22px/1.28 var(--serif);letter-spacing:-.02em}
+.storyOptions:not([hidden]){display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 15px}
+.storyOptions button{font-size:15px;font-weight:600;color:var(--navy);min-height:44px;padding:9px 14px;border-radius:22px;border:1px solid #8b969f}
+.storyOptions button:hover{border-color:var(--navy)}
+.storyOptions button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+#openPlan{margin-top:22px}
+@media screen and (min-width:950px) and (min-height:710px) and (prefers-reduced-motion:no-preference){
+  .storyFlow.linked{grid-template-columns:46% 46%;column-gap:8%;row-gap:0}
+  .linked .chapter{display:contents}
+  .linked .chapterText{grid-column:1;min-height:clamp(550px,72vh,830px);padding:38px 0;align-self:center;display:flex;flex-direction:column;justify-content:center}
+  .linked .chapter+.chapter .chapterText{border-top:1px solid #cec5b0}
+  .linked .exhibit{grid-column:2;grid-row:1/4;align-self:start;position:sticky;top:calc(50vh - 202px);height:480px;opacity:0;pointer-events:none;transition:opacity .22s ease}
+  .linked .current .exhibit{opacity:1;pointer-events:auto}
+}
+@media(max-width:949px){.chapter{gap:5%}.chapter h2{font-size:43px}.receipt{padding:24px 19px}.trayRow{grid-template-columns:48px repeat(4,minmax(0,1fr)) 25px;gap:6px}.paperHead{font-size:11px}.mailSlip li{grid-template-columns:44px 1fr}.receipt figcaption{font-size:15px}.dispatchSlip figcaption{font-size:21px}.storyOptions button{padding:8px 11px;font-size:14px}}
+@media(max-width:780px){
+  .chapter{grid-template-columns:minmax(0,1fr);gap:35px;max-width:550px;margin-inline:auto}
+  .storyFlow{gap:38px;padding-block:40px 52px}
+  .chapter+.chapter{padding-top:32px;border-top:1px solid #cec5b0}
+  .chapter h2{font-size:clamp(39px,9vw,49px);margin:16px 0}
+  .chapter blockquote{font-size:21px}
+  .chapterMark{font-size:11px}
+  .mailSlip li{font-size:20px;padding-block:15px}
+  .vanRow{font-size:16px}
+  .receipt{max-width:none}
+  .chapter:last-child{gap:22px}
+  .chapter:last-child .chapterText{display:contents}
+  .chapter:last-child h2{margin:-6px 0}
+  .chapter:last-child .storyOptions{margin:0}
+  .chapter:last-child .exhibit{grid-row:5;margin-top:7px}
+  #openPlan{margin-top:0}
+}
+@media(max-width:460px){
+  .storyOptions:not([hidden]){gap:5px}
+  .storyOptions button{font-size:13px;flex:1;padding:9px 4px}
+  .receipt figcaption:not(#draftReply){font-size:14px;flex-wrap:wrap}
+  .trayRow,.lateTrays{font-size:14px}
+  .cutoff{font-size:10px;letter-spacing:.04em}
+}
+@media(max-width:350px){.receipt{padding:20px 14px}.paperHead{font-size:10px}.storyOptions button{font-size:12px}.mailSlip li{font-size:18px}.chapterMark{font-size:10px}}
+@media print{.chapter{display:block}.receipt{margin:28px auto;break-inside:avoid}.storyOptions:not([hidden]){display:none}}

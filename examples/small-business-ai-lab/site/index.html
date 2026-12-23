@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="cases.css">
   <link rel="stylesheet" href="workshops.css">
+  <link rel="stylesheet" href="story.css">
+  <script type="module" src="story.mjs"></script>
   <script defer src="lessons.js"></script>
   <script type="module" src="lab.mjs"></script>
   <script defer src="traffic.js"></script>
@@ -25,7 +27,7 @@
   <a href="#tools" class="skip">Skip to tools</a>
   <header><div class="wrap">
     <a class="wordmark" href="#top"><img src="mark.svg" alt="" width="40" height="40">AI with Martin</a>
-    <nav aria-label="Main"><a href="#tools">Tools</a><a href="#workshops">Workshops</a><a href="#guides">Prompts</a><a href="#workshop">Teach</a></nav>
+    <nav aria-label="Main"><a href="#story">Story</a><a href="#tools">Tools</a><a href="#workshops">Workshops</a><a href="#guides">Prompts</a><a href="#workshop">Teach</a></nav>
     <a href="#about" class="aboutLink">About <span aria-hidden="true">↘</span></a>
   </div></header>
   <main>
@@ -33,16 +35,84 @@
       <div>
         <div class="kicker"><svg viewBox="0 0 36 26" width="34" height="26" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path fill="#ffcf45" d="M8 21a10 10 0 0 1 20 0Z"/><path d="M2 21h32M18 3v4M6 8l3 3m21-3-3 3M2 15l3 1m28-1-3 1M11 25h14"/></g></svg> ChatGPT for small businesses</div>
         <h1 id="headline">Can we fit<br><em>36 more?<svg viewBox="0 0 360 22" aria-hidden="true" preserveAspectRatio="none"><path d="M5 17Q143 -2 351 9M88 19Q186 8 289 14" fill="none" stroke="#ffc437" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
-        <p>A bakery has six orders on the books. A gallery wants three dozen more pastries on the first van. Can you say yes without delaying another customer?</p>
-        <div class="actions"><a class="cta" href="bake.html">Plan the bake <span aria-hidden="true">→</span></a><a class="browse" href="#tools">See all tools ↓</a></div>
+        <p>It’s 12:16 on Tuesday. A gallery wants three dozen pastries on tomorrow’s 6:30 van. Six other customers have already booked. Can you say yes?</p>
+        <div class="actions"><a class="cta" href="#story">Follow the order <span aria-hidden="true">↓</span></a><a class="browse" href="#tools">Skip to tools →</a></div>
       </div>
       <img class="store" src="bakery.svg" width="620" height="490" alt="A blue-striped awning shades a bakery window. A bicycle carries fresh baguettes.">
+    </section>
+    <section id="story" class="orderStory" aria-label="The bakery order, in three steps">
+      <div class="wrap storyFlow">
+        <article class="chapter" id="orders">
+          <div class="chapterText">
+            <div class="chapterMark"><span>01</span> The inbox · Tuesday</div>
+            <h2>One customer. Three emails.</h2>
+            <p>Before you reply to the gallery, check what’s already promised. Hudson asked for 36 plain croissants, corrected it to 30, then someone forwarded the first email.</p>
+            <p>Here’s where ChatGPT can help. Give it the order book and the messages, then ask it to show its evidence.</p>
+            <blockquote>“List each order once. Which message confirms the quantity? Keep requests we haven’t accepted on a separate list.”</blockquote>
+          </div>
+          <div class="exhibit">
+            <figure class="receipt mailSlip">
+              <div class="paperHead">Hudson · Order B <span>Tuesday</span></div>
+              <ol>
+                <li><time>9:12</time><div>“Can we get 36 plain instead of the 18?”<small>H17 · Original request</small></div></li>
+                <li><time>9:47</time><div>“Make that <mark>30 plain total.</mark> Still 18 chocolate.”<small>H18 · Confirmed by staff at 10:02</small></div></li>
+                <li><time>10:16</time><div>Fwd: Can we get 36 plain…<small>H17 again · Already replaced</small></div></li>
+              </ol>
+              <figcaption>Count Hudson once <strong>30 + 18 = 48</strong></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="chapter" id="oven">
+          <div class="chapterText">
+            <div class="chapterMark"><span>02</span> The oven · Wednesday</div>
+            <h2>Two trays won’t be ready in time.</h2>
+            <p>With Hudson counted once, the six orders total 252 pastries. Only 132 need the early van. Add the gallery’s 36 and you need <strong>168 ready by 6:30.</strong></p>
+            <p>Work backward. Cooling and packing take 30 minutes. From 5 to 6, the oven can run three 20-minute loads. Four trays per load, 12 pastries per tray.</p>
+            <p>That’s 144 pastries. The last 24 wouldn’t be packed until 6:50.</p>
+          </div>
+          <div class="exhibit">
+            <figure class="receipt ovenSlip">
+              <div class="paperHead">Oven log <span>12 per tray</span></div>
+              <div class="trayRow"><span>5:00</span><i></i><i></i><i></i><i></i><b>48</b></div>
+              <div class="trayRow"><span>5:20</span><i></i><i></i><i></i><i></i><b>48</b></div>
+              <div class="trayRow"><span>5:40</span><i></i><i></i><i></i><i></i><b>48</b></div>
+              <div class="cutoff">6:00 · Time to cool and pack</div>
+              <div class="trayRow lateTrays"><span>Too late</span><i></i><i></i><b>24</b></div>
+              <figcaption>Ready for the first van <strong>144 of 168</strong></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="chapter" id="offer">
+          <div class="chapterText">
+            <div class="chapterMark"><span>03</span> The reply · Your turn</div>
+            <h2>What could you offer instead?</h2>
+            <p>The gallery wants all three dozen together. Try a later van or give the baker an extra oven cycle. See what you’d have to confirm before saying yes.</p>
+            <div class="storyOptions" role="group" aria-label="Choose a plan for the gallery" hidden>
+              <button type="button" data-plan="later" aria-pressed="true">7:30 van</button>
+              <button type="button" data-plan="earlier" aria-pressed="false">4:40 start</button>
+              <button type="button" data-plan="original" aria-pressed="false">Original plan</button>
+            </div>
+            <p id="decisionNote" aria-live="polite">The 7:30 van gives you one more hour in the kitchen. All 288 pastries fit, with no spare trays. Check with the baker before confirming.</p>
+            <a class="cta" id="openPlan" href="bake.html?plan=later#play">Open this schedule <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="exhibit">
+            <figure class="receipt dispatchSlip">
+              <div class="paperHead">Dispatch sheet <span>Draft only</span></div>
+              <div class="vanTitle"><div><small>Gallery order</small><strong id="departure">7:30 van</strong></div><img src="delivery.svg" width="144" height="78" alt=""></div>
+              <div class="vanRow"><span>First load</span><b id="firstLoad">5:00 am</b></div>
+              <div class="vanRow"><span>6:30 van</span><b id="firstCount">132 pastries</b></div>
+              <div class="vanRow"><span>7:30 van</span><b id="secondCount">156 pastries</b></div>
+              <figcaption id="draftReply">“Would the 7:30 van work for all 36 pastries? I’ll confirm once I’ve checked with the baker.”</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
     </section>
     <section id="tools" class="blue" aria-labelledby="plans-title">
       <div class="wrap catalog">
         <div class="kicker"><i></i>Working tools</div>
-        <h2 id="plans-title">What changed since the first order?</h2>
-        <p>Read the original messages. Change the numbers. Take a written plan back to the team. Each tool includes the records and a prompt to try in ChatGPT.</p>
+        <h2 id="plans-title">Try it on another job.</h2>
+        <p>The same habit works beyond the bakery. Find the latest agreement, check what’s possible and leave the next person a plan they can use.</p>
         <div class="caseGrid toolGrid">
           <a href="bake.html">
             <img src="bake.svg" width="260" height="154" alt="">

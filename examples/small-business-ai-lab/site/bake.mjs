@@ -66,6 +66,13 @@ export function plan(orders,first=300,racks=4,capacity=12,cycle=20,pack=30,depar
   return {gates,byVan,combined,loads,latest:Math.min(...gates.map(g=>g.latest)),ok:gates.every(g=>g.trays<=g.slots)};
 }
 
+export function galleryScenario(key){
+  const wave=key==='later'?1:0,first=key==='earlier'?280:300;
+  const orders=base.map((qty,i)=>({wave:i<3?0:1,qty}));
+  orders.push({wave,qty:[24,12]});
+  return {wave,first,result:plan(orders,first)};
+}
+
 export function mount(root){
   const vans=['06:30','07:30'];
   const qty=(v,label,min=0,max=99)=>'<input type="number" aria-label="'+label+'" required min="'+min+'" max="'+max+'" value="'+v+'">';
@@ -96,7 +103,13 @@ export function mount(root){
    </div>
   </div>`;
   $('.b-notes pre').textContent=records;
-  let wave=0,download='',blank=false;
+  const key=new URLSearchParams(location.search).get('plan');
+  const preset=galleryScenario(key);
+  let wave=preset.wave,download='',blank=false;
+  if(key==='earlier'){
+    $('.b-settings').open=true;
+    $('input[type=time]').value=time(preset.first);
+  }
   const form=$('form');
   function update(){
     root.querySelectorAll('[data-wave]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.wave)===wave)));

@@ -4,9 +4,17 @@ Would you send this $2,904 invoice?
 
 https://ai-with-martin.vercel.app/change.html
 
-The crew finished a bookshop renovation. The office used an old quote, missed a credit and counted the same wall twice. Rebuild Friday’s bill from the job file.
+It’s Friday. The bookshop renovation is done and the office has an invoice ready. The site lead signed a ticket for moving a wall. Did the owner agree to the price?
+
+What did each person sign?
+
+Open the job file. Match draft D9 to the signed revision, previous invoice and credit. Do T17 and P9 describe the same work? Try a later response to see what becomes billable.
 
 Try Labor signed, then Signed in full. What moves from pending to billable? The crew cost stays the same.
+
+What belongs on Friday’s invoice?
+
+Save the internal review. Show the owner which amount still needs a decision. Keep your crew costs out of the customer’s copy.
 
 ORIGINAL RECORDS AND CHATGPT PROMPT
 

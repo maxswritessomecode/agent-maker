@@ -160,3 +160,17 @@ for(const file of ['index','bake','change','flowers','case','coffee','groom','po
   assert.ok(pageTracker('/'+file+'.html'));
 }
 console.log('Production-only page views, URL minimization, privacy signals and all eight pages passed.');
+
+import {galleryScenario} from './site/bake.mjs';
+for(const [key,start,wave,firstVan,fits] of [
+  ['later',300,1,132,true],['earlier',280,0,168,true],['original',300,0,168,false]
+]){
+  assert.ok(index.includes('data-plan="'+key+'"'));
+  const sample=galleryScenario(key);
+  assert.equal(sample.first,start);
+  assert.equal(sample.wave,wave);
+  assert.equal(sample.result.ok,fits);
+  assert.equal(sample.result.byVan[0].reduce((n,x)=>n+x),firstVan);
+  assert.equal(sample.result.combined.reduce((n,x)=>n+x),288);
+}
+console.log('All three story choices match the worksheet and packing totals.');

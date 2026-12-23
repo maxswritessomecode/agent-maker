@@ -1,5 +1,7 @@
 # AI with Martin
 
+[Follow one order](https://ai-with-martin.vercel.app/#story) from a forwarded email to a packing deadline. Compare three responses and open the worksheet with your chosen plan. The notes stay in reading order on smaller screens and with reduced motion enabled.
+
 ## Working tools
 
 Start with a deadline, a stack of messages and a decision someone has to put in writing. Try each worksheet in your browser. Then compare it with a draft from ChatGPT. Choose **My own job** for a blank prompt. Replace the placeholders with approved, redacted records.

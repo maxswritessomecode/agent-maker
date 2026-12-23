@@ -4,9 +4,17 @@ Can 36 more pastries make the first van?
 
 https://ai-with-martin.vercel.app/bake.html
 
-Six standing orders, a corrected email and a last-minute request for three dozen. The oven has room this morning. The question is when.
+A gallery wants all 36 pastries on the same van. Before you call back, you need a schedule the baker can actually follow.
+
+Which orders count?
+
+Match Hudson’s correction to stop B. Choose Leave off to see the booked orders alone. Try First van, then Second van. Watch the oven cutoff for each.
 
 Choose Leave off to see only confirmed orders. Try each van. Switch back to the first van, then set First load to 04:40 under Oven and packing assumptions. Which counts stay the same?
+
+Could you promise the 6:30 van?
+
+Give the baker the load times and the packer a list for each van. Confirm staffing and dough readiness before you reply to the gallery.
 
 ORIGINAL RECORDS AND CHATGPT PROMPT
 
